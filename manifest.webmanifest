@@ -1,0 +1,29 @@
+{
+ "name": "Étude EPHEC Bloc 1",
+ "short_name": "Étude EPHEC",
+ "lang": "fr",
+ "description": "Fiches, exercices, quiz et révision espacée pour la compta, les maths financières, le néerlandais et l'anglais.",
+ "start_url": "./#aujourdhui",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f5f5f7",
+ "theme_color": "#5856d6",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

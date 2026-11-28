@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Étude EPHEC Bloc 1</title>
+<meta name="theme-color" content="#5856d6">
+<meta name="description" content="Fiches, exercices, quiz et révision espacée pour le bloc 1 EPHEC.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Étude EPHEC">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE calme et premium, façon apple.com
+   IDEA une app Apple : barre givrée, grand titre, listes façon Réglages, cartes blanches
+   PICTURE la carte d'exercice et les fiches, sur fond gris clair
+   COLOUR fond #f5f5f7, surfaces blanches, encre #1d1d1f, un accent par cours (bleu, rouge, orange, violet), fluo réservé aux fiches
+   TYPE police système Apple, repli Inter ; Caveat seulement pour les flèches des fiches
+   LAYOUT nav givrée, héros (titre + progression), liste de chapitres à gauche, feuille à droite ; téléphone : tout empilé */
+:root{color-scheme:light dark;--bg:light-dark(#f5f5f7,#000);--sheet:light-dark(#fff,#1c1c1e);--ink:light-dark(#1d1d1f,#f5f5f7);--soft:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#38383a);--tint:light-dark(#f5f5f7,#2c2c2e);--ok:light-dark(#248a3d,#30d158);--ko:light-dark(#d70015,#ff453a);--c:#0071e3;--cs:color-mix(in srgb,var(--c) 10%,var(--sheet))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",sans-serif;font-weight:600;line-height:1.07;letter-spacing:-.022em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid color-mix(in srgb,var(--c) 55%,transparent);outline-offset:2px}
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.navin{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px);min-height:52px;display:flex;align-items:center;gap:20px}
+.brand{font-weight:600;font-size:15px;white-space:nowrap}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;background:var(--tint);border-radius:980px;padding:3px}
+.tab{flex:none;border:0;background:none;border-radius:980px;padding:6px 14px;min-height:36px;font-size:14px;font-weight:500;color:var(--soft);display:flex;gap:6px;align-items:center;transition:background .2s,color .2s}
+.tab span{font-size:12px;opacity:.8}
+.tab[aria-selected=true]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.hero{max-width:1180px;margin:0 auto;padding:clamp(36px,6vw,72px) max(4vw,16px) 8px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-end;justify-content:space-between}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.hero p{margin:10px 0 0;color:var(--soft);font-size:clamp(17px,2vw,21px);max-width:46ch}
+.meter{min-width:220px;font-size:14px;color:var(--soft)}
+.meter b{display:block;font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--c)}
+.mbar{height:6px;background:var(--line);border-radius:3px;margin-top:10px;overflow:hidden}
+.mbar i{display:block;height:100%;background:var(--c);border-radius:3px;transition:width .4s}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 72px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:start}
+.side{position:sticky;top:72px;display:grid;gap:16px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.tool{border:0;background:var(--sheet);border-radius:980px;padding:10px 8px;min-height:44px;font-weight:500;font-size:15px;color:var(--c)}
+.tool.on,.tool:hover{background:var(--c);color:#fff}
+.chs{display:grid;background:var(--sheet);border-radius:18px;padding:6px;gap:0}
+.ch{border:0;background:none;text-align:left;padding:11px 12px;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;min-height:44px;font-size:15px;position:relative}
+.ch+.ch::before{content:"";position:absolute;top:0;left:12px;right:12px;height:1px;background:var(--line);opacity:.6}
+.ch:hover{background:var(--tint)}
+.ch.on{background:var(--cs)}
+.ch.on::before,.ch.on+.ch::before{opacity:0}
+.ch small{color:var(--soft);font-size:13px;grid-column:1/-1}
+.pct{font-size:13px;color:var(--soft);white-space:nowrap}
+.sheet{background:var(--sheet);border-radius:28px;padding:clamp(20px,3.4vw,40px)}
+.head{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-end;margin-bottom:22px}
+.head h2{font-size:clamp(28px,3.4vw,40px)}
+.src{color:var(--soft);font-size:13px;margin-top:8px}
+.modes{display:flex;gap:2px;background:var(--tint);padding:3px;border-radius:980px;flex-wrap:wrap}
+.mode{border:0;background:none;border-radius:980px;padding:7px 16px;min-height:38px;font-weight:500;font-size:15px;color:var(--soft)}
+.mode[aria-selected=true]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.att{background:var(--tint);border-radius:18px;padding:18px 20px;margin-bottom:20px}
+.att h3{font-size:19px;margin-bottom:8px}
+.att ul,.txt ul{margin:0;padding-left:20px}
+.att li,.txt li{margin:5px 0}
+.txt{max-width:70ch}
+.txt h3{font-size:21px;margin:26px 0 8px}
+.txt p{margin:8px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--soft);font-size:13px}
+.f{font-family:"SF Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px;background:var(--tint);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.card{background:var(--tint);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.cardtop{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:14px}
+.lvl i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-left:4px}
+.lvl i.f1{background:var(--c)}
+.q{font-size:19px;line-height:1.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=text],textarea,select{font:inherit;font-size:17px;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-height:46px}
+input[type=text]{width:min(260px,100%)}
+textarea{width:100%;min-height:120px;resize:vertical}
+.unit{color:var(--soft);font-weight:500}
+.btn{border:0;background:var(--c);color:#fff;border-radius:980px;padding:11px 22px;min-height:44px;font-weight:500;font-size:16px}
+.btn.ghost{background:none;color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.btn:disabled{opacity:.4;cursor:default}
+.fb{border-radius:16px;padding:16px 18px;background:var(--sheet)}
+.fb b.ok{color:var(--ok)}
+.fb b.ko{color:var(--ko)}
+.fb .sol{margin-top:8px}
+.opts{display:grid;gap:8px}
+.opt{border:0;background:var(--sheet);border-radius:14px;padding:13px 16px;text-align:left;min-height:48px;box-shadow:inset 0 0 0 1px var(--line)}
+.opt:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--c)}
+.opt.good{box-shadow:inset 0 0 0 2px var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--sheet))}
+.opt.bad{box-shadow:inset 0 0 0 2px var(--ko);background:color-mix(in srgb,var(--ko) 10%,var(--sheet))}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:30px;height:30px;border-radius:50%;border:0;background:var(--tint);font-size:13px;font-weight:500;display:grid;place-items:center;color:var(--soft)}
+.dot.cur{box-shadow:inset 0 0 0 2px var(--c);color:var(--c)}
+.dot.y{background:var(--ok);color:#fff}
+.dot.n{background:var(--ko);color:#fff}
+.score{font-size:clamp(56px,9vw,88px);font-weight:600;letter-spacing:-.04em;color:var(--c);line-height:1}
+.flip{perspective:1200px;min-height:240px}
+.fc{position:relative;min-height:240px;transform-style:preserve-3d;transition:transform .45s;cursor:pointer}
+.fc.back{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:grid;place-items:center;text-align:center;padding:24px;background:var(--tint)}
+.face.b{transform:rotateY(180deg);background:var(--cs)}
+.face big{font-size:clamp(30px,5vw,44px);font-weight:600;letter-spacing:-.02em}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.calc label{display:grid;gap:6px;font-size:14px;color:var(--soft);margin-bottom:12px}
+.res{background:var(--tint);border-radius:22px;padding:24px}
+.res big{display:block;font-size:clamp(32px,5vw,48px);font-weight:600;letter-spacing:-.03em;color:var(--c);white-space:nowrap}
+.note{color:var(--soft);font-size:14px}
+.mk-y,.mk-g,.mk-b,.mk-p{color:#111;padding:.05em .3em;margin:0 -.05em;border-radius:.35em .6em .4em .7em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.mk-y{background:linear-gradient(100deg,rgba(255,240,60,.15),#fff13c 8%,#fff13c 92%,rgba(255,240,60,.3))}
+.mk-g{background:linear-gradient(100deg,rgba(120,240,120,.15),#8ff08a 8%,#8ff08a 92%,rgba(120,240,120,.3))}
+.mk-b{background:linear-gradient(100deg,rgba(110,200,255,.15),#8fd4ff 8%,#8fd4ff 92%,rgba(110,200,255,.3))}
+.mk-p{background:linear-gradient(100deg,rgba(255,120,190,.15),#ff9fd0 8%,#ff9fd0 92%,rgba(255,120,190,.3))}
+.mk-c{border:2.5px solid #ff3b30;border-radius:52% 46% 55% 44%/62% 50% 56% 44%;padding:.02em .4em;white-space:nowrap;font-weight:600}
+.arr{font-family:Caveat,cursive;font-weight:700;color:#ff3b30;font-size:1.45em;line-height:1;padding:0 .15em;vertical-align:-.08em}
+.legend{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:14px 18px;background:var(--tint);border-radius:18px;margin-bottom:20px;font-size:14.5px}
+.legend b{font-weight:600;margin-right:4px}
+.legend span{white-space:nowrap}
+.fiches{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.fiche{border-radius:22px;padding:20px 24px 14px;background:var(--tint)}
+.sheet .fiche{background:var(--tint)}
+.fiche h3{font-size:22px;margin-bottom:8px}
+.fl{padding:6px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);line-height:1.95;font-size:16px}
+.fl:last-child{border-bottom:0}
+.fh{font-weight:600;font-size:15px;color:var(--c);padding-top:10px;line-height:1.4}
+.cover{background:var(--c);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);margin-bottom:18px;display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end}
+.cover h3{font-size:clamp(32px,5vw,52px);color:#fff}
+.cv1{font-size:15px;opacity:.85}
+.sym{font-size:clamp(28px,5vw,52px);font-weight:300;letter-spacing:.12em;opacity:.9;white-space:nowrap}
+.fiche h3{text-transform:uppercase;letter-spacing:.05em;font-size:16px;line-height:1.3;background:color-mix(in srgb,var(--c) 20%,transparent);padding:9px 14px;border-radius:10px;margin:0 0 10px}
+.fh{color:var(--c);font-weight:600;font-size:16px;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;padding:14px 0 4px}
+.pair{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 18px;align-items:center;padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+.fbox{border:2px solid #ff2d55;background:color-mix(in srgb,#ff2d55 8%,var(--sheet));border-radius:12px;padding:8px 14px;font-weight:600;font-size:16px;max-width:300px}
+.ex{font-size:15px;color:var(--soft);line-height:1.8}
+.ex .res1{color:var(--ink);font-size:16px}
+.eq{color:var(--c);font-weight:600}
+.warn{color:light-dark(#b0001a,#ff6961)}
+.wi{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ff3b30;color:#fff;font-size:12px;margin-right:4px;vertical-align:1px}
+.where{margin:8px 0;padding:8px 12px;background:var(--sheet);border-radius:10px;font-size:15px;box-shadow:inset 3px 0 0 var(--c)}
+.where b{color:var(--c);margin-right:4px}
+.term{font-weight:600;text-decoration:underline dashed;text-underline-offset:5px}
+.sch{margin:10px 0 6px}
+.tvabar{display:flex;max-width:360px;height:44px;border-radius:10px;overflow:hidden;font-size:14px;font-weight:600}
+.tvabar .ht{flex:4.76;background:color-mix(in srgb,#0071e3 18%,var(--sheet));display:grid;place-items:center}
+.tvabar .tv{flex:1;background:#ff9fd0;color:#111;display:grid;place-items:center}
+.brk{max-width:360px;border:2px solid #ff9500;border-top:0;border-radius:0 0 10px 10px;height:12px;margin-top:4px}
+.brk{height:auto;padding:4px 0 2px;text-align:center;font-size:14px;color:var(--soft);border-top:0}
+.tl{display:flex;align-items:center;gap:10px;max-width:460px}
+.tl b{font-size:20px}
+.tlm{flex:1;display:grid;gap:2px;text-align:center;font-size:13px;color:var(--soft)}
+.tlm i{font-style:normal}
+.tline{height:2px;background:var(--c);border-radius:1px}
+.tlx{display:flex;justify-content:space-between;max-width:460px;font-size:12px;color:var(--soft)}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}.fbox{max-width:none}}
+.more{margin-top:18px}
+.more summary{color:var(--c)}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:500;min-height:32px}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.chs{display:flex;overflow-x:auto;gap:6px;background:none;padding:0 0 4px}.ch{flex:none;max-width:230px;background:var(--sheet);border-radius:980px;padding:8px 16px}.ch::before{display:none}.ch small{display:none}}
+@media(max-width:600px){.calc{grid-template-columns:minmax(0,1fr)}.brand{display:none}.tabs{margin-left:0}.tab span{display:none}.meter{min-width:0;width:100%}.sheet{border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.fc,.mbar i,.tab{transition:none}}
+
+/* ---------- liquid glass + soft 3D ---------- */
+:root{--glass:light-dark(rgba(255,255,255,.58),rgba(38,38,42,.55));--glass2:light-dark(rgba(255,255,255,.72),rgba(52,52,58,.6));--gedge:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.14));--ghi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.18));--shadow:light-dark(rgba(30,40,80,.10),rgba(0,0,0,.5))}
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:
+ radial-gradient(38% 34% at 12% 18%,color-mix(in srgb,var(--c) 34%,transparent),transparent 70%),
+ radial-gradient(30% 30% at 88% 12%,light-dark(rgba(120,190,255,.35),rgba(60,120,255,.25)),transparent 70%),
+ radial-gradient(36% 36% at 78% 78%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%),
+ radial-gradient(30% 28% at 20% 85%,light-dark(rgba(255,170,220,.32),rgba(255,80,160,.18)),transparent 70%);
+ animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(3%,-2%,0) scale(1.05)}}
+.glass,.nav,.sheet,.chs,.legend,.tool,.tabs,.modes{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--gedge);box-shadow:inset 0 1px 0 var(--ghi),inset 0 -1px 0 light-dark(rgba(0,0,0,.04),rgba(0,0,0,.3)),0 12px 40px -12px var(--shadow)}
+.nav{border-width:0 0 1px;box-shadow:inset 0 -1px 0 var(--gedge),0 6px 24px -14px var(--shadow)}
+.sheet{border-radius:32px}
+.chs{border-radius:22px}
+.tabs,.modes{box-shadow:inset 0 1px 2px light-dark(rgba(0,0,0,.08),rgba(0,0,0,.4)),inset 0 -1px 0 var(--gedge)}
+.tab[aria-selected=true],.mode[aria-selected=true]{background:linear-gradient(180deg,light-dark(#fff,#4a4a52),light-dark(#f2f3f7,#38383f));color:var(--ink);box-shadow:inset 0 1px 0 var(--ghi),0 1px 1px rgba(0,0,0,.08),0 4px 12px -4px var(--shadow)}
+.tool{border-radius:980px;transition:transform .15s,box-shadow .15s}
+.tool:hover{transform:translateY(-1px)}
+.tool.on,.btn{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 82%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 88%,#000));color:#fff;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.15),0 6px 16px -6px color-mix(in srgb,var(--c) 70%,transparent)}
+.btn{transition:transform .12s,box-shadow .12s}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.15),0 10px 22px -8px color-mix(in srgb,var(--c) 75%,transparent)}
+.btn:active:not(:disabled){transform:translateY(1px);box-shadow:inset 0 2px 6px rgba(0,0,0,.25)}
+.btn.ghost{background:var(--glass2);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 50%,transparent),inset 0 1px 0 var(--ghi),0 4px 12px -6px var(--shadow)}
+.ch.on{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,var(--glass2)),color-mix(in srgb,var(--c) 10%,var(--glass2)));box-shadow:inset 0 1px 0 var(--ghi),0 4px 14px -8px color-mix(in srgb,var(--c) 60%,transparent)}
+.fiche,.card,.att,.res{background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--gedge);box-shadow:inset 0 1px 0 var(--ghi),0 2px 4px light-dark(rgba(0,0,0,.03),rgba(0,0,0,.3)),0 18px 40px -22px var(--shadow)}
+.fiche h3{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,var(--glass2)),color-mix(in srgb,var(--c) 16%,var(--glass2)));box-shadow:inset 0 1px 0 var(--ghi),0 3px 10px -6px color-mix(in srgb,var(--c) 60%,transparent)}
+.fbox{background:linear-gradient(180deg,light-dark(#fff,#3a2a30),color-mix(in srgb,#ff2d55 10%,var(--glass2)));box-shadow:inset 0 1px 0 var(--ghi),0 6px 14px -8px rgba(255,45,85,.55)}
+.where{background:var(--glass2);box-shadow:inset 3px 0 0 var(--c),inset 0 1px 0 var(--ghi),0 4px 12px -8px var(--shadow)}
+.opt,.dot,input[type=text],textarea,select,.face{background:var(--glass2);border-color:var(--gedge)}
+.opt{box-shadow:inset 0 0 0 1px var(--gedge),inset 0 1px 0 var(--ghi),0 4px 12px -8px var(--shadow);transition:transform .12s}
+.opt:hover:not(:disabled){transform:translateY(-1px)}
+input[type=text],textarea,select{box-shadow:inset 0 2px 4px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.4))}
+.mbar{height:10px;border-radius:6px;background:var(--glass);box-shadow:inset 0 1px 3px light-dark(rgba(0,0,0,.12),rgba(0,0,0,.5)),0 1px 0 var(--ghi)}
+.mbar i{border-radius:6px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.cover{position:relative;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 75%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 75%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 24px 48px -24px color-mix(in srgb,var(--c) 80%,transparent)}
+.cover::before{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent);border-radius:24px 24px 0 0;pointer-events:none}
+.cover::after{content:"";position:absolute;right:-30px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,255,255,.35) 22%,color-mix(in srgb,var(--c) 60%,#fff) 45%,color-mix(in srgb,var(--c) 85%,#000) 100%);box-shadow:-20px 30px 50px -10px rgba(0,0,0,.25);pointer-events:none}
+.orb{position:absolute;right:150px;bottom:-26px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.4) 25%,color-mix(in srgb,var(--c) 55%,#fff) 50%,color-mix(in srgb,var(--c) 80%,#000));box-shadow:-10px 16px 30px -8px rgba(0,0,0,.3);pointer-events:none}
+.cover>div{position:relative;z-index:1}
+.score{text-shadow:0 8px 24px color-mix(in srgb,var(--c) 40%,transparent)}
+.meter b{text-shadow:0 6px 20px color-mix(in srgb,var(--c) 35%,transparent)}
+.wi{background:radial-gradient(circle at 35% 30%,#ff8a80,#ff3b30 60%,#c40018);box-shadow:0 2px 5px rgba(255,59,48,.45)}
+@media(max-width:820px){.chs{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.ch{background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--gedge);box-shadow:inset 0 1px 0 var(--ghi)}}
+@media(max-width:600px){.cover::after{width:120px;height:120px}.orb{display:none}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}.tool,.btn,.opt{transition:none}}
+
+/* ---------- Aujourd'hui : répétition espacée, carnet d'erreurs ---------- */
+.wrap.solo{grid-template-columns:minmax(0,1fr)}.wrap.solo .side{display:none}
+.tab.today{color:var(--ink);font-weight:600}
+.tab .badge{background:var(--c);color:#fff;border-radius:980px;padding:0 7px;font-size:12px;line-height:18px;opacity:1}
+.tgrid{display:grid;gap:18px}
+.go{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+.go big{display:block;font-size:56px;font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--c)}
+.go .row{margin:0}
+.sec h3{font-size:21px;margin:8px 0 12px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.cstat{background:var(--tint);border-radius:18px;padding:14px 16px;display:grid;gap:6px;border-top:4px solid var(--cc)}
+.cstat b{font-size:15px}
+.cstat span{font-size:13px;color:var(--soft)}
+.sbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;display:flex}
+.sbar i{display:block;height:100%;background:var(--cc)}
+.sbar i+i{opacity:.4}
+.list{display:grid;gap:8px}
+.lrow{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left;border:0;background:var(--tint);border-radius:14px;padding:11px 14px;min-height:44px;font-size:15px;width:100%}
+button.lrow:hover{background:color-mix(in srgb,var(--cc) 10%,var(--tint))}
+.lrow .dotc{width:10px;height:10px;border-radius:50%;background:var(--cc)}
+.lrow small{grid-column:2/-1;color:var(--soft);font-size:13px}
+.lrow .r{font-weight:600;white-space:nowrap}
+.lrow .r.bad{color:var(--ko)}
+.exam{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.exam input{font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px}
+.empty{color:var(--soft);font-size:15px;margin:0}
+.spark{display:flex;align-items:flex-end;gap:4px;height:64px;margin:6px 0 2px}
+.spark i{flex:1;max-width:22px;border-radius:4px 4px 0 0;background:var(--ok)}
+.spark i.lo{background:var(--ko)}
+.spark i.mid{background:#ff9f0a}
+
+/* ---------- écritures au journal ---------- */
+.jb{display:grid;gap:8px;background:var(--sheet);border-radius:16px;padding:14px}
+.jb>b{font-size:15px}
+.jhead,.jr{display:grid;grid-template-columns:90px minmax(0,1fr) 110px 110px;gap:6px}
+.jhead span{font-size:12px;color:var(--soft);padding-left:4px}
+.jr input,.jgr input{font:inherit;font-size:15px;color:inherit;background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;width:100%}
+.jr.good input,.jgr.good input{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--tint))}
+.jr.bad input,.jgr.bad input{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 8%,var(--tint))}
+.jd,.jc,.gv{text-align:right}
+.jg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.jgr{display:grid;grid-template-columns:70px auto 120px;gap:6px;align-items:center}
+.btn.sm{min-height:36px;padding:6px 14px;font-size:14px}
+.jtools{display:flex;flex-wrap:wrap;gap:8px}
+.jres{margin:6px 0 0;padding-left:20px}
+@media(max-width:600px){.jhead{display:none}.jr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:8px;border-bottom:1px solid var(--line)}.jr .jd,.jr .jc{grid-column:auto}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC</span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
+<header class="hero">
+  <div><h1 id="htitle">Compta &amp; TVA</h1><p id="sub">Tout vient de tes cours.</p></div>
+  <div class="meter"><b id="mpct">0 %</b><span id="mlab">des exercices réussis</span><div class="mbar"><i id="mbar"></i></div></div>
+</header>
+<main class="wrap">
+  <aside class="side">
+    <div class="tools" id="tools"></div>
+    <nav class="chs" id="chs" aria-label="Chapitres"></nav>
+  </aside>
+  <section class="sheet" id="sheet" aria-live="polite"></section>
+</main>
+<script>
+{
+/* ---------- helpers to build content ---------- */
+const N=(q,ans,unit,sol,lvl=1,tol)=>({t:'num',q,ans,unit,sol,lvl,tol});
+const T=(q,ans,sol,lvl=1)=>({t:'txt',q,ans:[].concat(ans),sol,lvl});
+const O=(q,sol,lvl=2)=>({t:'open',q,sol,lvl});
+const Q=(q,o,a,e)=>({q,o,a,e});
+/* J : écriture au journal corrigée automatiquement. blocs = [{l:'titre', e:[[compte, débit, crédit], …], g:{grille: montant}}] */
+const J=(q,blocks,sol,lvl=2)=>({t:'jnl',q,blocks,sol,lvl});
+
+const COMPTA={id:'compta',name:'Compta & TVA',color:'#0071e3',sub:'Opérations journalières de comptabilité et de TVA : fardes théoriques I à VI et TP I à IV.',chapters:[
+{title:'Le bilan et les opérations improductives',short:'4 masses, actif = passif',src:'OJ compta, exercices farde 1 (§1) ; TP compta, Farde 1 Concepts de base',
+att:[`L'actif est <b>toujours</b> égal au passif. Si ton bilan ne tombe pas juste, ne « force » pas : cherche l'erreur.`,
+`Détaille toujours les <b>4 masses</b> : actifs immobilisés, actifs circulants, capitaux propres, dettes.`,
+`Sépare dettes à <b>long terme</b> (plus d'un an) et à <b>court terme</b> (moins d'un an). Un emprunt « 25 % dans moins d'un an, le solde à plus d'un an » se coupe en deux.`,
+`Le capital se déduit souvent par différence : capital = total actif − dettes.`,
+`Une opération improductive ne touche pas aux capitaux propres : elle déplace des montants entre postes.`,
+`Un stock « payable dans 2 mois » crée une dette fournisseurs : ne l'oublie pas au passif.`],
+body:`<h3>Les quatre cas d'opérations improductives</h3><div class="scroll"><table><tr><th>Opération (société ABC)</th><th>Effet</th><th>Total du bilan</th></tr><tr><td>Transfert de 4 000 € de la caisse vers la banque</td><td>Actif + / actif −</td><td>Inchangé</td></tr><tr><td>Achat d'une camionnette 18 000 €, paiement à 6 mois</td><td>Actif + / passif +</td><td>Augmente</td></tr><tr><td>Paiement de 7 000 € au fournisseur par banque</td><td>Actif − / passif −</td><td>Diminue</td></tr><tr><td>Dette fournisseur reportée à 15 mois</td><td>Passif + (LT) / passif − (CT)</td><td>Inchangé</td></tr></table></div><h3>Comptes en T</h3><p>On ouvre les comptes à partir du bilan initial : les comptes d'actif s'ouvrent au <b>débit</b>, ceux du passif au <b>crédit</b>. On enregistre les opérations, puis on dégage les soldes : un compte d'actif a normalement un solde débiteur, un compte de passif un solde créditeur. Reportés dans le bilan de clôture, ces soldes redonnent le même bilan que la méthode directe.</p>`,
+ex:[N(`Une nouvelle entreprise acquiert : immeuble 250 000 €, matériel informatique 2 500 €, mobilier 500 €, stock de marchandises 20 000 € (40 % payable dans 2 mois), 6 500 € en banque et 500 € en caisse. Le reste est financé par un apport personnel et un emprunt bancaire de 100 000 €. Montant de l'apport (capital) ?`,172000,'EUR',`Total actif = 250 000 + 2 500 + 500 + 20 000 + 6 500 + 500 = <b>280 000 €</b>. Dettes = emprunt 100 000 + fournisseurs (40 % × 20 000) 8 000 = 108 000 €. Capital = 280 000 − 108 000 = <b>172 000 €</b>.`,1),
+N(`Société Z : X apporte 25 000 € en numéraire, Y une voiture (20 000 €) et un immeuble (150 000 €). Ils achètent machines 35 000 €, stock de matières premières 15 000 €, mobilier 10 000 € et laissent 5 000 € sur le CCB. Le reste est financé par un crédit long terme. Montant du crédit LT ?`,40000,'EUR',`Actif : voiture 20 000 + immeuble 150 000 + machines 35 000 + stock 15 000 + mobilier 10 000 + CCB 5 000 = 235 000 €. Capital = 25 000 + 170 000 = 195 000 €. Crédit LT = 235 000 − 195 000 = <b>40 000 €</b>. Les 25 000 € apportés ont été dépensés : ils ne figurent pas en plus à l'actif.`,1),
+N(`GUNTOP : Eric MAVER apporte 210 000 €. Avoirs : immeuble 259 000 €, camionnette 22 000 €, IMO 8 500 €, CCB ING 18 000 €, caisse 900 €. Le reste est emprunté à ING à plus d'un an. Montant de l'emprunt ?`,98400,'EUR',`Total actif = 259 000 + 22 000 + 8 500 + 18 000 + 900 = 308 400 €. Emprunt LT = 308 400 − 210 000 = <b>98 400 €</b>.`,2),
+N(`FM-IT : MEHDI apporte un immeuble (245 000 €) et une voiture (14 000 €), FLORIAN 24 000 € en liquide. Ils achètent du mobilier (10 500 €) et un stock (13 000 €) et veulent démarrer avec 6 000 € en banque. Le manque est couvert par un emprunt à court terme chez Belfius. Montant de l'emprunt CT ?`,5500,'EUR',`Capital = 245 000 + 14 000 + 24 000 = 283 000 €. Actif = immeuble 245 000 + voiture 14 000 + mobilier 10 500 + stock 13 000 + banque 6 000 = 288 500 €. Emprunt CT = 288 500 − 283 000 = <b>5 500 €</b>. Les 24 000 € de liquide ont servi aux achats.`,2),
+O(`ECOCONSEIL : ROBIN libère 15 000 € sur un CCB BNP, RANIA apporte une voiture d'occasion (15 000 €). Grâce à un emprunt BNP, ils achètent du mobilier (6 250 €) et alimentent la caisse (250 €). L'emprunt est remboursable à 25 % dans moins d'un an, le solde à plus d'un an. Dresse le bilan initial.`,`<div class="scroll"><table><tr><th>Actif</th><th></th><th>Passif</th><th></th></tr><tr><td><b>Actifs immobilisés</b></td><td>21 250</td><td><b>Capitaux propres</b></td><td>30 000</td></tr><tr><td>Mobilier</td><td>6 250</td><td>Capital</td><td>30 000</td></tr><tr><td>Matériel roulant</td><td>15 000</td><td><b>Dettes</b></td><td>6 500</td></tr><tr><td><b>Actifs circulants</b></td><td>15 250</td><td>Dettes financières LT (75 %)</td><td>4 875</td></tr><tr><td>CCB</td><td>15 000</td><td>Dettes financières CT (25 %)</td><td>1 625</td></tr><tr><td>Caisse</td><td>250</td><td></td><td></td></tr><tr><td><b>Total</b></td><td>36 500</td><td><b>Total</b></td><td>36 500</td></tr></table></div>L'emprunt vaut 6 250 + 250 = 6 500 € : 25 % = 1 625 € à CT, 4 875 € à LT.`,2)],
+quiz:[Q(`Le gérant transfère 4 000 € de la caisse vers le compte bancaire. Effet sur le bilan ?`,[`Actif + / actif − : total inchangé`,`Actif + / passif + : total augmente`,`Actif − / passif − : total diminue`,`Passif + / passif − : total inchangé`],0,`Deux postes de l'actif bougent en sens inverse. Le total ne change pas.`),
+Q(`La société achète une camionnette avec un délai de paiement de 6 mois. Effet ?`,[`Actif + / passif + : total augmente`,`Actif + / actif − : total inchangé`,`Actif − / passif − : total diminue`,`Aucun effet avant le paiement`],0,`La camionnette entre à l'actif, la dette fournisseur au passif : le total bilantaire augmente.`),
+Q(`Le fournisseur accepte de reporter la dette à 15 mois. Effet ?`,[`Passif + (dette LT) / passif − (dette CT) : total inchangé`,`Actif − / passif − : total diminue`,`Aucun mouvement comptable`,`Actif + / passif + : total augmente`],0,`La dette change de catégorie : elle passe du court terme au long terme.`),
+Q(`Quelles sont les 4 masses bilantaires ?`,[`Actifs immobilisés, actifs circulants, capitaux propres, dettes`,`Charges, produits, actif, passif`,`Stocks, créances, trésorerie, capital`,`Débit, crédit, solde débiteur, solde créditeur`],0,`Deux masses à l'actif, deux au passif.`),
+Q(`Un compte « Créances commerciales » présente normalement…`,[`un solde débiteur : c'est un compte d'actif`,`un solde créditeur : c'est un compte de passif`,`un solde nul en fin d'exercice`,`un solde débiteur : c'est un compte de charge`],0,`Les créances clients sont des avoirs de l'entreprise : actif, solde débiteur.`),
+Q(`Une opération improductive…`,[`ne modifie pas les capitaux propres`,`fait toujours diminuer le total du bilan`,`fait apparaître un bénéfice ou une perte`,`ne s'enregistre pas en comptabilité`],0,`Seules les opérations productives modifient les fonds propres.`)]},
+
+{title:'Compte de résultats, opérations productives et PCMN',short:'charges, produits, seuil de 250 €',src:'OJ compta, exercices farde 1 (§2 et 3) ; TP compta, Farde 1 (ex. 4 à 6)',
+att:[`Toute opération <b>productive</b> modifie les fonds propres (bénéfice ou perte).`,
+`Vendre un actif <b>à sa valeur</b> (machine vendue 2 500 € pour une valeur de 2 500 €) n'est pas productif : pas de produit.`,
+`Classe charges et produits <b>par nature</b> : exploitation, financiers, impôts.`,
+`Intérêts payés sur un emprunt = charge financière ; intérêts perçus = produit financier ; le remboursement du capital n'est pas une charge.`,
+`Seuil EPHEC : un bien durable de plus de <b>250 € HTVA</b> va en immobilisation ; en dessous, c'est une charge (61).`,
+`Un apport en capital (même en nature) n'est jamais un produit.`],
+body:`<h3>Comptes du PCMN vus dans les fardes</h3><div class="scroll"><table><tr><th>Compte</th><th>Intitulé</th><th>Nature</th></tr><tr><td>10 / 110</td><td>Capital / apport</td><td>Passif</td></tr><tr><td>130 ; 14</td><td>Réserve légale ; résultat reporté</td><td>Passif</td></tr><tr><td>17 ; 173</td><td>Dettes financières LT</td><td>Passif</td></tr><tr><td>22 ; 23 ; 24 (240, 241)</td><td>Constructions ; installations, machines ; mobilier, matériel roulant</td><td>Actif</td></tr><tr><td>3</td><td>Stocks</td><td>Actif</td></tr><tr><td>40 (400) ; 411</td><td>Clients ; TVA à récupérer</td><td>Actif</td></tr><tr><td>43 ; 44 (440)</td><td>Dettes financières CT ; fournisseurs</td><td>Passif</td></tr><tr><td>451x</td><td>TVA due</td><td>Passif</td></tr><tr><td>55 (550) ; 57</td><td>Banque (CCB) ; caisse</td><td>Actif</td></tr><tr><td>604 ; 608</td><td>Achats de marchandises ; RRR obtenus</td><td>Charge (608 en diminution)</td></tr><tr><td>61 (610 à 619)</td><td>Services et biens divers (loyer, entretien, eau, téléphone, assurance, fournitures…)</td><td>Charge</td></tr><tr><td>65 ; 653</td><td>Charges financières ; escompte accordé</td><td>Charge</td></tr><tr><td>70 (700) ; 708</td><td>Chiffre d'affaires ; RRR accordés</td><td>Produit (708 en diminution)</td></tr><tr><td>75 ; 756</td><td>Produits financiers ; escompte obtenu</td><td>Produit</td></tr></table></div><h3>Exemple de la farde : traiteur Le canard Laqué</h3><p>Le remboursement d'emprunt de 5 354,50 € se coupe en deux : 4 957,87 € de capital (diminution de la dette 17) et 396,63 € d'intérêts (charge 65). Seuls les intérêts passent au compte de résultats.</p>`,
+ex:[N(`Compte de résultats : ventes de marchandises 2 400 000 €, achats de marchandises 1 100 000 €, salaires et charges sociales 863 000 €, intérêts sur emprunt 65 000 €, entretiens et réparations 100 000 €, assurances 15 000 €, loyers perçus 20 000 €, publicité 10 000 €, impôts 50 000 €. Résultat de l'exercice (négatif si perte) ?`,217000,'EUR',`Produits = 2 400 000 + 20 000 = 2 420 000 €. Charges = 1 100 000 + 863 000 + 100 000 + 15 000 + 10 000 (exploitation) + 65 000 (financières) + 50 000 (impôts) = 2 203 000 €. Bénéfice = <b>217 000 €</b>.`,1),
+N(`Ventes de produits finis 700 000 €, achats de matières premières 500 000 €, taxes 10 000 €, salaires 65 000 €, amortissements 55 000 €, intérêts perçus 5 000 €, loyers payés 25 000 €, fournitures consommées 5 000 €, communication 1 000 €, intérêts payés 50 000 €. Résultat (négatif si perte) ?`,-6000,'EUR',`Produits = 700 000 + 5 000 = 705 000 €. Charges = 500 000 + 10 000 + 65 000 + 55 000 + 25 000 + 5 000 + 1 000 + 50 000 = 711 000 €. Résultat = <b>−6 000 €</b> : c'est une perte. Pense au signe.`,1),
+O(`SIMON & ARTHUR : parmi ces opérations, lesquelles sont productives ? 1) facture d'achat de matériel informatique destiné à la revente 8 000 € ; 2) entretien du véhicule 625 € ; 3) vente de matériel 20 500 € ; 4) le client paie sur le CCB ; 5) achat d'une voiture 22 500 € ; 6) paiement de la voiture ; 7) paiement du fournisseur WIN ; 8) facture d'eau 850 € ; 9) remboursement de 6 000 € du crédit CT.`,`Productives : <b>1, 2, 3 et 8</b> (achat de marchandises 604, entretien 61, vente 70, eau 61). Improductives : 4, 6, 7, 9 (règlements et remboursement de dette) et 5 (achat d'une immobilisation, 241).`,1),
+N(`Suite : quel est le résultat de SIMON & ARTHUR au 31/12/20N ?`,11025,'EUR',`Produits : vente 20 500 €. Charges : achats 8 000 + entretien 625 + eau 850 = 9 475 €. Bénéfice = <b>11 025 €</b>.`,2),
+N(`BIODELICES : achats de farine 2 250 €, vente d'une machine 2 500 € (= sa valeur), électricité 1 150 €, caisse enregistreuse 1 400 €, ventes de pains et pâtisseries 9 500 €, loyer annuel 9 000 € (plus des transferts et paiements). Résultat au 31/12/20N ?`,-2900,'EUR',`Produits : 9 500 € (la machine vendue à sa valeur ne crée pas de produit). Charges : 2 250 + 1 150 + 9 000 = 12 400 € (la caisse enregistreuse de 1 400 € est une immobilisation, plus de 250 €). Résultat = <b>−2 900 €</b>. Avec un loyer de 6 000 €, on aurait un bénéfice de 100 €.`,3),
+N(`MENUISERIE BILBOQUET : restauration facturée 14 000 €, vernis 600 €, ponceuse 500 €, téléphone 725 €, plus des paiements, un remboursement de crédit et un apport de mobilier. Résultat ?`,12675,'EUR',`Produits : 14 000 €. Charges : vernis 600 + téléphone 725 = 1 325 €. La ponceuse (500 € > 250 €) est une immobilisation ; l'apport de mobilier augmente le capital. Bénéfice = <b>12 675 €</b>.`,3)],
+quiz:[Q(`Une opération productive…`,[`modifie les fonds propres`,`ne touche que des comptes de bilan`,`concerne uniquement les ventes`,`ne s'enregistre qu'en fin d'exercice`],0,`Elle fait apparaître une charge ou un produit, donc un enrichissement ou un appauvrissement.`),
+Q(`Une imprimante à 200 € HTVA s'enregistre en…`,[`61 (charge)`,`240 (mobilier)`,`23 (machines)`,`604 (achats de marchandises)`],0,`Sous le seuil de 250 € HTVA, c'est une charge.`),
+Q(`Les intérêts payés sur un emprunt sont…`,[`une charge financière (65)`,`une charge d'exploitation (61)`,`une diminution de la dette (17)`,`un produit financier (75)`],0,`Le capital remboursé diminue la dette ; les intérêts sont une charge financière.`),
+Q(`Le compte 756 « escompte obtenu » est…`,[`un produit financier`,`une charge financière`,`un compte de passif`,`une diminution des achats`],0,`Classe 7 = produits ; 75 = produits financiers.`),
+Q(`Vente d'une machine au prix égal à sa valeur comptable :`,[`opération improductive`,`opération productive avec bénéfice`,`opération productive avec perte`,`ce n'est pas une opération comptable`],0,`Pas de différence entre prix et valeur : les fonds propres ne bougent pas.`),
+Q(`Un apport de mobilier par un actionnaire est…`,[`une augmentation de capital`,`un produit exceptionnel`,`une dette envers l'actionnaire`,`un achat de marchandises`],0,`L'apport augmente les capitaux propres sans passer par le compte de résultats.`)]},
+
+{title:'Livres comptables et pièces justificatives',short:'journaux, imputation complète',src:'OJ compta, exercices farde 1 (§4) ; TP compta, Farde 3 Les greniers de Manon',
+att:[`Une imputation complète = <b>numéro du compte + libellé + montant</b> au débit ou au crédit. À l'examen, seules les imputations complètes sont corrigées.`,
+`Chaque écriture se rattache à une pièce justificative (facture, note de crédit, extrait de compte bancaire ECB, livre de caisse, acte…).`,
+`Les factures et notes de crédit reçues ou émises reçoivent un <b>numéro d'ordre interne</b> (ex. FA 20N-11-01, NCA 20N-11-01).`,
+`Trie les documents : factures d'achat, NC sur achats, factures de vente, NC sur ventes… et repère les <b>intrus</b> (bon de commande, rappel, invitation à payer qui n'est pas une facture).`,
+`Comptes particuliers : 400/xx pour chaque client, 440/xx pour chaque fournisseur ; leur total = compte général.`],
+body:`<h3>Les journaux auxiliaires</h3><div class="scroll"><table><tr><th>Journal</th><th>Pièces</th></tr><tr><td>Journal des achats</td><td>Factures d'achat (FA) et notes de crédit sur achats (NCA)</td></tr><tr><td>Journal des ventes</td><td>Factures de vente (FV) et notes de crédit sur ventes (NCV)</td></tr><tr><td>Journaux financiers</td><td>Extraits de compte bancaire (ECB), livre de caisse</td></tr><tr><td>Journal des opérations diverses (JOD)</td><td>OD de TVA, autres opérations sans pièce externe</td></tr></table></div><h3>Balance</h3><p>La balance reprend, par compte, le total débit, le total crédit et le solde (SD ou SC). Pendant l'exercice, la balance des comptes de bilan seule n'est pas à l'équilibre : l'équilibre actif / passif et charges / produits n'apparaît qu'une fois le résultat dégagé et reporté.</p>`,
+ex:[J(`Transpose en livre journal : FA10 du 05/10/20N, assurance 1 000 € (614 au débit, 440 au crédit) ; ECB du 08/10/20N, remboursement d'emprunt LT 5 000 € et intérêts 200 € payés par banque. Précise le journal auxiliaire.`,[{l:'FA10 du 05/10/20N',e:[['614',1000,0],['440',0,1000]]},{l:'ECB du 08/10/20N',e:[['173',5000,0],['65',200,0],['550',0,5200]]}],`<div class="scroll"><table><tr><th>Débit</th><th>Crédit</th><th>Libellé</th><th>Débit</th><th>Crédit</th></tr><tr><td>614</td><td></td><td>Assurances</td><td>1 000,00</td><td></td></tr><tr><td></td><td>440/xx</td><td>Fournisseur</td><td></td><td>1 000,00</td></tr><tr><td colspan="5">Journal des achats, FA10 du 05/10/20N</td></tr><tr><td>173</td><td></td><td>Dettes financières LT</td><td>5 000,00</td><td></td></tr><tr><td>65</td><td></td><td>Intérêts</td><td>200,00</td><td></td></tr><tr><td></td><td>550</td><td>CCB</td><td></td><td>5 200,00</td></tr><tr><td colspan="5">Journal financier banque, ECB du 08/10/20N</td></tr></table></div>`,1),
+O(`Les greniers de Manon reçoit un « bon de commande » Heytens (tenture, acompte 44 €, solde à l'enlèvement le 07/11). Faut-il l'imputer comme facture d'achat en octobre ?`,`Non. Un bon de commande n'est pas une facture : c'est un <b>intrus</b> dans le tri des pièces d'octobre. Pas d'écriture d'achat sur cette base.`,1)],
+quiz:[Q(`Une imputation est complète si elle comporte…`,[`le numéro du compte, le libellé et le montant au débit ou au crédit`,`seulement le montant et la date`,`le libellé et le nom du client`,`le numéro de facture et le total TVAC`],0,`Règle de la farde 3 : sinon elle n'est pas corrigée.`),
+Q(`Un extrait de compte bancaire s'enregistre dans…`,[`le journal financier banque`,`le journal des achats`,`le journal des ventes`,`le journal des opérations diverses`],0,`Les ECB et le livre de caisse sont des journaux financiers.`),
+Q(`Le compte 400/03 PHILIPPOT est…`,[`un compte particulier client`,`un compte particulier fournisseur`,`un compte général de produit`,`un compte de TVA`],0,`400/xx = clients ; 440/xx = fournisseurs.`),
+Q(`L'OD de TVA s'enregistre au…`,[`journal des opérations diverses`,`journal des achats`,`journal financier`,`journal des ventes`],0,`C'est une opération interne de fin de période.`)]},
+
+{title:'Calculer une facture et une note de crédit',short:'remise, escompte, base taxable',src:'OJ compta, exercices farde 2 ; TP compta, Farde 2 Analyse de factures',
+att:[`Ordre de calcul : montant brut → <b>remise</b> → prix net → <b>escompte</b> → base taxable → TVA.`,
+`L'escompte (ferme ou conditionnel) est déduit pour calculer la <b>base taxable</b> : la TVA se calcule toujours sur le montant escompte déduit.`,
+`Dans les factures de la farde, l'escompte porte sur les <b>marchandises</b> ; les frais de port sont ajoutés ensuite à la base.`,
+`Les <b>emballages repris</b> (consignés) sont facturés mais <b>hors base taxable</b>, sans TVA ; les emballages non repris font partie de la base.`,
+`Escompte <b>ferme</b> : le total à payer est déjà diminué. Escompte <b>conditionnel</b> : on facture le total sans escompte, le client le déduit seulement s'il paie à temps.`,
+`Plusieurs taux sur une facture → une base taxable et une TVA par taux.`],
+body:`<h3>Schéma d'une facture</h3><div class="scroll"><table><tr><th>Ligne</th><th>Exemple (escompte ferme 2 %)</th></tr><tr><td>Montant brut</td><td>500,00</td></tr><tr><td>− Remise</td><td>0,00</td></tr><tr><td>= Prix net marchandises</td><td>500,00</td></tr><tr><td>− Escompte 2 %</td><td>10,00</td></tr><tr><td>+ Frais de port, emballages non repris</td><td>0,00</td></tr><tr><td>= Base taxable 21 %</td><td>490,00</td></tr><tr><td>TVA 21 %</td><td>102,90</td></tr><tr><td>+ Emballages repris (sans TVA)</td><td>0,00</td></tr><tr><td><b>Total à payer</b> = 500 − 10 + 102,90</td><td><b>592,90</b></td></tr></table></div><h3>Exemple de la farde 4 : facture FONDU</h3><p>Prix net 3 899,50 € dont 40 € de port ; escompte conditionnel 2 % sur les marchandises = 77,19 € ; base taxable 3 822,31 € ; TVA 802,69 € ; facture 4 702,19 €. Si le client paie dans le délai, il verse 4 625,00 € (4 702,19 − 77,19).</p>`,
+ex:[N(`Facture : marchandises 500,00 € HTVA (TVA 21 %), escompte ferme 2 %. Total à payer ?`,592.90,'EUR',`Escompte = 10,00 € ; base taxable = 490,00 € ; TVA = 102,90 €. Total = 500,00 − 10,00 + 102,90 = <b>592,90 €</b>.`,1),
+N(`CARTON → LOUIS : 1 200 X à 15,00 €, 1 500 Y à 18,20 €, 3 350 Z à 11,50 €. TVA 6 %, remise 5 %, paiement à 30 jours date de facture. Total TVAC de la facture ?`,84411.78,'EUR',`Brut = 18 000 + 27 300 + 38 525 = 83 825,00 €. Remise 5 % = 4 191,25 € → net 79 633,75 €. Pas d'escompte. TVA 6 % = 4 778,03 €. Total = <b>84 411,78 €</b>.`,2),
+N(`CARTON → BERTRAND : 1 000 X à 2,78 €, 1 500 Y à 3,21 €, 2 000 Z à 4,97 €. TVA 6 %, remise 6 %, paiement à 8 jours sous escompte ferme de 3 %. Total à payer ?`,16947.71,'EUR',`Brut = 2 780 + 4 815 + 9 940 = 17 535,00 €. Remise 6 % = 1 052,10 → net 16 482,90 €. Escompte 3 % = 494,49 → base 15 988,41 €. TVA 6 % = 959,30 €. Total = 16 482,90 − 494,49 + 959,30 = <b>16 947,71 €</b>.`,2),
+N(`FINDU → DUPONT : 200 W à 6,00 €, 150 X à 7,00 €, 100 Y à 7,50 €, 200 Z à 9,00 €. TVA 21 %, remise 5 %, frais de port 26,50 €, paiement à 2 mois ou à 8 jours sous escompte de 2 %. Base taxable ?`,4495.30,'EUR',`Brut = 1 200 + 1 050 + 750 + 1 800 = 4 800 €. Remise 5 % = 240 → net 4 560,00 €. Escompte 2 % (conditionnel) sur les marchandises = 91,20 €. Base = 4 560,00 − 91,20 + 26,50 = <b>4 495,30 €</b>.`,3),
+N(`Suite FINDU : montant total de la facture (escompte conditionnel, donc non déduit du total) ?`,5530.51,'EUR',`TVA = 21 % × 4 495,30 = 944,01 €. Total facturé = 4 560,00 + 26,50 + 944,01 = <b>5 530,51 €</b>. Payé dans les 8 jours : 5 530,51 − 91,20 = 5 439,31 €.`,3),
+N(`Facture ADB Construction : pierres bleues 120 000 €, frais de port 250 €, emballages 275 €, conditions « au grand comptant sous escompte de 2 % ». Base TVA indiquée 117 850 €, TVA 24 748,50 €. Total à payer au grand comptant ?`,142873.50,'EUR',`Base = 120 000 − 2 % (2 400) + 250 de port = 117 850 € : les 275 € d'emballages sont <b>repris</b>, hors base. Total = 120 000 − 2 400 + 250 + 275 + 24 748,50 = <b>142 873,50 €</b>.`,3)],
+quiz:[Q(`Les emballages repris facturés…`,[`ne font pas partie de la base taxable`,`sont soumis à 21 %`,`sont un produit 700 pour le vendeur`,`sont une charge pour l'acheteur`],0,`Ils sont consignés et remboursés au retour : ni base taxable, ni TVA.`),
+Q(`Escompte ferme ou conditionnel : sur quel montant calcule-t-on la TVA ?`,[`Sur la base diminuée de l'escompte, dans les deux cas`,`Sur le prix brut`,`Sur le prix net avant escompte, dans les deux cas`,`Seulement sur l'escompte`],0,`Farde 4 : l'escompte, ferme ou conditionnel, ne fait pas partie de la base taxable.`),
+Q(`Avec un escompte conditionnel non utilisé, le client paie…`,[`le total facturé, sans déduire l'escompte`,`le total moins l'escompte`,`seulement la base taxable`,`la TVA uniquement`],0,`L'escompte conditionnel n'est acquis que si le client paie avant la date prévue.`),
+Q(`Ordre correct des réductions sur une facture :`,[`remise puis escompte`,`escompte puis remise`,`TVA puis remise`,`escompte puis TVA puis remise`],0,`La réduction commerciale vient avant la réduction financière.`)]},
+
+{title:'Le mécanisme de la TVA',short:'taxe à la consommation, forfaits',src:'OJ compta, exercices chapitre 3 (farde III) ; facture STEVENY (farde IV)',
+att:[`La TVA est un impôt <b>indirect</b>, supporté entièrement par le <b>consommateur final</b>.`,
+`Chaque assujetti verse à l'État la différence entre la TVA <b>due</b> sur ses ventes et la TVA <b>déductible</b> sur ses achats professionnels : paiements fractionnés.`,
+`Total de la TVA récoltée = TVA sur le prix de vente final = TVA sur la somme des valeurs ajoutées.`,
+`Voiture à usage mixte : forfait de <b>35 %</b> de TVA déductible (méthode 3, vu sur la facture STEVENY). La TVA non déductible s'ajoute au coût du véhicule.`,
+`Tes fichiers parlent aussi de forfaits pour le PC portable et le smartphone mixtes, mais n'en donnent pas les pourcentages : vérifie-les dans ton cours théorique.`,
+`Assurance : pas de TVA ; on inscrit le montant en grille 82.`],
+body:`<h3>Exemple de la farde : du bûcheron au client final (TVA 21 %)</h3><div class="scroll"><table><tr><th>Acteur</th><th>Achat HTVA</th><th>Vente HTVA</th><th>Valeur ajoutée</th><th>TVA versée à l'État</th></tr><tr><td>Bûcheron</td><td>0</td><td>250</td><td>250</td><td>52,50</td></tr><tr><td>Scierie</td><td>250</td><td>370</td><td>120</td><td>25,20</td></tr><tr><td>Ébéniste</td><td>370</td><td>600</td><td>230</td><td>48,30</td></tr><tr><td>Magasin</td><td>600</td><td>820</td><td>220</td><td>46,20</td></tr><tr><td><b>Total</b></td><td></td><td></td><td><b>820</b></td><td><b>172,20</b></td></tr></table></div><p>172,20 € = 21 % × 820 € : c'est exactement ce que paie le consommateur final.</p><h3>Voiture mixte : facture STEVENY</h3><p>Base 15 702,48 €, TVA 3 297,52 €. Déductible 35 % = 1 154,13 € (411). Non déductible 2 143,39 € ajoutée au véhicule : 241 = 17 845,87 €. Grilles : 83 = 17 845,87 (base + TVA non déductible) ; 59 = 1 154,13.</p>`,
+ex:[N(`Chaîne bûcheron (250 €) → scierie (370 €) → ébéniste (600 €) → magasin (820 €), prix HTVA, TVA 21 %. Combien l'ébéniste verse-t-il à l'État ?`,48.30,'EUR',`TVA due sur sa vente 21 % × 600 = 126,00 € ; TVA déductible sur son achat 21 % × 370 = 77,70 €. Il verse <b>48,30 €</b>, soit 21 % de sa valeur ajoutée (230 €).`,1),
+N(`Même chaîne : TVA totale supportée par le consommateur final ?`,172.20,'EUR',`21 % × 820 = <b>172,20 €</b>, égale à la somme des TVA versées par chaque intermédiaire.`,1),
+N(`Canard laqué achète une voiture Renault à usage mixte : 25 928,57 € TVAC (21 %), forfait 35 %. Montant de la TVA déductible ?`,1575,'EUR',`HTVA = 25 928,57 / 1,21 = 21 428,57 € ; TVA = 4 500,00 €. Déductible 35 % = <b>1 575,00 €</b>. Non déductible 2 925,00 €.`,2),
+N(`Suite : montant débité au compte 241 (et inscrit en grille 83) ?`,24353.57,'EUR',`241 = 21 428,57 + 2 925,00 (TVA non déductible) = <b>24 353,57 €</b>. Grille 83 = 24 353,57 ; grille 59 = 1 575,00.`,2),
+J(`Canard laqué : écris l'écriture et les grilles de la facture de vente de 10 menus à 60,00 € HTVA (TVA 21 %).`,[{l:'Facture de vente',e:[['400',726,0],['700',0,600],['451',0,126]],g:{'03':600,'54':126}}],`<span class="f">400/xx</span> Client 726,00 au débit ; <span class="f">700</span> Chiffre d'affaires 600,00 au crédit ; <span class="f">451</span> TVA due 126,00 au crédit. Journal des ventes. Grilles : <b>03</b> = 600,00 ; <b>54</b> = 126,00.`,1),
+J(`Canard laqué reçoit une imprimante à 400,00 € HTVA + TVA 21 %, puis la facture d'assurance de la camionnette (1 500,00 €). Écritures et grilles ?`,[{l:'Facture de l’imprimante',e:[['240',400,0],['411',84,0],['440',0,484]],g:{'82':400,'59':84}},{l:'Facture d’assurance',e:[['614',1500,0],['440',0,1500]],g:{'82':1500}}],`Imprimante (plus de 250 €, donc immobilisée) : <span class="f">240</span> 400,00 ; <span class="f">411</span> 84,00 ; à <span class="f">440/xx</span> 484,00. Grilles <b>82</b> = 400,00 (bien d'investissement de moins de 1 000 €) ; <b>59</b> = 84,00.<br>Assurance : <span class="f">614</span> 1 500,00 à <span class="f">440/xx</span> 1 500,00. Grille <b>82</b> = 1 500,00. Pas de TVA.`,2)],
+quiz:[Q(`Qui supporte réellement la TVA ?`,[`Le consommateur final`,`Le premier producteur`,`Chaque intermédiaire, définitivement`,`L'État`],0,`Les assujettis la récupèrent ; seul le consommateur final la garde à sa charge.`),
+Q(`Le détaillant a payé 0,15 € de TVA sur ses achats et facture 0,30 € de TVA. Sa déclaration présente…`,[`un solde de 0,15 € en faveur de l'État`,`un solde de 0,15 € en sa faveur`,`un solde de 0,30 € en faveur de l'État`,`un solde nul`],0,`TVA due 0,30 − TVA déductible 0,15 = 0,15 € à verser.`),
+Q(`Forfait de TVA déductible pour une voiture à usage mixte (méthode 3) :`,[`35 %`,`50 %`,`75 %`,`100 %`],0,`Facture STEVENY : 1 154,13 = 35 % de 3 297,52.`),
+Q(`La TVA non déductible sur un investissement…`,[`s'ajoute au coût de l'investissement`,`va en charge 64`,`est récupérée plus tard`,`n'est pas comptabilisée`],0,`Le 241 reprend la base + la TVA non déductible.`),
+Q(`Le consommateur final peut-il récupérer la TVA payée ?`,[`Non`,`Oui, toujours`,`Oui, sur demande`,`Seulement à l'étranger`],0,`Il n'est pas assujetti : il la supporte.`)]},
+
+{title:'Achats et ventes belges',short:'RRR, escompte, emballages, NC, travaux',src:'OJ compta, exercices chapitre 4 partie 1 (avec corrections)',
+att:[`Grille <b>83</b> : biens d'investissement de plus de 1 000 € ; en dessous (même immobilisés à partir de 250 €), grille 82.`,
+`Grilles 81, 82, 83 : on inscrit la <b>base taxable + la TVA non déductible</b>, pas le montant HTVA brut.`,
+`Frais accessoires repris sur la même facture → même compte que le bien. Facture séparée → compte spécifique.`,
+`Remise, <b>rabais</b> (défaut de qualité, retard), ristourne : réductions commerciales qui diminuent la base imposable et le CA net du vendeur.`,
+`Escompte = réduction <b>financière</b>. Acheteur : crédit 756 escompte obtenu. Vendeur : débit <b>653</b> escompte accordé (charge, pas produit).`,
+`Escompte conditionnel : enregistré seulement au <b>paiement</b>, s'il a lieu à temps.`,
+`Emballages repris : acheteur débit <b>405</b> (créance), vendeur crédit <b>445</b> (dette). Jamais en 700.`,
+`608 et 708 : uniquement pour les réductions commerciales des <b>notes de crédit</b>.`,
+`Travaux immobiliers : 6 % (habitation privée de 10 ans ou plus, consommateur final), 21 % (bâtiment neuf), autoliquidation si le client est assujetti (vendeur grille 45 ; acheteur 87, 56, 59 + 82/83).`],
+body:`<h3>Écritures types</h3><div class="scroll"><table><tr><th>Cas</th><th>Acheteur</th><th>Vendeur</th></tr><tr><td>Facture simple</td><td>604/61/24x + 411 à 440</td><td>400 à 700 + 451</td></tr><tr><td>Escompte ferme</td><td>… et 756 au crédit</td><td>… et 653 au débit</td></tr><tr><td>Emballages repris</td><td>405 au débit</td><td>445 au crédit</td></tr><tr><td>Note de crédit (RRR)</td><td>440 à 608 + 411</td><td>708 + 451 à 400</td></tr><tr><td>Retour de marchandises</td><td>440 à 604 + 411</td><td>708 + 451 à 400</td></tr><tr><td>Travaux immobiliers autoliquidés</td><td>22/61 + 411 à 440 + 4513</td><td>400 à 700 (sans TVA)</td></tr></table></div><h3>Grilles d'une note de crédit</h3><p>Acheteur : la base vient en négatif dans sa grille (ex. 81 : −600), en <b>85</b> (+600) et la TVA à reverser en <b>63</b>. Vendeur : base en <b>49</b>, TVA en <b>64</b>.</p>`,
+ex:[N(`MOBIKAE facture à la librairie PLUME des étagères : 1 300,00 € HTVA (21 %), remise 5 %. Total TVAC ?`,1494.35,'EUR',`Net = 1 300 × 0,95 = 1 235,00 € ; TVA = 259,35 € ; total <b>1 494,35 €</b>.`,1),
+N(`Le grossiste LITOUT livre 250 BD à 5,00 € HTVA (6 %), remise 7 %. Total TVAC ?`,1232.25,'EUR',`Brut 1 250 ; remise 87,50 → net 1 162,50 € ; TVA 6 % = 69,75 € ; total <b>1 232,25 €</b>.`,1),
+J(`Comptabilise la facture MOBIKAE (étagères 1 235,00 € HTVA + 259,35 € de TVA) chez l'acheteur PLUME et chez le vendeur, avec les grilles.`,[{l:'Chez l’acheteur PLUME',e:[['240',1235,0],['411',259.35,0],['440',0,1494.35]],g:{'83':1235,'59':259.35}},{l:'Chez le vendeur MOBIKAE',e:[['400',1494.35,0],['700',0,1235],['451',0,259.35]],g:{'03':1235,'54':259.35}}],`<b>Acheteur</b> : <span class="f">240</span> Mobilier 1 235,00 ; <span class="f">411</span> TVA à récupérer 259,35 ; à <span class="f">440/xx</span> MOBIKAE 1 494,35. Grilles 83 = 1 235,00 ; 59 = 259,35.<br><b>Vendeur</b> : <span class="f">400/xx</span> PLUME 1 494,35 ; à <span class="f">700</span> CA 1 235,00 ; à <span class="f">451</span> TVA due 259,35. Grilles 03 = 1 235,00 ; 54 = 259,35.`,2),
+J(`Facture FONDU (604 3 899,50 ; 411 802,69 ; 440 4 702,19 ; escompte conditionnel 77,19). Le client paie dans le délai. Écris l'ECB chez l'acheteur et chez le vendeur.`,[{l:'ECB chez l’acheteur',e:[['440',4702.19,0],['756',0,77.19],['550',0,4625]]},{l:'ECB chez le vendeur',e:[['550',4625,0],['653',77.19,0],['400',0,4702.19]]}],`<b>Acheteur</b> : <span class="f">440/xx</span> FONDU 4 702,19 au débit ; à <span class="f">756</span> Escompte obtenu 77,19 ; à <span class="f">550</span> CCB 4 625,00.<br><b>Vendeur</b> : <span class="f">550</span> CCB 4 625,00 ; <span class="f">653</span> Escompte accordé 77,19 ; à <span class="f">400/xx</span> DUPONT 4 702,19.<br>Si le paiement arrive en retard : simplement 440 à 550 (ou 550 à 400) pour 4 702,19.`,2),
+J(`ABC SRL vend à ÉPICERIE DU PONT : marchandises 1 900,00 € HTVA (1 100 à 6 % et 800 à 21 %), TVA 234,00 €, emballages repris 15,00 €. Écritures des deux côtés, avec grilles.`,[{l:'Chez le vendeur ABC SRL',e:[['400',2149,0],['700',0,1900],['451',0,234],['445',0,15]],g:{'01':1100,'03':800,'54':234}},{l:'Chez l’acheteur ÉPICERIE DU PONT',e:[['604',1900,0],['411',234,0],['405',15,0],['440',0,2149]],g:{'81':1900,'59':234}}],`<b>Vendeur</b> : <span class="f">400/xx</span> 2 149,00 ; à <span class="f">700</span> 1 900,00 ; à <span class="f">451</span> 234,00 ; à <span class="f">445</span> Dettes emballages 15,00. Grilles 01 = 1 100 ; 03 = 800 ; 54 = 234.<br><b>Acheteur</b> : <span class="f">604</span> 1 900,00 ; <span class="f">411</span> 234,00 ; <span class="f">405</span> Créance emballages 15,00 ; à <span class="f">440/xx</span> 2 149,00. Grilles 81 = 1 900 ; 59 = 234.`,2),
+J(`Le plombier Aurelius (assujetti) facture 300,00 € HTVA de réparation dans un immeuble résidentiel. Écriture et grilles : 1) M. Dupont, bâtiment de 20 ans, habitation privée ; 2) M. Dupont, bâtiment en construction ; 3) ABC SRL assujettie, mention « Autoliquidation ».`,[{l:'1) M. Dupont, habitation privée de 20 ans',e:[['400',318,0],['700',0,300],['451',0,18]],g:{'01':300,'54':18}},{l:'2) M. Dupont, bâtiment en construction',e:[['400',363,0],['700',0,300],['451',0,63]],g:{'03':300,'54':63}},{l:'3) ABC SRL, « Autoliquidation »',e:[['400',300,0],['700',0,300]],g:{'45':300}}],`1) <span class="f">400</span> 318,00 ; à 700 300,00 ; à 451 18,00. Grilles 01 = 300 ; 54 = 18 (6 %).<br>2) <span class="f">400</span> 363,00 ; à 700 300,00 ; à 451 63,00. Grilles 03 = 300 ; 54 = 63 (21 %).<br>3) <span class="f">400</span> 300,00 ; à 700 300,00. Grille <b>45</b> = 300. Pas de TVA facturée.`,3),
+J(`BATITOUT facture à ACHETOUT (assujetti) des travaux de construction de 6 200,00 € en autoliquidation. Écriture chez l'acheteur avec les grilles.`,[{l:'Chez l’acheteur ACHETOUT',e:[['221',6200,0],['411',1302,0],['440',0,6200],['4513',0,1302]],g:{'83':6200,'87':6200,'59':1302,'56':1302}}],`<span class="f">221</span> Construction 6 200,00 ; <span class="f">411</span> TVA à récupérer 1 302,00 ; à <span class="f">440/xx</span> BATITOUT 6 200,00 ; à <span class="f">4513</span> TVA due sur TI 1 302,00. Grilles 83 = 6 200 ; 87 = 6 200 ; 59 = 1 302 ; 56 = 1 302.`,3)],
+quiz:[Q(`Du point de vue du vendeur, l'escompte octroyé est…`,[`une charge financière, débit 653`,`un produit financier, crédit 756`,`une diminution du CA, 708`,`une dette, 445`],0,`Correction de la farde : ce n'est pas un produit pour le vendeur.`),
+Q(`Le rabais est accordé pour…`,[`un défaut de qualité ou un retard`,`un paiement rapide`,`un volume d'achats sur une période`,`le retour d'emballages`],0,`La ristourne, elle, porte sur un volume d'affaires.`),
+Q(`Une réduction commerciale…`,[`diminue la base imposable`,`augmente la base imposable`,`n'a pas d'effet sur la TVA`,`se comptabilise toujours en 653`],0,`Moins de prix, moins de base taxable.`),
+Q(`L'achat d'un mobilier de 810 € HTVA va en grille…`,[`82`,`83`,`81`,`86`],0,`Grille 83 seulement au-delà de 1 000 € (document Fiducial de la farde).`),
+Q(`Dans les grilles 81, 82 et 83 on inscrit…`,[`la base taxable + la TVA non déductible`,`le montant TVAC`,`le montant brut avant remise`,`la TVA déductible`],0,`Correction vrai/faux de l'exercice 1.1.`),
+Q(`Pour l'acheteur, les emballages repris facturés vont au débit du compte…`,[`405`,`604`,`445`,`61`],0,`C'est une créance sur le fournisseur.`),
+Q(`L'escompte conditionnel est enregistré…`,[`au moment du paiement, s'il a lieu dans le délai`,`toujours sur la facture`,`jamais`,`à la fin de l'exercice`],0,`Hypothèse 2 de la facture FONDU : il apparaît dans l'ECB.`),
+Q(`Plombier, habitation privée de plus de 10 ans, client consommateur final : taux ?`,[`6 %`,`21 %`,`12 %`,`Autoliquidation`],0,`Conditions reprises sur les factures de Les greniers de Manon.`),
+Q(`Une note de crédit…`,[`diminue la dette du client`,`augmente la dette du client`,`ne concerne que la TVA`,`remplace la facture`],0,`C'est la note de débit qui l'augmente.`)]},
+
+{title:'Opérations intracommunautaires, import et export',short:'grilles 44, 46, 86, 87, 55, 57',src:'OJ compta, chapitre 4 partie 2 ; Farde V (déclaration MOVING STORE, écritures données)',
+att:[`Livraison de biens à un assujetti d'un autre État membre : facture <b>sans TVA</b> (« autoliquidation »), grille <b>46</b>.`,
+`Service à un assujetti d'un autre État membre : sans TVA, grille <b>44</b>.`,
+`Notes de crédit sur ces opérations : grille <b>48</b> (relative aux grilles 44 et 46).`,
+`Acquisition intracommunautaire : l'acheteur calcule lui-même la TVA : débit 411, crédit <b>4511</b> TVA due sur AI. Grilles 86 (base), 55 (TVA due), 59 (déductible), avec la grille de nature 81/82/83, comme pour les travaux autoliquidés.`,
+`Importation avec report de perception : débit 411, crédit <b>4515</b>. Grilles 87 (base), <b>57</b> (TVA), 59.`,
+`Vente à un particulier d'un autre État membre (sans n° de TVA) : TVA belge appliquée (facture 124/20N, 21 %).`,
+`Ne confonds pas Europe et Union européenne : Norvège, Suisse, Royaume-Uni, Islande… ne sont pas des États membres.`],
+body:`<h3>Écritures données dans la farde V (MOVING STORE BIKE SHOP)</h3><div class="scroll"><table><tr><th>Pièce</th><th>Écriture</th><th>Grilles</th></tr><tr><td>FV vélos à BIKE FR LILLE (assujetti FR)</td><td>400 à 70 : 5 268,00</td><td>46</td></tr><tr><td>FV formation à BIKE FR LILLE</td><td>400 à 70 : 330,00</td><td>44</td></tr><tr><td>NCV remise sur la FV intracom</td><td>708 à 400 : 275,00</td><td>48</td></tr><tr><td>FA porte coulissante (TI autoliquidés)</td><td>22 10 913,89 + 411 2 291,92 à 440 10 913,89 + 4513 2 291,92</td><td>83, 87, 56, 59</td></tr><tr><td>FA import BECK TEK (report de perception)</td><td>604 146,79 + 411 30,83 à 440 146,79 + 4515 30,83</td><td>81, 87, 57, 59</td></tr><tr><td>FA PROFILTRA (acquisition intracom)</td><td>612 89,50 + 411 18,80 à 440 89,50 + 4511 18,80</td><td>82, 86, 55, 59</td></tr></table></div><p class="note">Les exercices 8 à 11 de la farde IV partie 2 n'ont pas de corrigé dans tes fichiers : les grilles ci-dessus sont celles qui se déduisent du formulaire de déclaration et des écritures fournies.</p>`,
+ex:[J(`MOVING STORE (Belgique) livre 10 vélos pour 5 268,00 € à BIKE FR LILLE, assujetti français (n° FR). Écriture et grille.`,[{l:'Facture de vente',e:[['400',5268,0],['70',0,5268]],g:{'46':5268}}],`<span class="f">400/xx</span> BIKE FR LILLE 5 268,00 ; à <span class="f">70</span> Chiffre d'affaires 5 268,00. Pas de TVA belge (autoliquidation par le client). Grille <b>46</b> = 5 268,00.`,1),
+J(`MOVING STORE reçoit de PROFILTRA (fournisseur néerlandais) une facture de fournitures de 89,50 € sans TVA. Calcule la TVA belge (21 %), écris l'écriture et les grilles.`,[{l:'Facture PROFILTRA',e:[['612',89.5,0],['411',18.8,0],['440',0,89.5],['4511',0,18.8]],g:{'82':89.5,'86':89.5,'55':18.8,'59':18.8}}],`TVA = 21 % × 89,50 = 18,80 €. <span class="f">612</span> Fournitures 89,50 ; <span class="f">411</span> TVA à récupérer 18,80 ; à <span class="f">440/xx</span> PROFILTRA 89,50 ; à <span class="f">4511</span> TVA due sur AI 18,80. Grilles 82 = 89,50 ; 86 = 89,50 ; 55 = 18,80 ; 59 = 18,80.`,2),
+J(`Importation de marchandises de BECK TEK (hors UE) pour 146,79 €, avec report de perception. Écriture et grilles.`,[{l:'Importation',e:[['604',146.79,0],['411',30.83,0],['440',0,146.79],['4515',0,30.83]],g:{'81':146.79,'87':146.79,'57':30.83,'59':30.83}}],`<span class="f">604</span> 146,79 ; <span class="f">411</span> 30,83 ; à <span class="f">440/xx</span> 146,79 ; à <span class="f">4515</span> TVA due sur importation 30,83. Grilles 81 = 146,79 ; 87 = 146,79 ; 57 = 30,83 ; 59 = 30,83.`,3)],
+quiz:[Q(`Lequel de ces achats de LIDL Belgique est intracommunautaire ?`,[`Pâtes d'Italie`,`Vin de Norvège`,`Thé du Royaume-Uni`,`Boissons de Saint-Marin`],0,`L'Italie est un État membre de l'UE ; les trois autres pays non.`),
+Q(`Livraison intracommunautaire de biens exemptée : grille…`,[`46`,`03`,`44`,`86`],0,`44 = services ; 86 = acquisitions à l'entrée.`),
+Q(`La TVA due sur une acquisition intracommunautaire s'enregistre au crédit du compte…`,[`4511`,`4510`,`4513`,`4515`],0,`4510 ventes, 4513 travaux immobiliers, 4515 importations.`),
+Q(`TVA sur une importation avec report de perception : grille…`,[`57`,`55`,`56`,`54`],0,`Formulaire : B. TVA relative aux importations avec report de perception.`),
+Q(`Note de crédit délivrée sur une livraison intracommunautaire : grille…`,[`48`,`49`,`84`,`85`],0,`48 = NC relatives aux opérations des grilles 44 et 46.`),
+Q(`Au Bon Vin vend du vin à un particulier français sans numéro de TVA :`,[`TVA belge 21 % facturée`,`Exonération, grille 46`,`Autoliquidation par le client`,`Grille 47`],0,`Facture 124/20N : TVA 21 % appliquée.`)]},
+
+{title:'Factures d\'acompte',short:'calcul des tranches',src:'OJ compta, chapitre 4 partie 3 (énoncés sans corrigé)',
+att:[`Tes fichiers ne contiennent que les énoncés (KONGERE/BUROTEX, JAMOTTE/TORRE, DITEX, PRALINOU, ALPHA/BETA), sans corrigé ni théorie : je ne t'invente pas de règle d'exigibilité.`,
+`Ce que tu peux déjà sécuriser : le calcul de chaque tranche HTVA et de sa TVA.`,
+`Sur une facture définitive, l'acompte déjà facturé est <b>déduit</b> (ex. note d'honoraires : 528,25 € TVAC − 100,00 € d'acompte = 428,25 € à payer).`],
+body:`<p>Demande la théorie de la farde IV partie 3 à ton professeur ou dépose-la dans le projet : la fiche sera complétée dès qu'elle sera disponible.</p>`,
+ex:[N(`KONGERE commande un ordinateur de 37 500 € HTVA (21 %) : 30 % facturés à la commande. TVA de cette première facture ?`,2362.50,'EUR',`Tranche = 30 % × 37 500 = 11 250 € HTVA ; TVA = 21 % × 11 250 = <b>2 362,50 €</b>.`,1),
+N(`Suite : TVA de la deuxième facture (60 %) ?`,4725,'EUR',`60 % × 37 500 = 22 500 € ; TVA = <b>4 725,00 €</b>.`,1),
+N(`Suite : montant TVAC de la facture du solde ?`,4537.50,'EUR',`Solde 10 % = 3 750 € HTVA ; TVA 787,50 € ; TVAC <b>4 537,50 €</b>.`,2)],
+quiz:[]},
+
+{title:'Déclaration TVA et OD de TVA',short:'XX, YY, 71/72, C/C TVA',src:'OJ compta, Farde V Décla et OD TVA',
+att:[`<b>XX</b> = 54 + 55 + 56 + 57 + 61 + 63 (taxes dues). <b>YY</b> = 59 + 62 + 64 (taxes déductibles).`,
+`Une seule grille de solde : <b>71</b> = XX − YY (taxe due à l'État) ou <b>72</b> = YY − XX (somme due par l'État).`,
+`L'OD de TVA <b>solde</b> les comptes de TVA de la période : débit des 451x (dues), crédit des 411 (déductibles), différence vers le compte courant TVA.`,
+`4512 C/C TVA = dette envers l'administration ; 4112 C/C TVA = créance. Une créance de la période précédente non remboursée vient compenser la nouvelle dette.`,
+`Grille 71 ≠ situation finale : la grille ne tient pas compte du solde reporté de la période précédente.`,
+`Assujetti mensuel ou trimestriel : la période de la déclaration suit celle de l'OD.`],
+body:`<h3>Grilles du formulaire</h3><div class="scroll"><table><tr><th>Cadre</th><th>Grilles</th></tr><tr><td>II Sorties</td><td>01, 02, 03 (6, 12, 21 %) ; 44 services intracom ; 45 TVA due par le cocontractant ; 46 livraisons intracom ; 47 autres exemptées ; 48 NC sur 44/46 ; 49 autres NC</td></tr><tr><td>III Entrées</td><td>81 marchandises ; 82 services et biens divers ; 83 investissements ; 84 NC sur 86/88 ; 85 autres NC ; 86 acquisitions intracom ; 87 autres opérations TVA due par le déclarant ; 88 services intracom</td></tr><tr><td>IV Taxes dues</td><td>54 (sur 01-03) ; 55 (sur 86 et 88) ; 56 (sur 87 sauf import avec report) ; 57 (import avec report) ; 61 régularisations ; 63 TVA à reverser sur NC reçues</td></tr><tr><td>V Taxes déductibles</td><td>59 TVA déductible ; 62 régularisations ; 64 TVA à récupérer sur NC délivrées</td></tr><tr><td>VI Solde</td><td>71 ou 72</td></tr></table></div><h3>Lire une OD (exercice 3.3)</h3><p>Débit 4510 4 100, 4511 325, 4513 315 (= 4 740 dus) ; crédit 4110 4 000 (déductible), 4112 390, 4512 350. Grille 71 = 4 740 − 4 000 = 740. La créance de 390 de la période précédente est utilisée : il reste une <b>dette de 350</b> (4512).</p>`,
+ex:[N(`Déclaration : 54 = 2 100 ; 55 = 210 ; 56 = 63 ; 57 = 30 ; 63 = 12 ; 59 = 2 600 ; 64 = 40. Montant de la grille de solde (positif pour 71, négatif pour 72) ?`,-225,'EUR',`XX = 2 100 + 210 + 63 + 30 + 12 = 2 415. YY = 2 600 + 40 = 2 640. YY > XX : grille <b>72 = 225</b>, somme due par l'État. Réponse attendue : −225.`,1),
+N(`OD de l'exercice 3.3 : 4510 4 100 ; 4511 325 ; 4513 315 au débit ; 4110 4 000 au crédit. Montant de la grille 71 ?`,740,'EUR',`Taxes dues 4 740 − taxes déductibles 4 000 = <b>740 €</b>.`,2),
+N(`Suite : avec une créance de 390 € (4112) de la période précédente, montant final de la dette envers l'administration ?`,350,'EUR',`740 − 390 = <b>350 €</b>, au crédit de 4512 C/C TVA (dette).`,2),
+J(`Comptes de TVA fin de trimestre : 4510 SC 4 100 ; 4511 SC 325 ; 4513 SC 315 ; 4110 SD 4 000 ; 4112 SD 390 (créance du trimestre précédent). Écris l'OD de TVA.`,[{l:'OD de TVA',e:[['4510',4100,0],['4511',325,0],['4513',315,0],['4110',0,4000],['4112',0,390],['4512',0,350]]}],`<span class="f">4510</span> 4 100,00 ; <span class="f">4511</span> 325,00 ; <span class="f">4513</span> 315,00 au débit ; à <span class="f">4110</span> 4 000,00 ; à <span class="f">4112</span> 390,00 ; à <span class="f">4512</span> 350,00. JOD, OD TVA. Tous les comptes de TVA de la période sont soldés ; il reste une dette de 350 €.`,3)],
+quiz:[Q(`XX regroupe les grilles…`,[`54, 55, 56, 57, 61, 63`,`59, 62, 64`,`01, 02, 03`,`81, 82, 83`],0,`Taxes dues (cadre IV).`),
+Q(`YY regroupe les grilles…`,[`59, 62, 64`,`54, 55, 56`,`71, 72`,`84, 85, 86`],0,`Taxes déductibles (cadre V).`),
+Q(`Si YY > XX, on complète…`,[`la grille 72`,`la grille 71`,`les deux grilles`,`la grille 61`],0,`72 = sommes dues par l'État.`),
+Q(`Le compte 4512 C/C TVA représente…`,[`une dette envers l'administration TVA`,`une créance sur l'administration`,`la TVA déductible`,`la TVA due sur ventes`],0,`4112 serait la créance.`),
+Q(`L'objectif de l'OD de TVA est de…`,[`solder les comptes de TVA de la période et dégager la dette ou la créance`,`enregistrer les ventes du mois`,`payer la TVA`,`corriger les factures`],0,`Elle prépare la réconciliation avec la déclaration.`),
+Q(`Grille 64 :`,[`TVA à récupérer mentionnée sur les notes de crédit délivrées`,`TVA à reverser sur les NC reçues`,`TVA sur importation`,`TVA due sur travaux`],0,`63 = TVA à reverser sur NC reçues.`)]},
+
+{title:'Opérations financières : caisse et banque',short:'livre de caisse, comptes 58',src:'OJ compta, Farde VI Financiers et dossier EVENTS',
+att:[`Livre de caisse : solde initial + entrées − sorties = solde final, ligne par ligne.`,
+`Les virements internes (caisse vers banque, banque vers banque, ventes payées par carte en attente de l'ECB) passent par les comptes <b>58</b>, qui doivent tous être <b>soldés</b> à la fin.`,
+`Escompte conditionnel : vérifie la date de paiement. Hors délai, pas d'escompte : le client paie tout.`,
+`Intérêts débiteurs sur le CCB = charge financière ; intérêts créditeurs = produit financier, reçus nets du précompte mobilier (30 %).`,
+`Cartes de crédit : la commission diminue le montant versé sur le compte.`,
+`Ventes au comptoir : une facture globale du mois, puis les modes de paiement (liquide, débit, crédit, Auxifina).`],
+body:`<h3>Exemple : intérêts créditeurs nets</h3><p>ECB : intérêts nets 1 050 € avec un précompte mobilier de 30 %. Le montant brut vaut 1 050 / 0,70 = 1 500 € ; précompte = 450 €.</p><h3>Exemple : bijouterie CADEAUREVE</h3><p>Ventes au comptoir de décembre 18 809,40 € TVAC = 15 545,79 € HTVA + 3 263,61 € de TVA. Paiements : liquide 1 258,40 ; débit 7 200,90 ; crédit 8 400,10 (commission 138,60, versé 8 261,50) ; Auxifina 1 950,00 (commission 39,00).</p>`,
+ex:[N(`Livre de caisse ACHETOUT, novembre : solde initial 1 500 € ; paiement FA 132 116 € ; client DUPONT paie 432 € ; car wash 8 € ; prélèvement du gérant 700 € ; loyer encaissé 800 €. Solde final ?`,1908,'EUR',`1 500 − 116 + 432 − 8 − 700 + 800 = <b>1 908 €</b>.`,1),
+N(`ECB : intérêts créditeurs nets de 1 050 € sur un compte à terme, précompte mobilier 30 %. Montant brut des intérêts ?`,1500,'EUR',`Net = 70 % du brut → brut = 1 050 / 0,70 = <b>1 500 €</b> (précompte 450 €).`,1),
+N(`CADEAUREVE : ventes au comptoir 18 809,40 € TVAC (21 %). Chiffre d'affaires HTVA ?`,15545.79,'EUR',`18 809,40 / 1,21 = <b>15 545,79 €</b> ; TVA = 3 263,61 €.`,2),
+N(`BUROTIC : fournitures 350,00 € HTVA (21 %), paiement à 30 jours fin de mois ou à 8 jours sous escompte de 3 %. Payé dans les 8 jours. Montant débité sur le CCB ?`,410.80,'EUR',`Escompte 10,50 € ; base 339,50 € ; TVA 71,30 € ; facture 421,30 €. Paiement = 421,30 − 10,50 = <b>410,80 €</b>. ECB : 440 421,30 à 756 10,50 et 550 410,80.`,2),
+N(`LIONDOR : facture du 04/11 de 9 590,00 € HTVA (21 %), 60 jours fin de mois ou 8 jours sous escompte de 2 %. Le client paie le 31/01. Montant reçu ?`,11563.62,'EUR',`Escompte conditionnel : base 9 590 − 191,80 = 9 398,20 ; TVA 1 973,62 ; facture 9 590,00 + 1 973,62 = 11 563,62 €. Paiement bien après 8 jours : pas d'escompte, il paie <b>11 563,62 €</b>. ECB : 550 à 400.`,3),
+J(`La SRL Plume transfère 2 000 € de son CCB ING vers son CCB BNP Paribas Fortis ; les deux ECB arrivent à des dates différentes. Comment le comptabiliser ?`,[{l:'ECB ING',e:[['58',2000,0],['550',0,2000]]},{l:'ECB BNP Paribas Fortis',e:[['550',2000,0],['58',0,2000]]}],`Par un compte de virements internes <span class="f">58</span>. ECB ING : 58 à 550 ING 2 000,00. ECB BNP : 550 BNP à 58 2 000,00. Après les deux écritures, le 58 est soldé.`,2)],
+quiz:[Q(`Les comptes 58 en fin de période doivent être…`,[`soldés`,`débiteurs`,`créditeurs`,`reportés au bilan`],0,`Rappel en gras de la farde VI.`),
+Q(`Intérêts débiteurs sur le CCB :`,[`charge financière`,`produit financier`,`diminution de dette`,`charge d'exploitation`],0,`Classe 65.`),
+Q(`Un client paie bien après le délai d'escompte conditionnel :`,[`il paie le total facturé`,`il déduit quand même l'escompte`,`le vendeur passe 653`,`la TVA est recalculée`],0,`L'escompte conditionnel n'est acquis que dans le délai.`),
+Q(`Un transfert de la caisse vers la banque est…`,[`une opération improductive (virement interne)`,`un produit`,`une charge`,`une vente`],0,`Deux comptes de trésorerie, via un 58.`)]}
+]};
+
+const MATHS={id:'maths',name:'Maths financières',color:'#ff3b30',calc:true,sub:'Statistique et mathématiques financières, partie II : théorie des chapitres 1 à 4 et fascicule 2026-2027.',chapters:[
+{title:'Les pourcentages',short:'en dehors, en dedans, TVA',src:'Maths financières, 1. Les pourcentages (cours du 19/10/2026) ; fascicule, partie 1',
+att:[`<b>Toujours les unités</b> (EUR, %, années) : une réponse sans unité est comptée fausse.`,
+`Méthode imposée : poser l'inconnue → traduire en équation → résoudre → vérifier.`,
+`Repère la <b>base</b> : marge sur PA ou marge sur PV, ce n'est pas la même chose.`,
+`Pourcentage <b>en dehors</b> (inconnue plus grande que la base) : X = base / (1 − %).`,
+`Pourcentage <b>en dedans</b> (TVA comprise) : PV HTVA = PV TVAC / 1,21.`,
+`10 % du PA = 9,09 % du PV ; 25 % du PV = 33,33 % du PA.`,
+`Des réductions successives <b>ne s'additionnent pas</b> : 10 % puis 6 % donnent 15,4 %, pas 16 %.`],
+body:`<h3>Les trois situations</h3><div class="scroll"><table><tr><th>Cas</th><th>On connaît</th><th>Formule</th><th>Exemple du cours</th></tr><tr><td>Simple</td><td>la base</td><td><span class="f">base × %</span></td><td>12,5 % de 150 000 = 18 750 EUR</td></tr><tr><td>En dehors</td><td>PA, marge sur PV</td><td><span class="f">PV = PA / (1 − %)</span></td><td>89,25 / 0,75 = 119 EUR</td></tr><tr><td>En dedans</td><td>PV TVAC</td><td><span class="f">HTVA = TVAC / 1,21</span></td><td>24,20 / 1,21 = 20 EUR</td></tr></table></div><h3>Variation et correspondance</h3><p>Variation en % = (prix après − prix avant) / prix avant × 100. Facture d'eau de 295 à 212 EUR : −28,14 %.</p><p>Pour passer d'une marge sur PA à une marge sur PV, prends un exemple chiffré : PA = 100, bénéfice 10, PV 110 → 10 / 110 = 9,09 % du PV.</p><h3>Calcul par tranches</h3><p>Héritage de 56 250 EUR : 12 500 × 20 % + 12 500 × 25 % + 25 000 × 30 % + 6 250 × 40 % = 15 625 EUR. Chaque tranche a son propre taux.</p>`,
+ex:[N(`Machines à laver achetées 425 € HTVA pièce. Marge de 65 % sur le prix d'achat. Prix de vente HTVA ?`,701.25,'EUR',`Pourcentage simple sur le PA : PV = 425 × 1,65 = <b>701,25 EUR</b>. Prix affiché TVAC : 701,25 × 1,21 = 848,51 EUR.`,1),
+N(`Télévisions achetées 315 € HTVA. Marge de 65 % sur le prix de <b>vente</b>. PV HTVA ?`,900,'EUR',`Pourcentage en dehors : PV = PA + 0,65 PV → 0,35 PV = 315 → PV = <b>900 EUR</b>. Vérification : 65 % × 900 = 585 = 900 − 315. Prix affiché : 1 089 EUR.`,1),
+N(`Appareil acheté 73,00 €. PV pour gagner 15 % du PV ?`,85.88,'EUR',`PV = 73 / 0,85 = <b>85,88 EUR</b>. Le bénéfice (12,88 EUR) représente 17,65 % du PA.`,1),
+N(`Prix affiché 64,86 € TVAC, obtenu à 61,61 €. Pourcentage de remise ?`,5.01,'%',`(64,86 − 61,61) / 64,86 × 100 = <b>5,01 %</b>.`,1),
+N(`PV = PA majoré de 35 %. Le PA augmente de 10 %, le PV ne change pas. Nouvelle marge sur PA ?`,22.73,'%',`Avec PA = 100 : PV = 135, nouveau PA = 110. Marge = 25 / 110 = <b>22,73 %</b>.`,2),
+N(`Deux commerçants successifs : le 1er gagne 25 % sur son PV, le 2e 40 % sur son PA. Le 2e vend 111,55 €. Prix d'achat du 1er ?`,59.76,'EUR',`PA du 2e = 111,55 / 1,40 = 79,68 EUR = PV du 1er. PA du 1er = 79,68 × 0,75 = <b>59,76 EUR</b>.`,2),
+N(`Produit vendu 6 197,34 € TVAC (21 %). Après déduction de la TVA, bénéfice de 45 % sur le PA. Montant du bénéfice ?`,1589.51,'EUR',`HTVA = 6 197,34 / 1,21 = 5 121,77 EUR. PV = 1,45 PA → PA = 3 532,25 EUR. Bénéfice = <b>1 589,51 EUR</b>.`,3)],
+quiz:[Q(`À quel pourcentage du PV correspond un bénéfice de 10 % du PA ?`,[`9,09 %`,`10 %`,`11,11 %`,`90,91 %`],0,`PA 100, PV 110 : 10 / 110 = 9,09 %.`),
+Q(`25 % du PV correspond à…`,[`33,33 % du PA`,`25 % du PA`,`20 % du PA`,`75 % du PA`],0,`PV 100, PA 75 : 25 / 75 = 33,33 %.`),
+Q(`Voiture à 25 000 € : quelle offre est la meilleure ?`,[`Une réduction de 16 %`,`10 % puis 6 %`,`8 % puis 8 %`,`6 % puis 10 %`],0,`16 % : 21 000 € ; les réductions successives donnent 21 150 ou 21 160 €.`),
+Q(`Prix TVA 21 % comprise : 24,20 €. Prix HTVA ?`,[`20,00 €`,`19,12 €`,`29,28 €`,`21,00 €`],0,`Pourcentage en dedans : 24,20 / 1,21.`),
+Q(`Réponse « 119 » sans unité à l'examen :`,[`comptée fausse`,`acceptée`,`demi-point`,`acceptée si le calcul est juste`],0,`Instruction générale du cours.`),
+Q(`PA 89,25 €, on veut gagner 25 % du PV. Équation correcte :`,[`PV = 89,25 + 0,25 PV`,`PV = 89,25 × 1,25`,`PV = 89,25 − 0,25 PV`,`PV = 89,25 / 1,25`],0,`L'inconnue (PV) est la base du pourcentage : en dehors.`)]},
+
+{title:'Les intérêts simples',short:'I = C0·i·n, jours',src:'Maths financières, 2. Les intérêts simples (cours du 09/11/2026) ; fascicule, partie 3',
+att:[`Pas de capitalisation : le capital reste le même, les intérêts sont <b>identiques</b> à chaque période.`,
+`Cohérence taux / période : <b>i/12</b> si n est en mois, <b>i/365</b> si n est en jours.`,
+`Nombre de jours : du <b>lendemain</b> du placement au dernier jour (29 septembre au 3 octobre = 4 jours).`,
+`Cₙ = C₀ (1 + i·n) et C₀ = Cₙ / (1 + i·n).`,
+`En intérêts simples, le taux mensuel équivalent = taux annuel / 12.`],
+body:`<h3>Formules</h3><div class="scroll"><table><tr><th>On cherche</th><th>Formule</th><th>Exemple (100 EUR, 4 %, 3 ans)</th></tr><tr><td>Intérêt</td><td><span class="f">I = C₀·i·n</span></td><td>12 EUR</td></tr><tr><td>Capital</td><td><span class="f">C₀ = I / (i·n)</span></td><td>100 EUR</td></tr><tr><td>Taux</td><td><span class="f">i = I / (C₀·n)</span></td><td>4 %</td></tr><tr><td>Durée</td><td><span class="f">n = I / (C₀·i)</span></td><td>3 ans</td></tr><tr><td>Valeur acquise</td><td><span class="f">Cₙ = C₀ (1 + i·n)</span></td><td>112 EUR</td></tr><tr><td>Valeur actuelle</td><td><span class="f">C₀ = Cₙ / (1 + i·n)</span></td><td>100 EUR</td></tr></table></div><h3>Compter les jours</h3><p>Du 16 octobre au 24 décembre : 15 jours en octobre (17 au 31), 30 en novembre, 24 en décembre = 69 jours. 7 500 EUR à 2 % : I = 7 500 × 0,02 / 365 × 69 = 28,36 EUR.</p>`,
+ex:[N(`Intérêt de 990,00 € placés à 2,5 % l'an pendant 130 jours ?`,8.82,'EUR',`I = 990 × 0,025 / 365 × 130 = <b>8,82 EUR</b>.`,1),
+N(`2 141,80 € placés 3 ans et 6 mois rapportent 300,00 €. Taux annuel ?`,4,'%',`i = 300 / (2 141,80 × 3,5) = 0,04 = <b>4,00 %</b>.`,1),
+N(`M. Dupont doit rembourser 7 892,50 € dans 10 mois. Taux annuel simple 3 %. Valeur actuelle de la dette ?`,7700,'EUR',`C₀ = 7 892,50 / (1 + 0,03 × 10/12) = <b>7 700,00 EUR</b>.`,1),
+N(`Valeur actuelle d'un capital placé à 2,25 % du 10 mars au 20 juin, qui vaut alors 350,00 € ?`,347.81,'EUR',`Jours : 21 (mars) + 30 (avril) + 31 (mai) + 20 (juin) = 102. C₀ = 350 / (1 + 0,0225 × 102/365) = <b>347,81 EUR</b>.`,2),
+N(`Combien d'années faut-il pour qu'un capital placé à 1 % trimestriel simple double ?`,25,'ans',`Doubler : I = C₀ → 1 = 0,01 × n → n = 100 trimestres = <b>25 ans</b>.`,2),
+N(`1 240 € pendant 24 mois à 2,75 % simple + un 2e capital pendant 10 mois à 2,35 %. Intérêt total : 361,95 €. Montant du 2e capital ?`,15000,'EUR',`I₁ = 1 240 × 0,0275 × 2 = 68,20 EUR. I₂ = 293,75 = C × 0,0235 × 10/12 → C = <b>15 000,00 EUR</b>.`,3),
+N(`Ordinateur : a) 499,90 € tout de suite + 749,90 € dans 10 mois ; b) 749,90 € tout de suite + 499,90 € dans 1 an. Taux simple 3 %. Valeur actuelle de la formule la moins chère ?`,1231.51,'EUR',`a) 499,90 + 749,90 / (1 + 0,03 × 10/12) = <b>1 231,51 EUR</b>. b) 749,90 + 499,90 / 1,03 = 1 235,24 EUR. La formule a) est la moins chère.`,3)],
+quiz:[Q(`n est exprimé en mois. On utilise…`,[`i/12`,`i/365`,`i × 12`,`i tel quel`],0,`Le taux doit être cohérent avec la période.`),
+Q(`Placement du 29 septembre au 3 octobre : nombre de jours ?`,[`4`,`5`,`3`,`6`],0,`On compte du lendemain du placement au dernier jour.`),
+Q(`En intérêts simples, les intérêts de chaque période sont…`,[`identiques`,`croissants`,`décroissants`,`capitalisés`],0,`Le capital ne change pas.`),
+Q(`Taux mensuel équivalent à 3 % annuel en intérêts simples :`,[`0,25 %`,`0,2466 %`,`0,3 %`,`3 %`],0,`Division simple par 12 ; en composé ce serait 0,2466 %.`),
+Q(`C₀ = 13 634 / (1 + 0,048 × 5) donne…`,[`la valeur actuelle`,`la valeur acquise`,`l'intérêt`,`le taux`],0,`Actualisation simple : 10 995,16 EUR.`)]},
+
+{title:'Les intérêts composés',short:'capitalisation, taux équivalents',src:'Maths financières, 3. Les intérêts composés (cours du 16/11/2026) ; fascicule, partie 4',
+att:[`Capitalisation : <b>Cₙ = C₀ (1 + i)ⁿ</b> ; actualisation : C₀ = Cₙ / (1 + i)ⁿ.`,
+`Taux équivalents composés : i_L = (1 + i_C)^p − 1 et i_C = (1 + i_L)^(1/p) − 1. <b>Pas</b> de division simple.`,
+`0,5 % mensuel = 6,17 % annuel en composé (6 % en simple).`,
+`C'est la <b>fréquence de capitalisation</b> qui fixe l'unité de i et de n.`,
+`Deux méthodes : adapter la période (n = 26/12 ans) ou adapter le taux (taux équivalent).`,
+`i = (Cₙ/C₀)^(1/n) − 1 et n = log(Cₙ/C₀) / log(1 + i).`],
+body:`<h3>Simple contre composé (1 000 EUR à 5 %)</h3><div class="scroll"><table><tr><th>Durée</th><th>Intérêts simples</th><th>Intérêts composés</th></tr><tr><td>2 ans</td><td>100 EUR</td><td>102,50 EUR</td></tr><tr><td>10 ans</td><td>500 EUR</td><td>628,89 EUR</td></tr><tr><td>20 ans</td><td>1 000 EUR</td><td>1 653,30 EUR</td></tr></table></div><p class="note">Le tableau du cours donne les valeurs acquises (1 500 ; 1 628,48 ; 2 653,30 EUR…) ; ici ce sont les intérêts seuls, recalculés.</p><h3>Taux équivalents</h3><p>p = nombre de petites périodes dans la grande (12 mois, 4 trimestres, 2 semestres). 1 % trimestriel → (1,01)⁴ − 1 = 4,06 % annuel. 5,75 % annuel → (1,0575)^(1/2) − 1 = 2,83 % semestriel.</p><h3>Comparer des offres</h3><p>On ramène tous les montants à la même date (en général aujourd'hui) par actualisation, puis on compare.</p>`,
+ex:[N(`Valeur acquise de 23 000,00 € placés 17 ans à 6,5 % l'an (composé) ?`,67092.07,'EUR',`C₁₇ = 23 000 × 1,065¹⁷ = <b>67 092,07 EUR</b>.`,1),
+N(`20 000,00 € placés 5 ans et 6 mois à 2,25 % semestriel. Valeur acquise ?`,25546.21,'EUR',`5 ans et 6 mois = 11 semestres. C = 20 000 × 1,0225¹¹ = <b>25 546,21 EUR</b>.`,1),
+N(`Le prix moyen d'un produit a doublé en 12 ans. Taux d'augmentation annuel moyen ?`,5.95,'%',`2 = (1 + i)¹² → i = 2^(1/12) − 1 = <b>5,95 %</b>.`,2),
+N(`Valeur actuelle d'un capital placé 40 mois à 3 % l'an composé, qui vaut 50 000,00 € ?`,45308.46,'EUR',`n = 40/12 ans. C₀ = 50 000 / 1,03^(40/12) = <b>45 308,46 EUR</b>.`,2),
+N(`50 000 € deviennent 64 000 € en 5 ans (composé). Taux annuel ?`,5.06,'%',`i = (64 000 / 50 000)^(1/5) − 1 = <b>5,06 %</b>.`,2),
+N(`Quel capital placer à 4 % composé pendant 15 ans pour obtenir la même valeur acquise que 5 000 € à 5 % pendant 9 ans ?`,4306.99,'EUR',`Cible : 5 000 × 1,05⁹ = 7 756,64 EUR. C₀ = 7 756,64 / 1,04¹⁵ = <b>4 306,99 EUR</b>.`,3),
+N(`Propriété : A offre 75 000 € tout de suite, B 89 250 € dans 4 ans, C 98 450 € dans 6 ans. Taux 4,75 %. Valeur actuelle de l'offre la plus avantageuse ?`,75000,'EUR',`B : 89 250 / 1,0475⁴ = 74 129,68 EUR. C : 98 450 / 1,0475⁶ = 74 523,21 EUR. L'offre A (<b>75 000 EUR</b>) est la meilleure.`,3)],
+quiz:[Q(`0,5 % mensuel composé équivaut à…`,[`6,17 % annuel`,`6 % annuel`,`5,84 % annuel`,`0,5 % annuel`],0,`(1,005)¹² − 1.`),
+Q(`Taux mensuel équivalent à 3 % annuel en composé :`,[`(1,03)^(1/12) − 1 ≈ 0,25 %`,`3 / 12 = 0,25 % exactement`,`(1,03)¹² − 1`,`3 % × 12`],0,`0,00246627, arrondi à 0,25 %.`),
+Q(`Capitalisation mensuelle : i et n sont exprimés…`,[`en mois`,`en années`,`en jours`,`peu importe`],0,`La fréquence de capitalisation fixe l'unité.`),
+Q(`Formule de n en composé :`,[`n = log(Cₙ/C₀) / log(1 + i)`,`n = (Cₙ/C₀ − 1) / i`,`n = Cₙ / (C₀·i)`,`n = log(1 + i) / log(Cₙ/C₀)`],0,`La deuxième formule est celle des intérêts simples.`),
+Q(`100 € à 4 % sur 1 an, capitalisation semestrielle (2 % par semestre) :`,[`104,04 €`,`104,00 €`,`108,00 €`,`102,00 €`],0,`Plus la capitalisation est fréquente, plus le montant final est élevé.`),
+Q(`L'intérêt composé évolue de façon…`,[`exponentielle`,`linéaire`,`constante`,`décroissante`],0,`Suite géométrique de raison (1 + i).`)]},
+
+{title:'Les annuités de remboursement',short:'S, a, tableau, TAEG',src:'Maths financières, 4. Les annuités de remboursement (cours du 23/11/2026) ; fascicule, partie 5',
+att:[`Somme empruntée = <b>somme des valeurs actuelles</b> des paiements futurs.`,
+`On adapte toujours le <b>taux</b> à la période des remboursements (taux équivalent composé), et n = nombre de remboursements.`,
+`S = a · [1 − 1/(1+i)ⁿ] / i et a = S · i / [1 − 1/(1+i)ⁿ].`,
+`Tableau : intérêt = CRD × i ; capital amorti = a − intérêt ; nouveau CRD = CRD − capital amorti.`,
+`Taux de chargement : calculé sur le <b>montant total</b>, pas sur le CRD. M = S·c + S/n ; TAEG = 24·c·n/(n + 1).`,
+`Hypothécaire : durée plus longue → mensualités plus faibles mais intérêts totaux plus élevés.`],
+body:`<h3>Pourquoi S est une somme de valeurs actuelles</h3><p>1 000 € par an pendant 3 ans à 5 % : 952,38 + 907,03 + 863,84 = 2 723,25 €. On ne peut emprunter que 2 723,25 €, pas 3 000 €.</p><h3>Tableau d'amortissement (25 000 € sur 5 ans à 6 %, a = 5 935 €)</h3><div class="scroll"><table><tr><th>Année</th><th>CRD</th><th>Intérêts</th><th>Capital amorti</th><th>Annuité</th></tr><tr><td>1</td><td>25 000</td><td>1 500</td><td>4 435</td><td>5 935</td></tr><tr><td>2</td><td>20 565</td><td>1 234</td><td>4 701</td><td>5 935</td></tr><tr><td>3</td><td>15 864</td><td>952</td><td>4 983</td><td>5 935</td></tr><tr><td>4</td><td>10 881</td><td>653</td><td>5 282</td><td>5 935</td></tr><tr><td>5</td><td>5 599</td><td>336</td><td>5 599</td><td>5 935</td></tr></table></div><p>Les intérêts diminuent, le capital amorti augmente ; la somme des capitaux amortis = le montant emprunté.</p><h3>Crédit à tempérament</h3><p>10 000 €, c = 0,25 % par mois, 48 mois : capital 208,33 € + coût 25 € = mensualité 233,33 €.</p>`,
+ex:[N(`Capital empruntable à 6,5 % l'an remboursé par 20 termes annuels de 4 462,00 € ?`,49164.58,'EUR',`S = 4 462 × [1 − 1,065⁻²⁰] / 0,065 = <b>49 164,58 EUR</b>.`,1),
+N(`Crédit à tempérament voiture : 11 200,00 €, taux de chargement mensuel 0,24 %, 3 ans. Mensualité ?`,337.99,'EUR',`M = 11 200 × 0,0024 + 11 200 / 36 = 26,88 + 311,11 = <b>337,99 EUR</b>.`,1),
+N(`Crédit à tempérament de 15 000 € en 60 mensualités de 289 €. TAEG approximatif ?`,6.14,'%',`289 = 15 000·c + 250 → c = 0,26 %. TAEG = 24 × 0,0026 × 60 / 61 = <b>6,14 %</b>.`,2),
+N(`Emprunt de 37 184,00 € à 6,55 % l'an sur 5 ans, annuités constantes. Capital amorti dans la 1re annuité ?`,6524.28,'EUR',`a = 37 184 × 0,0655 / [1 − 1,0655⁻⁵] = 8 959,83 EUR. Intérêt année 1 = 37 184 × 0,0655 = 2 435,55. Capital amorti = <b>6 524,28 EUR</b>.`,2),
+N(`Emprunt à mensualités constantes sur 20 ans à 7 % l'an, remboursement limité à 620,00 €/mois. Montant maximal empruntable ?`,81317.37,'EUR',`i mensuel = 1,07^(1/12) − 1 = 0,5654 %. n = 240. S = 620 × [1 − (1 + i)⁻²⁴⁰] / i = <b>81 317,37 EUR</b>. Intérêts totaux : 620 × 240 − S = 67 482,63 EUR.`,3),
+N(`Hypothécaire : 87 000 € sur 15 ans à 7 % l'an, remboursement semestriel. Semestrialité constante ?`,4695.29,'EUR',`i semestriel = 1,07^(1/2) − 1 = 3,4408 %. n = 30. a = 87 000 × i / [1 − (1 + i)⁻³⁰] = <b>4 695,29 EUR</b>.`,3),
+N(`Emprunt de 116 250 € sur 25 ans à 6 % l'an, mensualités. La charge ne peut dépasser 1/3 du salaire. Salaire minimum ?`,2213.24,'EUR',`i mensuel = 1,06^(1/12) − 1 ; n = 300 ; a = 737,75 EUR. Salaire = 3 × a = <b>2 213,24 EUR</b>.`,3)],
+quiz:[Q(`La somme empruntée est égale à…`,[`la somme des valeurs actuelles des remboursements`,`la somme des remboursements`,`la dernière annuité capitalisée`,`l'annuité × n`],0,`Actualisation des paiements futurs.`),
+Q(`Remboursements mensuels, taux annuel donné : on…`,[`calcule le taux mensuel équivalent composé`,`divise le taux par 12`,`garde le taux annuel et n en mois`,`multiplie n par 12 et garde le taux`],0,`Règle du chapitre : on adapte toujours le taux.`),
+Q(`Dans le tableau d'amortissement, l'intérêt d'une période =`,[`CRD × i`,`a × i`,`S × i à chaque période`,`a − capital amorti précédent`],0,`Les intérêts portent sur le capital restant dû.`),
+Q(`Le taux de chargement se calcule sur…`,[`le montant total emprunté`,`le capital restant dû`,`la mensualité`,`les intérêts`],0,`Les intérêts sont donc constants.`),
+Q(`TAEG avec un chargement c et n mensualités :`,[`24·c·n / (n + 1)`,`12·c`,`(1 + c)¹² − 1`,`c·n / 24`],0,`Formule du cours et du formulaire.`),
+Q(`Allonger la durée d'un hypothécaire…`,[`baisse la mensualité mais augmente les intérêts totaux`,`baisse la mensualité et les intérêts`,`augmente la mensualité`,`ne change rien`],0,`Dernier point de la théorie.`)]},
+
+{title:'Annuités de placement et indices',short:'théorie pas encore sur Moodle',src:'Fascicule 2026-2027 (exercices et formulaire uniquement)',
+att:[`Au 23/11/2026, la théorie des <b>annuités de placement</b> et du chapitre 5 <b>Les indices</b> n'était pas sur Moodle : seules les formules du formulaire sont disponibles.`,
+`Formulaire : Cₙ = a · [(1 + i)ⁿ − 1] / i et a = Cₙ · i / [(1 + i)ⁿ − 1].`,
+`Comme pour les remboursements : taux et durée dans la période des versements.`,
+`Les exercices d'inflation utilisent le tableau IPC de Statbel, absent de tes fichiers texte : prends le PDF pour ceux-là.`],
+body:`<p>Je ne t'explique pas ici ce que ton professeur n'a pas encore donné. Les deux exercices ci-dessous appliquent uniquement les formules du formulaire officiel.</p>`,
+ex:[N(`Annuité de 15 termes annuels de 600,00 €, 3 % l'an. Valeur au paiement du dernier terme ?`,11159.35,'EUR',`Cₙ = 600 × [(1,03)¹⁵ − 1] / 0,03 = <b>11 159,35 EUR</b>.`,2),
+N(`Versement mensuel pendant 10 ans pour constituer 25 000,00 € au dernier versement, 4 % l'an. Montant du versement ?`,170.42,'EUR',`i mensuel = 1,04^(1/12) − 1 ; n = 120. a = 25 000 × i / [(1 + i)¹²⁰ − 1] = <b>170,42 EUR</b>.`,3)],
+quiz:[]}
+]};
+
+const NL={id:'nl',name:'Néerlandais',color:'#f56300',sub:'Grammaire Q1 (théorie et exercices du syllabus EPHEC) et vocabulaire des thèmes Studeren, Studentenleven, Buitenland.',
+flash:[{name:'Verbes irréguliers',hint:'Donne l’imparfait (sg/pl) et le participe passé',cards:[{"f": "dragen", "b": "droeg / droegen — gedragen", "x": "porter"}, {"f": "laten", "b": "liet / lieten — gelaten", "x": "laisser"}, {"f": "slapen", "b": "sliep / sliepen — geslapen", "x": "dormir"}, {"f": "vallen", "b": "viel / vielen — gevallen (z)", "x": "tomber"}, {"f": "hangen", "b": "hing / hingen — gehangen", "x": "pendre"}, {"f": "vangen", "b": "ving / vingen — gevangen", "x": "attraper"}, {"f": "gelden", "b": "gold / golden — gegolden", "x": "valoir"}, {"f": "trekken", "b": "trok / trokken — getrokken", "x": "tirer, aller"}, {"f": "vechten", "b": "vocht / vochten — gevochten", "x": "se battre"}, {"f": "vertrekken", "b": "vertrok / vertrokken — vertrokken (z)", "x": "partir"}, {"f": "zenden", "b": "zond / zonden — gezonden", "x": "envoyer"}, {"f": "zwemmen", "b": "zwom / zwommen — gezwommen", "x": "nager"}, {"f": "brengen", "b": "bracht / brachten — gebracht", "x": "apporter"}, {"f": "denken", "b": "dacht / dachten — gedacht", "x": "penser"}, {"f": "eten", "b": "at / aten — gegeten", "x": "manger"}, {"f": "geven", "b": "gaf / gaven — gegeven", "x": "donner"}, {"f": "lezen", "b": "las / lazen — gelezen", "x": "lire"}, {"f": "meten", "b": "mat / maten — gemeten", "x": "mesurer"}, {"f": "vergeten", "b": "vergat / vergaten — vergeten (h/z)", "x": "oublier"}, {"f": "breken", "b": "brak / braken — gebroken", "x": "casser"}, {"f": "nemen", "b": "nam / namen — genomen", "x": "prendre"}, {"f": "spreken", "b": "sprak / spraken — gesproken", "x": "parler"}, {"f": "stelen", "b": "stal / stalen — gestolen", "x": "voler (qqch)"}, {"f": "helpen", "b": "hielp / hielpen — geholpen", "x": "aider"}, {"f": "sterven", "b": "stierf / stierven — gestorven (z)", "x": "mourir"}, {"f": "werven", "b": "wierf / wierven — geworven", "x": "recruter"}, {"f": "beginnen", "b": "begon / begonnen — begonnen (z)", "x": "commencer"}, {"f": "drinken", "b": "dronk / dronken — gedronken", "x": "boire"}, {"f": "dwingen", "b": "dwong / dwongen — gedwongen", "x": "forcer"}, {"f": "schrikken", "b": "schrok / schrokken — geschrokken", "x": "s'effrayer"}, {"f": "springen", "b": "sprong / sprongen — gesprongen (h/z)", "x": "sauter"}, {"f": "vinden", "b": "vond / vonden — gevonden", "x": "trouver"}, {"f": "winnen", "b": "won / wonnen — gewonnen", "x": "gagner"}, {"f": "zingen", "b": "zong / zongen — gezongen", "x": "chanter"}, {"f": "liggen", "b": "lag / lagen — gelegen", "x": "être couché"}, {"f": "zitten", "b": "zat / zaten — gezeten", "x": "être assis"}, {"f": "bieden", "b": "bood / boden — geboden", "x": "offrir"}, {"f": "genieten", "b": "genoot / genoten — genoten", "x": "profiter (de)"}, {"f": "kiezen", "b": "koos / kozen — gekozen", "x": "choisir"}, {"f": "liegen", "b": "loog / logen — gelogen", "x": "mentir"}, {"f": "verbieden", "b": "verbood / verboden — verboden", "x": "interdire"}, {"f": "vliegen", "b": "vloog / vlogen — gevlogen", "x": "voler (air)"}, {"f": "verliezen", "b": "verloor / verloren — verloren", "x": "perdre"}, {"f": "begrijpen", "b": "begreep / begrepen — begrepen", "x": "comprendre"}, {"f": "blijven", "b": "bleef / bleven — gebleven (z)", "x": "rester"}, {"f": "kijken", "b": "keek / keken — gekeken", "x": "regarder"}, {"f": "krijgen", "b": "kreeg / kregen — gekregen", "x": "recevoir"}, {"f": "lijken", "b": "leek / leken — geleken", "x": "paraître"}, {"f": "rijden", "b": "reed / reden — gereden (h/z)", "x": "rouler, conduire"}, {"f": "schrijven", "b": "schreef / schreven — geschreven", "x": "écrire"}, {"f": "stijgen", "b": "steeg / stegen — gestegen (h/z)", "x": "augmenter"}, {"f": "verdwijnen", "b": "verdween / verdwenen — verdwenen (z)", "x": "disparaître"}, {"f": "vergelijken", "b": "vergeleek / vergeleken — vergeleken", "x": "comparer"}, {"f": "worden", "b": "werd / werden — geworden (z)", "x": "devenir"}, {"f": "lopen", "b": "liep / liepen — gelopen", "x": "courir"}, {"f": "roepen", "b": "riep / riepen — geroepen", "x": "crier, appeler"}, {"f": "bezoeken", "b": "bezocht / bezochten — bezocht", "x": "visiter"}, {"f": "zoeken", "b": "zocht / zochten — gezocht", "x": "chercher"}, {"f": "houden", "b": "hield / hielden — gehouden", "x": "tenir (van : aimer)"}, {"f": "sluiten", "b": "sloot / sloten — gesloten", "x": "fermer"}, {"f": "besluiten", "b": "besloot / besloten — besloten", "x": "décider"}, {"f": "kopen", "b": "kocht / kochten — gekocht", "x": "acheter"}, {"f": "verkopen", "b": "verkocht / verkochten — verkocht", "x": "vendre"}, {"f": "lachen", "b": "lachte / lachten — gelachen", "x": "rire"}, {"f": "vragen", "b": "vroeg / vroegen — gevraagd", "x": "demander"}, {"f": "zeggen", "b": "zei / zeiden — gezegd", "x": "dire"}, {"f": "komen", "b": "kwam / kwamen — gekomen (z)", "x": "venir"}, {"f": "kunnen", "b": "kon / konden — (gekund)", "x": "pouvoir (capacité)"}, {"f": "mogen", "b": "mocht / mochten — (gemogen)", "x": "pouvoir (permission)"}, {"f": "hebben", "b": "had / hadden — gehad", "x": "avoir"}, {"f": "zijn", "b": "was / waren — geweest (z)", "x": "être"}, {"f": "zien", "b": "zag / zagen — gezien", "x": "voir"}, {"f": "doen", "b": "deed / deden — gedaan", "x": "faire"}, {"f": "staan", "b": "stond / stonden — gestaan", "x": "être debout"}, {"f": "gaan", "b": "ging / gingen — gegaan (z)", "x": "aller"}, {"f": "weten", "b": "wist / wisten — geweten", "x": "savoir"}]},{name:'Vocabulaire général',hint:'Traduis en néerlandais (avec l’article)',cards:[{"f": "les notes (de cours)", "b": "de aantekening (mv: aantekeningen)", "x": "= de notitie"}, {"f": "présent ≠ absent", "b": "aanwezig ≠ afwezig", "x": ""}, {"f": "la géographie", "b": "de aardrijkskunde", "x": ""}, {"f": "l'année académique", "b": "het academiejaar", "x": ""}, {"f": "être diplômé", "b": "afstuderen", "x": "studeerde af, is afgestudeerd"}, {"f": "le marché du travail", "b": "de arbeidsmarkt", "x": ""}, {"f": "l'auditoire", "b": "de aula (mv: aula's)", "x": ""}, {"f": "la bourse d'études", "b": "de studiebeurs", "x": ""}, {"f": "le métier", "b": "het beroep", "x": "een beroep uitoefenen"}, {"f": "le cours particulier", "b": "de bijles (mv: bijlessen)", "x": ""}, {"f": "doubler une année", "b": "blijven zitten", "x": "Ik ben vorig jaar blijven zitten."}, {"f": "étudier beaucoup, bûcher", "b": "blokken", "x": "blokte, heeft geblokt"}, {"f": "le blocus", "b": "de blokperiode", "x": ""}, {"f": "la comptabilité", "b": "de boekhouding", "x": ""}, {"f": "l'étranger", "b": "het buitenland", "x": "in het buitenland studeren"}, {"f": "le commerce extérieur", "b": "de buitenlandse handel", "x": ""}, {"f": "être recalé", "b": "zakken / buizen", "x": "Ik ben voor statistiek gebuisd."}, {"f": "le diplôme", "b": "het diploma (mv: diploma's)", "x": "een diploma behalen"}, {"f": "le professeur (haute école)", "b": "de docent (mv: docenten)", "x": ""}, {"f": "l'examen oral", "b": "het mondeling examen", "x": "het schriftelijk examen = écrit"}, {"f": "l'examen de 2e session", "b": "het herexamen", "x": ""}, {"f": "passer des examens", "b": "examens afleggen", "x": "legde af, heeft afgelegd"}, {"f": "faire la fête", "b": "fuiven", "x": "de fuif = la soirée"}, {"f": "la mémoire", "b": "het geheugen", "x": ""}, {"f": "l'histoire", "b": "de geschiedenis", "x": ""}, {"f": "répéter", "b": "herhalen", "x": "herhaalde, heeft herhaald"}, {"f": "la haute école", "b": "de hogeschool", "x": "Ik studeer aan de hogeschool Ephec."}, {"f": "le chapitre", "b": "het hoofdstuk (mv: hoofdstukken)", "x": ""}, {"f": "les devoirs", "b": "het huiswerk", "x": "singulier en néerlandais !"}, {"f": "être en première année", "b": "in het eerste jaar zitten", "x": ""}, {"f": "l'informatique", "b": "de informatica", "x": ""}, {"f": "la table des matières", "b": "de inhoudstafel", "x": ""}, {"f": "le minerval", "b": "het inschrijvingsgeld", "x": ""}, {"f": "le jobiste", "b": "de jobstudent", "x": ""}, {"f": "la connaissance de base", "b": "de basiskennis", "x": ""}]}],
+chapters:[
+{title:'Les règles d’orthographe',short:'syllabes, voyelles, v/z',src:'Néerlandais, Grammaire Q1 Théorie et exercices, p. 129',
+att:[`Voyelle <b>brève</b> = syllabe fermée, une seule lettre : on <b>double la consonne</b> devant une terminaison (pen → pennen, dik → dikke).`,
+`Voyelle <b>longue</b> : une lettre en syllabe ouverte (bo/men), deux lettres en syllabe fermée (boom).`,
+`<b>V</b> et <b>Z</b> ne terminent jamais une syllabe : on écrit F et S (lief / lieve, huis / huizen).`,
+`Une consonne entre deux voyelles va à la 2e syllabe (spe/len) ; deux consonnes se séparent (ster/ven).`],
+body:`<div class="scroll"><table><tr><th>Règle</th><th>Exemples</th></tr><tr><td>1. Brève : doubler la consonne</td><td>de pot → de potten ; ik ken → we kennen</td></tr><tr><td>2. Longue : 1 ou 2 lettres selon la syllabe</td><td>ik neem → we nemen ; de muur → de muren ; de tafel</td></tr><tr><td>3. V/Z → F/S en fin de syllabe</td><td>de brief → de brieven ; grijs → een grijze mantel ; ik lees → we lezen</td></tr></table></div>`,
+ex:[T(`Pluriel : de pot → de …`,'potten',`Voyelle brève : on double le t pour garder la syllabe fermée : pot/ten.`,1),
+T(`Conjugue : ik neem → we …`,'nemen',`Syllabe ouverte ne/men : la voyelle longue s'écrit avec une seule lettre.`,1),
+T(`Accorde : lief → een … jongen`,'lieve',`Le f devient v entre deux voyelles : lie/ve.`,1),
+T(`Pluriel : het huis → de …`,'huizen',`Le s final redevient z : hui/zen.`,2),
+T(`Pluriel : de muur → de …`,'muren',`mu/ren : syllabe ouverte, une seule voyelle.`,2),
+T(`Accorde : dik → de … man`,'dikke',`Voyelle brève : on double le k.`,2)],
+quiz:[Q(`Pourquoi écrit-on « potten » avec deux t ?`,[`Pour garder la voyelle brève dans une syllabe fermée`,`Parce que c'est un pluriel irrégulier`,`Parce que pot est un mot neutre`,`Pour marquer la voyelle longue`],0,`Règle d'orthographe 1.`),
+Q(`« grijs » devant un nom accordé devient…`,[`grijze`,`grijse`,`grijsse`,`grijs`],0,`Règle 3 : s redevient z entre deux voyelles.`),
+Q(`Division correcte de « sterven » :`,[`ster/ven`,`ste/rven`,`st/erven`,`sterv/en`],0,`Deux consonnes entre deux voyelles : elles se séparent.`)]},
+
+{title:'Les déterminants',short:'de/het, een, possessifs, démonstratifs',src:'Néerlandais, Grammaire Q1, p. 131 à 134 ; fiches Déterminants',
+att:[`<b>DE</b> : masculin et féminin singulier, et <b>tous les pluriels</b>. <b>HET</b> : neutre singulier.`,
+`HET : langues, -aal/-eel/-ment/-isme/-um, matières, mots de 2 syllabes en be-/ge-/ver-, diminutifs -je, points cardinaux, sports, infinitifs.`,
+`DE : personnes et animaux, professions, -heid/-ing/-ij/-ie/-tuur/-tie, fruits, arbres et montagnes, instruments.`,
+`Mot composé : l'article du <b>dernier</b> mot (de huiskamer).`,
+`Pas de « een » devant une profession ou une nationalité au sens général : Hij is bakker.`,
+`<b>zijn</b> / <b>haar</b> : la forme dépend du <b>possesseur</b>, pas de l'objet. ons (het) / onze (de).`,
+`deze / die (de-woord), dit / dat (het-woord) ; hetzelfde / dezelfde.`],
+body:`<div class="scroll"><table><tr><th>Possesseur</th><th>Néerlandais</th></tr><tr><td>mon, ma, mes</td><td>mijn</td></tr><tr><td>ton, ta, tes / votre (poli)</td><td>je, jouw / uw</td></tr><tr><td>son, sa, ses (garçon)</td><td>zijn</td></tr><tr><td>son, sa, ses (fille)</td><td>haar</td></tr><tr><td>notre, nos</td><td>ons (het) / onze (de)</td></tr><tr><td>votre, vos</td><td>jullie</td></tr><tr><td>leur, leurs</td><td>hun</td></tr></table></div><h3>Démonstratifs</h3><p>de straat → deze straat (hier) / die straat (daar) ; het raam → dit raam (hier) / dat raam (daar) ; au pluriel, toujours deze / die.</p>`,
+ex:[T(`Article : … museum`,'het',`Mot d'origine étrangère en -um : HET.`,1),
+T(`Article : … vrijheid`,'de',`Mot en -heid : DE.`,1),
+T(`Article : … gebouw`,'het',`Mot de 2 syllabes commençant par ge- : HET.`,1),
+T(`Possessif : het kot van Elisa → … kot`,'haar',`Possesseur féminin : haar.`,1),
+T(`Possessif : het huis van mijn zus en ik → … huis`,'ons',`notre + het-woord : ons.`,2),
+T(`Possessif : de wagen van mijn ouders → … wagen`,'hun',`leur : hun.`,2),
+T(`Démonstratif : Piet moet … boek terugvinden. (daar)`,'dat',`het boek, loin : dat.`,2),
+T(`Dat is … huis (le même).`,'hetzelfde',`het huis : hetzelfde.`,3)],
+quiz:[Q(`Quel article pour « tennis » ?`,[`het`,`de`,`een`,`pas d'article`],0,`Les sports prennent HET.`),
+Q(`Quel article pour « de huiskamer » et pourquoi ?`,[`de : l'article du dernier mot (kamer)`,`het : l'article du premier mot`,`de : tous les mots composés sont des de-woorden`,`het : c'est un lieu`],0,`Mot composé = article du dernier élément.`),
+Q(`« Hij is … Belg. »`,[`rien (Hij is Belg)`,`een`,`de`,`het`],0,`Pas d'article devant une nationalité au sens général.`),
+Q(`« Elena is met … vrienden naar de bioscoop gegaan. »`,[`haar`,`zijn`,`hun`,`ons`],0,`Elena est le possesseur : haar.`),
+Q(`« … kopjes heb ik thuis ook niet » (de telles) :`,[`Zulke`,`Zo'n`,`Dezelfde`,`Deze`],0,`zo'n au singulier, zulke au pluriel.`)]},
+
+{title:'Pronoms, al/alle/alles, als/of',short:'zich, elkaar, conjonctions',src:'Néerlandais, Grammaire Q1, p. 135 à 138',
+att:[`Pronoms compléments : me, je, u, hem, haar, het, ons, jullie, ze/hen.`,
+`<b>zich</b> = réfléchi (vers soi), <b>elkaar</b> = réciproque (l'un l'autre).`,
+`AL = déjà/depuis, ou tout invariable devant article, démonstratif ou possessif (al mijn broers). ALLE = devant un nom au pluriel. ALLES = tout (choses). ALLEEN = seul, seulement.`,
+`ALS = comme, si (condition), lorsque + rejet du verbe. OF = ou ; si (question indirecte) + rejet.`,
+`ALSOF = comme si + rejet. OFWEL … ofwel = soit… soit + inversion.`],
+body:`<div class="scroll"><table><tr><th>Mot</th><th>Sens</th><th>Exemple</th></tr><tr><td>als</td><td>si (condition), lorsque</td><td>Als het regent, blijven we thuis.</td></tr><tr><td>of</td><td>si (question indirecte)</td><td>Ik vraag me af of het nog zal regenen.</td></tr><tr><td>alsof</td><td>comme si</td><td>Hij deed alsof hij ziek was.</td></tr><tr><td>ofwel</td><td>soit… soit</td><td>Ofwel vergist hij zich, ofwel liegt hij.</td></tr></table></div>`,
+ex:[T(`Ils s'aiment : Ze houden van …`,'elkaar',`Action réciproque : elkaar.`,1),
+T(`Ik vraag me af … het nog zal regenen.`,'of',`Question indirecte : of.`,1),
+T(`Hij deed … hij ziek was.`,'alsof',`comme si : alsof.`,1),
+T(`… mijn vrienden gaan er wel naartoe. (tous mes)`,'al',`Devant un possessif : al invariable.`,2),
+T(`Is dat jouw foto of is het … ? (la mienne)`,['de mijne','die van mij'],`Pronom possessif : de mijne.`,2)],
+quiz:[Q(`« Ze ziet … in de spiegel » (elle se regarde) :`,[`zich`,`elkaar`,`haar`,`ze`],0,`Action vers soi-même : zich.`),
+Q(`« In juli zal Karel … in Oostende verblijven, zonder zijn vrienden. »`,[`alleen`,`al`,`alle`,`alles`],0,`Seul : alleen.`),
+Q(`« … er vragen zijn, mogen jullie me onderbreken. »`,[`Als`,`Of`,`Alsof`,`Ofwel`],0,`Condition : als.`),
+Q(`Après « ofwel » en tête de phrase, on a…`,[`l'inversion`,`le rejet du verbe`,`l'ordre sujet-verbe`,`pas de verbe`],0,`Ofwel kom je mee, ofwel blijf je thuis.`)]},
+
+{title:'Le pluriel',short:'-en, -s, -’s, exceptions',src:'Néerlandais, Grammaire Q1, p. 139 ; fiche Le Pluriel',
+att:[`<b>-EN</b> pour la plupart des mots (attention aux règles d'orthographe : brief → brieven, reis → reizen).`,
+`<b>-S</b> pour les mots en -en, -je, -el, -em, -er, -aar et la plupart des mots d'origine étrangère ; -e → -n (bediende → bedienden).`,
+`<b>-’S</b> pour les mots en -a, -o, -u, -y, -i (collega's, taxi's, foto's).`,
+`Exceptions : bad → baden, dag → dagen, glas → glazen, weg → wegen ; stad → steden, kind → kinderen, ei → eieren, schip → schepen, lid → leden.`,
+`Invariables après un nombre : keer, maal, mesures, monnaies, et kwartier, uur, jaar (Het is 8 uur ; 18 jaar).`],
+body:`<p>Cas particuliers à connaître par cœur : de stad → de steden ; het lid → de leden ; het schip → de schepen ; het ei → de eieren ; het goed → de goederen ; het kind → de kinderen ; de Fransman → de Fransen ; het museum → de museums / de musea ; het idee → de ideeën ; de criticus → de critici.</p>`,
+ex:[T(`de stad → de …`,'steden',`Pluriel irrégulier.`,1),
+T(`de taxi → de …`,"taxi's",`Mot en -i : -’s.`,1),
+T(`de tafel → de …`,'tafels',`Mot en -el : -s.`,1),
+T(`het glas → de …`,'glazen',`Exception à la règle d'orthographe : glas → glazen (voyelle longue).`,2),
+T(`het kind → de …`,'kinderen',`Pluriel irrégulier en -eren.`,2),
+T(`het museum → de …`,['musea','museums'],`Les deux formes existent.`,2),
+T(`Dit heeft wel drie (kwartier) geduurd.`,'kwartier',`kwartier, uur, jaar restent invariables après un nombre.`,3)],
+quiz:[Q(`Pluriel de « de collega » :`,[`de collega's`,`de collegas`,`de collegaen`,`de collega`],0,`Mot en -a : -’s.`),
+Q(`« Het heeft (uur) geduurd. » (des heures)`,[`uren`,`uur`,`uurs`,`ure`],0,`Sans nombre devant, uur s'accorde : uren.`),
+Q(`Pluriel de « de dag » :`,[`dagen`,`daggen`,`dags`,`daagen`],0,`Exception : pas de redoublement.`),
+Q(`« Dat boek kost 18 … »`,[`euro`,`euro's`,`euros`,`euroen`],0,`Les monnaies restent invariables après un nombre.`)]},
+
+{title:'L’adjectif, le comparatif et le superlatif',short:'accord, -er dan, de -ste',src:'Néerlandais, Grammaire Q1, p. 141 à 146 ; fiche Accord de l’adjectif',
+att:[`Attribut (après zijn) : <b>jamais</b> accordé (Tom is klein).`,
+`Épithète : toujours <b>+e</b>, SAUF si les 3 conditions sont réunies : nom <b>neutre</b> + <b>singulier</b> + <b>indéterminé</b> (een, geen ou rien) → een groot huis.`,
+`Pas d'accord : unités figées (het openbaar vervoer), adjectifs de matière en -en (een gouden horloge), participes passés irréguliers en -en, prima/gratis/extra/roze…`,
+`Après <b>iets / niets</b> : adjectif + <b>s</b> (iets groots), sauf adjectifs en -isch ou -s.`,
+`Comparatif : adj + <b>er</b> dan (+ <b>der</b> si l'adjectif finit par r : duurder). Égalité : even/zo … als.`,
+`Superlatif : de/het + adj + <b>ste</b> ; de meest + adj pour participes passés et adjectifs en -st, -pt, -isch.`,
+`Irréguliers : goed – beter – best ; veel – meer – meest ; weinig – minder – minst ; graag – liever – liefst.`],
+body:`<div class="scroll"><table><tr><th>Groupe nominal</th><th>Accord ?</th></tr><tr><td>de kleine jongen</td><td>oui (de-woord)</td></tr><tr><td>een groot huis</td><td>non (het + singulier + een)</td></tr><tr><td>dat grote huis</td><td>oui (déterminé)</td></tr><tr><td>grote huizen</td><td>oui (pluriel)</td></tr><tr><td>Tom is klein</td><td>non (attribut)</td></tr></table></div>`,
+ex:[T(`Ik woon in een (groot) huis.`,'groot',`het huis, singulier, indéterminé : pas d'accord.`,1),
+T(`Hij woont in dat (groot) huis.`,'grote',`Déterminé par « dat » : accord, et voyelle longue en syllabe ouverte.`,1),
+T(`In de winter zijn de dagen (kort).`,'kort',`Attribut après zijn : pas d'accord.`,1),
+T(`Moeder heeft iets (groot) gekocht.`,'groots',`Après iets : + s.`,2),
+T(`Steeds meer mensen nemen het (openbaar) vervoer.`,'openbaar',`Unité de sens figée : pas d'accord.`,2),
+T(`Hij is (groot) dan zijn broer.`,'groter',`Comparatif de supériorité : -er dan.`,2),
+T(`Heb je haar (goed) vriendin al ontmoet ? (superlatif)`,'beste',`Superlatif irrégulier : best, accordé devant le nom.`,3),
+T(`Dit restaurant is (duur) dan dat. (comparatif)`,'duurder',`Adjectif en -r : -der.`,3)],
+quiz:[Q(`« Een (interessant) boek »`,[`interessant`,`interessante`,`interessants`,`interessanter`],0,`Neutre, singulier, indéterminé.`),
+Q(`« Mijn ouders hebben nieuwe (leren) zetels gekocht. »`,[`leren`,`lerene`,`lerens`,`leer`],0,`Adjectif de matière en -en : invariable.`),
+Q(`« De meest … vraag » (stellen) :`,[`gestelde`,`stelste`,`gesteldste`,`stellende`],0,`Participe passé au superlatif : de meest + adj.`),
+Q(`Comparatif d'égalité :`,[`even groot als`,`groter dan`,`zo groot dan`,`even groot dan`],0,`even/zo … als.`),
+Q(`« Er waaide een (fris) wind. »`,[`frisse`,`fris`,`frise`,`frisser`],0,`de wind : accord ; voyelle brève → ss.`)]},
+
+{title:'La conjugaison',short:'présent, passé, futur, impératif',src:'Néerlandais, Grammaire Q1, p. 147 à 162 ; fiches Temps et verbes irréguliers',
+att:[`Présent : radical (ik), radical + t (je, hij), infinitif (we, jullie, ze). <b>Inversion avec je</b> : le t disparaît (Werk je ?).`,
+`Participe passé : ge + radical + <b>t</b> si le radical finit par f, k, p, s, t, ch (« Fanny Kok Prend Son Thé CHaud »), sinon + <b>d</b>. Pas de d/t ajouté si le radical finit déjà par d/t.`,
+`Radical en z/v → s/f mais on ajoute <b>d</b> : reizen → gereisd, durven → gedurfd.`,
+`Pas de ge- avec les préfixes be-, ver-, ge-, er-, ont-, her- (« Bernard, Véronique, Germain, Ernest ont hérité »).`,
+`Verbes séparables : ge entre la particule et le verbe (opgebeld).`,
+`ZIJN avec mouvement + direction, changement d'état (gaan, komen, blijven, worden, sterven…), réussite/échec (slagen, zakken). Sinon HEBBEN.`,
+`Imparfait régulier : radical + de(n) ou te(n) (même règle « Fanny Kok »). Double infinitif au passé composé avec gaan, komen, kunnen, moeten, willen, zien…`,
+`Impératif : radical (Wacht !), poli radical + t + u (Wacht u even), Laten we + infinitif. Zijn → <b>Wees</b>.`],
+body:`<div class="scroll"><table><tr><th>Temps</th><th>Construction</th><th>Exemple</th></tr><tr><td>Passé composé</td><td>hebben/zijn + participe</td><td>Ik heb gewerkt. Ze is vertrokken.</td></tr><tr><td>Imparfait</td><td>radical + de/te</td><td>speelde, maakte, antwoordde</td></tr><tr><td>Plus-que-parfait</td><td>had/was + participe</td><td>Ik had gewerkt.</td></tr><tr><td>Futur</td><td>zal/zullen + infinitif</td><td>Ik zal morgen komen.</td></tr><tr><td>Conditionnel</td><td>zou/zouden + infinitif</td><td>Als ik tijd had, zou ik komen.</td></tr><tr><td>Futur antérieur</td><td>zal + participe + hebben/zijn</td><td>Ik zal gewerkt hebben.</td></tr></table></div>`,
+ex:[T(`Participe passé de « maken »`,'gemaakt',`Radical maak finit par k : + t.`,1),
+T(`Participe passé de « reizen »`,'gereisd',`Radical reis vient de z : + d.`,1),
+T(`Participe passé de « bezoeken »`,'bezocht',`Préfixe be- : pas de ge- ; verbe irrégulier.`,2),
+T(`Participe passé de « opbellen »`,'opgebeld',`Séparable : ge entre la particule et le verbe.`,2),
+T(`Imparfait singulier de « antwoorden »`,'antwoordde',`Radical en d : on ajoute quand même -de.`,2),
+T(`Imparfait singulier de « kiezen »`,'koos',`Irrégulier ie → oo.`,2),
+T(`Ze … naar het centrum gefietst. (direction)`,'zijn',`Mouvement avec direction : zijn.`,2),
+T(`Passé composé : Hij gaat met de hond wandelen. → Hij is met de hond …`,'gaan wandelen',`Double infinitif : le participe gegaan devient infinitif.`,3),
+T(`Impératif de « zijn » : … stil !`,'wees',`Forme irrégulière.`,3)],
+quiz:[Q(`« … je vandaag ? » (werken, inversion)`,[`Werk`,`Werkt`,`Werken`,`Gewerkt`],0,`Avec je inversé, le t tombe.`),
+Q(`« Ik … mijn boek vergeten » (j'ai oublié mon livre) :`,[`heb`,`ben`,`had`,`zal`],0,`vergeten + hebben = oublier quelque chose ; zijn = ne plus se souvenir.`),
+Q(`Participe passé de « praten » :`,[`gepraat`,`gepraatt`,`gepraatd`,`praat`],0,`Radical en t : rien n'est ajouté.`),
+Q(`Imparfait pluriel de « leven » :`,[`leefden`,`leveden`,`leefte`,`leefen`],0,`Infinitif en -ven : radical leef + den.`),
+Q(`« Het … geregend. »`,[`heeft`,`is`,`was`,`zal`],0,`Verbe impersonnel : hebben.`),
+Q(`Futur de suggestion : « … we naar de bioscoop gaan ? »`,[`Zullen`,`Zouden`,`Gaan`,`Willen`],0,`Zullen we… = Et si nous allions…`)]},
+
+{title:'La phrase simple et la négation',short:'verbe en 2e place, niet/geen',src:'Néerlandais, Grammaire Q1, p. 163 à 170 ; fiches Négation, Ordre des compléments',
+att:[`Le verbe conjugué est <b>toujours en 2e place</b>. Si la phrase commence par autre chose que le sujet : <b>inversion</b> (Morgen vertrekken we).`,
+`Pas d'inversion après ja, nee, kortom, inderdaad… ; après maar, of, en, want : sujet – verbe.`,
+`Ordre dans la partie centrale : temps – manière – lieu (« gisteren met de trein naar Antwerpen »). Reste verbal à la fin.`,
+`Pas de virgule après un complément en tête de phrase (sauf pour séparer deux verbes).`,
+`<b>GEEN</b> = négation de « een » et des noms indéterminés (nombre, langue, profession, pluriel sans déterminant, honger/dorst).`,
+`<b>NIET</b> devant prépositions, adjectifs, adverbes, reste verbal ; <b>après</b> un groupe nominal déterminé (Dat is mijn boek niet).`,
+`al → nog niet/nog geen ; nog → niet meer/geen … meer ; iemand → niemand, iets → niets, ooit → nooit, ergens → nergens.`],
+body:`<div class="scroll"><table><tr><th>1re place</th><th>Verbe</th><th>Partie centrale</th><th>Reste verbal</th></tr><tr><td>Ik</td><td>zal</td><td>volgend jaar met mijn broer naar Spanje</td><td>gaan.</td></tr><tr><td>Morgen</td><td>vertrekken</td><td>we met moeder naar zee.</td><td></td></tr><tr><td>Nu</td><td>schrijf</td><td>ik het telefoonnummer</td><td>op.</td></tr></table></div>`,
+ex:[T(`Hij is … bakker.`,'geen',`Profession : geen.`,1),
+T(`Ik woon … in Brugge.`,'niet',`Devant un complément avec préposition : niet.`,1),
+T(`Ik heb … honger.`,'geen',`honger / dorst : geen.`,1),
+T(`Mets à la forme négative : Ik weet het al.`,['ik weet het nog niet'],`al → nog niet.`,2),
+T(`Mets à la forme négative : We hebben nog les.`,['we hebben geen les meer'],`nog + nom → geen … meer (séparé par le nom).`,2),
+T(`Commence par « Morgen » : We vertrekken morgen naar zee.`,['morgen vertrekken we naar zee'],`Inversion : verbe en 2e place, sujet juste après.`,2),
+T(`Contraire de « iemand » :`,'niemand',`quelqu'un → personne.`,1)],
+quiz:[Q(`« Dat is mijn boek … »`,[`niet (après le groupe déterminé)`,`geen`,`niet devant mijn`,`nooit`],0,`Groupe nominal déterminé : niet après.`),
+Q(`« In juli ga ik altijd met vakantie » : pourquoi « ga ik » ?`,[`Inversion : le verbe reste en 2e place`,`C'est une question`,`C'est une subordonnée`,`Erreur, il faut « ik ga »`],0,`La phrase commence par un complément.`),
+Q(`« Ze spreken … Spaans. »`,[`geen`,`niet`,`nooit meer`,`niets`],0,`Langue : geen.`),
+Q(`Ordre correct :`,[`Mijn leerkracht komt elke dag met de trein naar Brussel.`,`Mijn leerkracht komt naar Brussel met de trein elke dag.`,`Mijn leerkracht komt met de trein elke dag naar Brussel.`,`Elke dag mijn leerkracht komt met de trein naar Brussel.`],0,`Temps – manière – lieu.`),
+Q(`Après « want », l'ordre est…`,[`sujet – verbe`,`verbe – sujet`,`verbe à la fin`,`libre`],0,`Conjonction de coordination.`)]},
+
+{title:'La subordonnée et om … te',short:'rejet du verbe, die/dat, wie/wat',src:'Néerlandais, Grammaire Q1, p. 171 à 177 ; fiches Subordonnées, Te + infinitif, Om … te',
+att:[`Dans la subordonnée (dat, omdat, als, toen, hoewel…), le(s) verbe(s) vont <b>à la fin</b>.`,
+`Subordonnée en tête → la principale commence par le verbe : Als ik tijd heb, <b>kom</b> ik even (virgule entre les deux verbes).`,
+`<b>toen</b> = une fois, au passé ; <b>als</b> = présent/futur ou action répétée au passé.`,
+`Relatif <b>die</b> (de-woord), <b>dat</b> (het-woord) ; <b>wie</b> pour une personne après préposition ; <b>wat</b> pour une chose après préposition, après al/alles, sans antécédent.`,
+`<b>om … te</b> + infinitif = but (pour). Verbe séparable : te entre particule et verbe (aan te zetten).`,
+`Sans te après : kunnen, moeten, mogen, willen, zullen, zien, horen, voelen, laten, blijven, komen, gaan, leren, helpen.`,
+`Avec te après : blijken, lijken, schijnen, denken, hopen, durven, hoeven, staan, zitten, liggen…`],
+body:`<div class="scroll"><table><tr><th>Phrase</th><th>À retenir</th></tr><tr><td>Hij heeft me gebeld omdat hij geen krediet had.</td><td>verbe à la fin</td></tr><tr><td>Hij zegt dat hij ziek is geweest / geweest is.</td><td>auxiliaire avant ou après le participe</td></tr><tr><td>Toen ik klein was, speelde ik vaak volleybal.</td><td>toen + passé ponctuel</td></tr><tr><td>Ik sta op om de televisie aan te zetten.</td><td>om … te, particule séparée</td></tr></table></div>`,
+ex:[T(`Relie avec « omdat » : Ik studeer veel. Ik wil voor mijn examens slagen.`,['ik studeer veel omdat ik voor mijn examens wil slagen','ik studeer veel, omdat ik voor mijn examens wil slagen'],`Verbe conjugué rejeté à la fin, avant l'infinitif : … omdat ik voor mijn examens wil slagen.`,2),
+T(`De journalist … ik ken, is wereldberoemd.`,'die',`de journalist : die.`,1),
+T(`Ik heb het boek gelezen … meerdere prijzen heeft gewonnen.`,'dat',`het boek : dat.`,1),
+T(`Ik ken de jongen met … je gereisd hebt.`,'wie',`Personne après préposition : wie.`,2),
+T(`… ik klein was, woonde ik niet in België.`,'toen',`Passé, moment précis : toen.`,2),
+T(`Louis spaart geld om een surfplank … kopen.`,'te',`om … te + infinitif.`,1),
+T(`Ik sta vroeger op om het ontbijt … (klaarmaken).`,'klaar te maken',`Verbe séparable : te entre klaar et maken.`,3)],
+quiz:[Q(`« Hij schijnt gelijk … hebben. »`,[`te`,`rien`,`om`,`om te`],0,`schijnen + te.`),
+Q(`« Ze blijft hier … wachten. »`,[`rien`,`te`,`om`,`om te`],0,`blijven : sans te.`),
+Q(`« Ik denk vaak aan … je gezegd hebt. »`,[`wat`,`die`,`dat`,`wie`],0,`Chose après préposition : wat.`),
+Q(`« Als de zon ondergaat, … de dieren slapen. »`,[`gaan`,`de dieren gaan`,`gaan ze`,`te gaan`],0,`Subordonnée en tête : la principale commence par le verbe.`),
+Q(`« Als de haan kraaide, stond de boer op » : pourquoi « als » ?`,[`Action répétée au passé`,`Action unique au passé`,`Futur`,`Condition`],0,`Action habituelle : als, même au passé.`)]},
+
+{title:'Les nombres',short:'eenentwintig, derde, achtste',src:'Néerlandais, Grammaire Q1, p. 178 ; fiche Les Chiffres',
+att:[`À partir de 21 : <b>unités + en + dizaines</b>, en un seul mot (vijfentwintig).`,
+`Tréma après twee et drie : tweeëntwintig, drieëndertig.`,
+`Un seul mot jusqu'à duizend compris ; miljoen et miljard restent séparés.`,
+`Ordinaux : + de jusqu'à 19 (vierde), + ste à partir de 20 (twintigste). Exceptions : eerste, derde, achtste.`,
+`1/2 = een half ; 1/4 = een kwart ; 1 ½ = anderhalf.`],
+body:`<p>1 233 = duizend tweehonderddrieëndertig ou twaalfhonderddrieëndertig. 2 058 = tweeduizend achtenvijftig. 14 maart = de veertiende maart.</p>`,
+ex:[T(`Écris 25 en lettres.`,'vijfentwintig',`Unités + en + dizaines.`,1),
+T(`Écris 33 en lettres.`,'drieëndertig',`Tréma après drie.`,2),
+T(`Ordinal de 3 :`,'derde',`Exception.`,1),
+T(`Ordinal de 8 :`,'achtste',`Exception.`,2),
+T(`Ordinal de 20 :`,'twintigste',`À partir de 20 : + ste.`,2),
+T(`Écris 2058 en lettres.`,'tweeduizend achtenvijftig',`duizend s'écrit attaché, puis espace avant le reste.`,3)],
+quiz:[Q(`« 1 ½ » se dit…`,[`anderhalf`,`een en half`,`een half`,`twee half`],0,`Cas particulier des fractions.`),
+Q(`Le 14e :`,[`veertiende`,`veertienste`,`viertiende`,`veertigste`],0,`Jusqu'à 19 : + de.`)]}
+]};
+
+const EN={id:'en',name:'Anglais',color:'#af52de',sub:'English I, premier terme : Work et Cultures, grammar notes, pronunciation, small talk.',
+flash:[{name:'Irregular verbs',hint:'Past simple et past participle ?',cards:[{"f": "to be", "b": "was/were — been", "x": "être"}, {"f": "to beat", "b": "beat — beaten", "x": "battre, vaincre"}, {"f": "to become", "b": "became — become", "x": "devenir"}, {"f": "to begin", "b": "began — begun", "x": "commencer"}, {"f": "to bend", "b": "bent — bent", "x": "courber, plier"}, {"f": "to bet", "b": "bet — bet", "x": "parier"}, {"f": "to bite", "b": "bit — bitten", "x": "mordre"}, {"f": "to blow", "b": "blew — blown", "x": "souffler"}, {"f": "to break", "b": "broke — broken", "x": "casser"}, {"f": "to bring", "b": "brought — brought", "x": "apporter"}, {"f": "to broadcast", "b": "broadcast — broadcast", "x": "diffuser, émettre"}, {"f": "to build", "b": "built — built", "x": "construire"}, {"f": "to burn", "b": "burnt/burned — burnt/burned", "x": "brûler"}, {"f": "to burst", "b": "burst — burst", "x": "éclater"}, {"f": "to buy", "b": "bought — bought", "x": "acheter"}, {"f": "to catch", "b": "caught — caught", "x": "attraper"}, {"f": "to choose", "b": "chose — chosen", "x": "choisir"}, {"f": "to come", "b": "came — come", "x": "venir"}, {"f": "to cost", "b": "cost — cost", "x": "coûter"}, {"f": "to creep", "b": "crept — crept", "x": "ramper, se glisser"}, {"f": "to cut", "b": "cut — cut", "x": "couper"}, {"f": "to deal", "b": "dealt — dealt", "x": "traiter"}, {"f": "to dig", "b": "dug — dug", "x": "creuser"}, {"f": "to do", "b": "did — done", "x": "faire"}, {"f": "to draw", "b": "drew — drawn", "x": "dessiner"}, {"f": "to dream", "b": "dreamt/dreamed — dreamt/dreamed", "x": "rêver"}, {"f": "to drink", "b": "drank — drunk", "x": "boire"}, {"f": "to drive", "b": "drove — driven", "x": "conduire"}, {"f": "to eat", "b": "ate — eaten", "x": "manger"}, {"f": "to fall", "b": "fell — fallen", "x": "tomber"}, {"f": "to feed", "b": "fed — fed", "x": "nourrir"}, {"f": "to feel", "b": "felt — felt", "x": "sentir, ressentir"}, {"f": "to fight", "b": "fought — fought", "x": "se battre, combattre"}, {"f": "to find", "b": "found — found", "x": "trouver"}, {"f": "to flee", "b": "fled — fled", "x": "fuir, s’enfuir"}, {"f": "to fly", "b": "flew — flown", "x": "voler, s’envoler"}, {"f": "to forbid", "b": "forbade — forbidden", "x": "interdire"}, {"f": "to forget", "b": "forgot — forgotten", "x": "oublier"}, {"f": "to forgive", "b": "forgave — forgiven", "x": "pardonner"}, {"f": "to freeze", "b": "froze — frozen", "x": "geler"}, {"f": "to get", "b": "got — got", "x": "obtenir"}, {"f": "to give", "b": "gave — given", "x": "donner"}, {"f": "to go", "b": "went — gone", "x": "aller"}, {"f": "to grow", "b": "grew — grown", "x": "croître, faire pousser"}, {"f": "to hang", "b": "hung — hung", "x": "pendre"}, {"f": "to have", "b": "had — had", "x": "avoir"}, {"f": "to hear", "b": "heard — heard", "x": "entendre"}, {"f": "to hide", "b": "hid — hidden", "x": "cacher, se cacher"}, {"f": "to hit", "b": "hit — hit", "x": "frapper, atteindre"}, {"f": "to hold", "b": "held — held", "x": "tenir"}, {"f": "to hurt", "b": "hurt — hurt", "x": "blesser, faire mal"}, {"f": "to keep", "b": "kept — kept", "x": "garder"}, {"f": "to kneel", "b": "knelt — knelt", "x": "s’agenouiller"}, {"f": "to know", "b": "knew — known", "x": "savoir, connaître"}, {"f": "to lay", "b": "laid — laid", "x": "poser, coucher"}, {"f": "to lead", "b": "led — led", "x": "conduire, mener"}, {"f": "to lean", "b": "leant/leaned — leant/leaned", "x": "(s’)appuyer, (se) pencher"}, {"f": "to learn", "b": "learnt/learned — learnt/learned", "x": "apprendre"}, {"f": "to leave", "b": "left — left", "x": "quitter"}, {"f": "to lend", "b": "lent — lent", "x": "prêter"}, {"f": "to let", "b": "let — let", "x": "laisser, permettre, louer"}, {"f": "to lie", "b": "lay — lain", "x": "être couché"}, {"f": "to light", "b": "lit — lit", "x": "allumer, éclairer"}, {"f": "to lose", "b": "lost — lost", "x": "perdre"}, {"f": "to make", "b": "made — made", "x": "faire"}, {"f": "to mean", "b": "meant — meant", "x": "signifier, avoir l’intention"}, {"f": "to meet", "b": "met — met", "x": "rencontrer"}, {"f": "to pay", "b": "paid — paid", "x": "payer"}, {"f": "to put", "b": "put — put", "x": "mettre, placer"}, {"f": "to read", "b": "read — read", "x": "lire"}, {"f": "to ride", "b": "rode — ridden", "x": "aller à cheval, à moto, …"}, {"f": "to ring", "b": "rang — rung", "x": "sonner"}, {"f": "to rise", "b": "rose — risen", "x": "se lever, s’élever"}, {"f": "to run", "b": "ran — run", "x": "courir"}, {"f": "to say", "b": "said — said", "x": "dire"}, {"f": "to see", "b": "saw — seen", "x": "voir"}, {"f": "to seek", "b": "sought — sought", "x": "chercher, rechercher"}, {"f": "to sell", "b": "sold — sold", "x": "vendre"}, {"f": "to send", "b": "sent — sent", "x": "envoyer"}, {"f": "to set", "b": "set — set", "x": "poser"}, {"f": "to sew", "b": "sewed — sewn/sewed", "x": "coudre"}, {"f": "to shake", "b": "shook — shaken", "x": "secouer"}, {"f": "to shine", "b": "shone — shone", "x": "briller"}, {"f": "to shoot", "b": "shot — shot", "x": "tirer, décocher"}, {"f": "to show", "b": "showed — shown/showed", "x": "montrer"}, {"f": "to shrink", "b": "shrank — shrunk", "x": "rétrécir"}, {"f": "to shut", "b": "shut — shut", "x": "fermer"}, {"f": "to sing", "b": "sang — sung", "x": "chanter"}, {"f": "to sink", "b": "sank — sunk", "x": "couler"}, {"f": "to sit", "b": "sat — sat", "x": "s’asseoir"}, {"f": "to sleep", "b": "slept — slept", "x": "dormir"}, {"f": "to slide", "b": "slid — slidden", "x": "glisser"}, {"f": "to smell", "b": "smelt/smelled — smelt/smelled", "x": "sentir"}, {"f": "to speak", "b": "spoke — spoken", "x": "parler"}, {"f": "to spell", "b": "spelt/spelled — spelt/spelled", "x": "épeler"}, {"f": "to spend", "b": "spent — spent", "x": "dépenser, passer le temps"}, {"f": "to spill", "b": "spilt/spilled — spilt/spilled", "x": "renverser, répandre"}, {"f": "to spit", "b": "spat — spat", "x": "cracher"}, {"f": "to split", "b": "split — split", "x": "se fendre, fendre"}, {"f": "to spoil", "b": "spoilt/spoiled — spoilt/spoiled", "x": "gâcher, gâter"}, {"f": "to spread", "b": "spread — spread", "x": "étendre, se répandre"}, {"f": "to spring", "b": "sprang — sprung", "x": "sauter"}, {"f": "to stand", "b": "stood — stood", "x": "se tenir debout"}, {"f": "to steal", "b": "stole — stolen", "x": "voler, dérober"}, {"f": "to stick", "b": "stuck — stuck", "x": "coller, s’attacher"}, {"f": "to sting", "b": "stung — stung", "x": "piquer"}, {"f": "to stink", "b": "stank — stunk", "x": "puer"}, {"f": "to strike", "b": "struck — struck", "x": "frapper"}, {"f": "to swear", "b": "swore — sworn", "x": "jurer"}, {"f": "to sweep", "b": "swept — swept", "x": "balayer"}, {"f": "to swim", "b": "swam — swum", "x": "nager"}, {"f": "to swing", "b": "swung — swung", "x": "se balancer"}, {"f": "to take", "b": "took — Taken", "x": "prendre"}, {"f": "to teach", "b": "taught — taught", "x": "enseigner"}, {"f": "to tear", "b": "tore — torn", "x": "déchirer"}, {"f": "to tell", "b": "told — told", "x": "raconter"}, {"f": "to think", "b": "thought — thought", "x": "penser"}, {"f": "to throw", "b": "threw — thrown", "x": "jeter"}, {"f": "to understand", "b": "understood — understood", "x": "comprendre"}, {"f": "to wake", "b": "woke — woken", "x": "se réveiller"}, {"f": "to wear", "b": "wore — worn", "x": "porter des vêtements"}, {"f": "to weep", "b": "wept — wept", "x": "pleurer"}, {"f": "to win", "b": "won — won", "x": "gagner"}, {"f": "to write", "b": "wrote — written", "x": "écrire"}]}],
+chapters:[
+{title:'Present simple et present continuous',short:'habitudes contre maintenant',src:'Anglais, Syllabus Q1, Grammar notes (Simple present / Present continuous)',
+att:[`Present simple : situations permanentes, vérités générales, habitudes, horaires (often, usually, every week…).`,
+`3e personne du singulier : <b>-s</b> ; -es après -o, -ss, -x, -zz, -sh, -ch (goes, watches) ; consonne + y → -ies (tries).`,
+`Négation et question avec <b>do / does</b> : He doesn't work. Does he work ?`,
+`Present continuous (be + -ing) : action en cours, situation temporaire, évolution, futur proche arrangé.`,
+`Verbes d'état jamais à la forme continue : like, love, hate, want, need, prefer, know, understand, believe, remember, belong, seem, think (= croire), have (= posséder)…`],
+body:`<div class="scroll"><table><tr><th>Present simple</th><th>Present continuous</th></tr><tr><td>Water boils at 100°.</td><td>The water is boiling. Can you turn it off ?</td></tr><tr><td>My parents live in London.</td><td>I'm living with some friends until I find a flat.</td></tr><tr><td>I always go to bed before midnight.</td><td>I'm going to bed now. Goodnight !</td></tr></table></div><p>Passif : This room is cleaned every day / is being cleaned now.</p>`,
+ex:[T(`Water … (boil) at 100°.`,'boils',`Vérité générale : present simple, -s à la 3e personne.`,1),
+T(`Look ! The water … (boil).`,['is boiling',"'s boiling"],`Action en cours : present continuous.`,1),
+T(`He … (watch) TV every evening.`,'watches',`Habitude ; verbe en -ch : -es.`,1),
+T(`She … (try) to call her manager every day.`,'tries',`Consonne + y : -ies.`,2),
+T(`I … (live) with some friends until I find a flat.`,["am living","'m living"],`Situation temporaire.`,2),
+T(`She … (know) the answer. (forme correcte)`,'knows',`know est un verbe d'état : jamais à la forme continue.`,2),
+T(`… he … (work) on Saturdays ? Écris les deux mots manquants séparés par un espace.`,'does work',`Question au present simple : Does he work… ?`,3)],
+quiz:[Q(`Quel verbe ne se met pas à la forme continue ?`,[`to prefer`,`to work`,`to cook`,`to travel`],0,`Verbe d'état.`),
+Q(`« The train … at 8.15 tomorrow » (horaire) :`,[`leaves`,`is leaving`,`leave`,`left`],0,`Horaires et programmes : present simple.`),
+Q(`« Your English … better and better. »`,[`is getting`,`gets`,`get`,`got`],0,`Évolution en cours : present continuous.`),
+Q(`3e personne de « to go » :`,[`goes`,`gos`,`go`,`goies`],0,`Verbe en -o : -es.`)]},
+
+{title:'Past simple et present perfect',short:'ago contre since/for',src:'Anglais, Syllabus Q1, Grammar notes (Present perfect, Past simple)',
+att:[`Past simple : action <b>terminée</b> dans le passé, souvent avec last…, … ago, yesterday, in 1990, when I was…`,
+`Present perfect (have + p.p.) : action commencée dans le passé qui <b>continue</b>, ou conséquence dans le présent.`,
+`<b>for</b> + durée (for 3 months) ; <b>since</b> + point de départ (since September).`,
+`Present perfect continuous (have been + -ing) : même usage + insistance sur la durée.`,
+`Règle n° 1 du syllabus : ne <b>jamais</b> traduire à partir du français ; demande-toi à quel moment l'action s'est passée.`,
+`Past continuous : action longue interrompue par une action brève au past simple.`],
+body:`<div class="scroll"><table><tr><th>Phrase</th><th>Pourquoi</th></tr><tr><td>I have worked here for 3 months.</td><td>commencé et toujours vrai</td></tr><tr><td>I have lost my keys. I can't open the door.</td><td>conséquence présente</td></tr><tr><td>A loud noise woke me up last night.</td><td>terminé, moment précis</td></tr><tr><td>I was making a cake when the lights went out.</td><td>action longue interrompue</td></tr></table></div><p>Indicateurs du present perfect : recently, ever, never, up to now, already, just, yet, how long, today, this week…</p>`,
+ex:[T(`I … (work) here for 3 months.`,["have worked","'ve worked","have been working","'ve been working"],`Commencé dans le passé, toujours en cours : present perfect.`,1),
+T(`Emma … (go) to Italy two years ago.`,'went',`ago : past simple.`,1),
+T(`Mr Jones has been working here … 1991.`,'since',`Point de départ : since.`,1),
+T(`Mr Jones has been working here … 20 years.`,'for',`Durée : for.`,1),
+T(`I … (lose) my keys. I can't open the door.`,["have lost","'ve lost"],`Conséquence dans le présent.`,2),
+T(`I … (make) a cake when the lights went out.`,'was making',`Action longue interrompue : past continuous.`,3)],
+quiz:[Q(`« I … to Paris two years ago. »`,[`went`,`have gone`,`have been`,`go`],0,`ago impose le past simple.`),
+Q(`« Have you … been to Toronto ? »`,[`ever`,`ago`,`last`,`yesterday`],0,`ever : present perfect.`),
+Q(`« She has lived here … she was a child. »`,[`since`,`for`,`ago`,`during`],0,`since + point de départ.`),
+Q(`Passif au present perfect : « Somebody has cleaned it » → « It … »`,[`has been cleaned`,`was cleaned`,`is cleaned`,`has cleaned`],0,`have been + p.p.`)]},
+
+{title:'Comparatives et superlatives',short:'-er/more, the -est/the most',src:'Anglais, Syllabus Q1, Grammar notes (Comparatives, Superlatives) et §7.1.5',
+att:[`Mot court (1 syllabe) : <b>-er</b> / <b>the -est</b> (cheap, cheaper, the cheapest ; thin, thinner).`,
+`2 syllabes en -y : <b>-ier / -iest</b> (easy, easier, the easiest).`,
+`Mots longs et adverbes en -ly : <b>more / the most</b> (more expensive, more carefully).`,
+`Irréguliers : good/well – better – the best ; bad – worse – the worst ; far – further/farther ; little – less – the least.`,
+`Égalité : <b>as … as</b> ; évolution : better and better, more and more.`,
+`the most beautiful <b>in</b> the world (lieux), <b>of</b> the year (périodes).`],
+body:`<div class="scroll"><table><tr><th>Adjectif</th><th>Comparatif</th><th>Superlatif</th></tr><tr><td>cheap</td><td>cheaper than</td><td>the cheapest</td></tr><tr><td>easy</td><td>easier than</td><td>the easiest</td></tr><tr><td>expensive</td><td>more expensive than</td><td>the most expensive</td></tr><tr><td>good</td><td>better than</td><td>the best</td></tr><tr><td>bad</td><td>worse than</td><td>the worst</td></tr></table></div>`,
+ex:[T(`Comparatif de « cheap »`,'cheaper',`1 syllabe : -er.`,1),
+T(`Comparatif de « easy »`,'easier',`2 syllabes en -y : -ier.`,1),
+T(`Comparatif de « expensive »`,'more expensive',`Mot long : more.`,1),
+T(`Superlatif de « thin »`,'the thinnest',`Voyelle brève : la consonne double.`,2),
+T(`Comparatif de « bad »`,'worse',`Irrégulier.`,2),
+T(`It's the most beautiful place … the world.`,'in',`Lieu : in.`,2),
+T(`This car is … expensive … my house (égalité). Écris les deux mots séparés par un espace.`,'as as',`as … as.`,3)],
+quiz:[Q(`Superlatif de « good » :`,[`the best`,`the goodest`,`the better`,`the most good`],0,`Irrégulier.`),
+Q(`Comparatif de « carefully » :`,[`more carefully`,`carefullier`,`carefuller`,`most carefully`],0,`Adverbe en -ly : more.`),
+Q(`« The happiest day … the year »`,[`of`,`in`,`at`,`than`],0,`Période : of.`),
+Q(`« quiet » au comparatif :`,[`quieter ou more quiet`,`seulement more quiet`,`quietter`,`quietest`],0,`Certains adjectifs de 2 syllabes acceptent les deux.`)]},
+
+{title:'Pronunciation',short:'-ed, th, schwa',src:'Anglais, Pron2 Pronunciation help ; American IPA Chart',
+att:[`Terminaison <b>-ed</b> : /d/ après une consonne sonore (hired, used, cancelled), /t/ après une consonne sourde (watched, helped, finished), /ɪd/ après d et t (decided, started).`,
+`Le h se prononce : hospital, health.`,
+`Schwa (son neutre) en fin de mot : inventor, director, visitor, teacher, letter.`,
+`th sourd dans think, month ; sonore dans clothes.`,
+`ch dans cheap, channel, beach ; sh dans sheep, share, shout.`,
+`Le même mot change d'accent selon sa nature : record (verbe) / record (nom), research, photograph / photographer.`],
+body:`<p>La fiche du cours donne surtout des listes de mots à travailler avec ton professeur (stress de women, vegetables, society, experience, government, January…). Entraîne-toi à voix haute avec la American IPA Chart.</p>`,
+ex:[T(`Son final de « watched » : d, t ou id ?`,'t',`ch est une consonne sourde : /t/.`,1),
+T(`Son final de « hired » : d, t ou id ?`,'d',`Consonne sonore : /d/.`,1),
+T(`Son final de « started » : d, t ou id ?`,'id',`Après t : /ɪd/.`,1),
+T(`Son final de « finished » : d, t ou id ?`,'t',`sh est sourd : /t/.`,2)],
+quiz:[Q(`Quel verbe se termine par /ɪd/ ?`,[`decided`,`helped`,`used`,`watched`],0,`Après d ou t.`),
+Q(`Dans « clothes », le th est…`,[`sonore`,`sourd`,`muet`,`prononcé comme t`],0,`think et month : sourd.`),
+Q(`Dans « hospital », le h…`,[`se prononce`,`est muet`,`se prononce comme r`,`dépend du contexte`],0,`Point 4 de la fiche.`)]},
+
+{title:'Work : skills et small talk',short:'hard vs soft skills, conversations',src:'Anglais, Gen Z in the workplace (handout) ; SmallTalk 3 Listenings',
+att:[`<b>Hard skills</b> = ce que tu sais faire techniquement (principes comptables, calcul de TVA, Excel, analyse de données financières).`,
+`<b>Soft skills</b> = comment tu communiques, collabores et te gères au travail (teamwork, time management, listening, feedback, e-mails professionnels).`,
+`Quatre soft skills à développer : interpersonal communication, emotional intelligence (EQ), presentation and public speaking, business writing.`,
+`Un comptable doit aussi savoir expliquer les chiffres à un client : le technique seul ne suffit pas.`,
+`Small talk : météo et trafic, formation, voyage, logement, hobbies, vacances, lunch. Proposer (Would you like a coffee ?), relancer (What about you ? And you ?), conclure (Shall we exchange contacts ? Nice talking with you !).`],
+body:`<h3>Expressions des trois conversations</h3><ul><li>I'm glad to finally meet you in person. / Nice to meet you too.</li><li>The traffic was quite heavy because of the rain.</li><li>You can't really trust the weather forecast at this time of year.</li><li>Oh, so you're based in Paris ? / I work in accounting. And you, what do you do ?</li><li>That sounds exciting ! / That sounds stressful ! Did you manage to solve it ?</li><li>Shall we meet at the entrance of the building around 1 pm ?</li></ul>`,
+ex:[T(`Hard ou soft skill : « calculating VAT » ?`,'hard',`Compétence technique.`,1),
+T(`Hard ou soft skill : « time management » ?`,'soft',`Gestion de soi au travail.`,1),
+T(`Complète : Shall we … contacts ?`,'exchange',`Formule de fin de conversation de Liam.`,2),
+T(`Complète : I work … accounting.`,'in',`work in + secteur.`,2)],
+quiz:[Q(`« Staying calm and learning from feedback when your manager finds an error » illustre…`,[`emotional intelligence`,`business writing`,`a hard skill`,`public speaking`],0,`Exemple du handout pour l'EQ.`),
+Q(`« Writing a clear, polite email to a client about an overdue payment » illustre…`,[`business writing`,`interpersonal communication`,`emotional intelligence`,`a hard skill`],0,`Ton, structure, formalité.`),
+Q(`Pour relancer la conversation après avoir répondu :`,[`What about you ?`,`Goodbye.`,`I don't know.`,`See you then.`],0,`Relance typique des trois dialogues.`),
+Q(`Selon le stéréotype du handout, la Gen Z…`,[`préfère les messages et les emojis au face-à-face`,`fait plus d'heures supplémentaires`,`reste plus longtemps chez le même employeur`,`a besoin de moins de feedback`],0,`Ce sont des stéréotypes à discuter, pas des faits.`)]}
+]};
+
+/* Markup en ligne : ==jaune==  [[vert]]  {{bleu}}  !!rose!!  ((entouré))  -> flèche
+   Préfixes de ligne : "# " sous-titre action · "@ formule :: étape ; étape ; résultat" · "! " piège
+   "? étiquette :: texte" où trouver · "~ terme :: définition" · "%tva" / "%temps" schémas */
+const LEG={
+compta:{y:'Règle à retenir',g:'Compte (n° PCMN)',b:'Grille TVA',p:'Piège',c:'Chiffre clé'},
+maths:{y:'Définition',g:'Formule',b:'Exemple',p:'Piège',c:'Résultat clé'},
+nl:{y:'Règle',g:'Forme correcte',b:'Exemple',p:'Piège ou exception',c:'Mot-clé'},
+en:{y:'Règle',g:'Forme correcte',b:'Exemple',p:'Piège ou exception',c:'Mot-clé'}};
+const COVER={compta:'Débit · Crédit',maths:'+ − × ÷',nl:'de · het',en:'do · does'};
+const FICHES={
+compta:[
+[`~ Actif :: ce que l'entreprise possède`,`~ Passif :: d'où vient l'argent : capitaux propres + dettes`,`==Actif = Passif==, toujours`,`# Trouver le capital`,`@ [[Capital = total actif − dettes]] :: actif 280 000 €, dettes 108 000 € ; 280 000 − 108 000 ; ((172 000 €))`,`# Classer une opération improductive`,`Caisse -> banque : actif + / actif − -> total =`,`Achat à crédit : actif + / passif + -> total ↑`,`Paiement fournisseur : actif − / passif − -> total ↓`,`Dette CT -> LT : passif + / passif − -> total =`,`! Dette LT (plus d'un an) ≠ dette CT : un emprunt « 25 % à moins d'un an » se coupe en deux`],
+[`~ Opération productive :: modifie les fonds propres (bénéfice ou perte)`,`Charges [[6]] · Produits [[7]]`,`# Classer un achat durable`,`Plus de ((250 € HTVA)) -> immobilisation [[2x]] · sinon charge [[61]]`,`# Découper un remboursement d'emprunt`,`Capital -> dette [[17]] · intérêts -> charge [[65]]`,`# Calculer le résultat`,`@ [[Résultat = produits − charges]] :: produits 705 000 €, charges 711 000 € ; 705 000 − 711 000 ; ((−6 000 € : perte))`,`! Machine vendue à sa valeur = pas de produit`,`! Apport en capital ≠ produit`],
+[`~ Imputation complète :: n° de compte + libellé + montant`,`! Imputation incomplète = pas corrigée à l'examen`,`# Choisir le journal`,`Achats : FA, NCA · ventes : FV, NCV · financiers : ECB, caisse · JOD : OD de TVA`,`Clients [[400/xx]] · fournisseurs [[440/xx]]`,`? Numéro d'ordre :: FA 20N-11-01, NCA 20N-11-01…`,`! Bon de commande, rappel = intrus, pas une facture`],
+[`# Calculer une facture`,`Brut -> ==remise== -> net -> ==escompte== -> base taxable -> TVA`,`@ [[base = net − escompte + port]] :: FINDU : net 4 560 €, escompte 91,20 €, port 26,50 € ; 4 560 − 91,20 + 26,50 ; ((4 495,30 €))`,`@ [[total = net − escompte + TVA]] :: 500 € HTVA, escompte ferme 2 % ; 500 − 10 + 102,90 ; ((592,90 €))`,`Ferme : total déjà réduit · conditionnel : déduit seulement si paiement à temps`,`! Escompte toujours déduit de la base, même conditionnel`,`! Emballages repris : hors base, sans TVA`,`? Où trouver l'info :: bas de facture, une base et une TVA par taux`],
+[`~ TVA :: impôt indirect payé par le consommateur final`,`%tva`,`# Calculer ce qu'un assujetti verse`,`@ [[TVA due − TVA déductible]] :: ébéniste : vend 600 €, achète 370 € ; 126,00 − 77,70 ; ((48,30 €))`,`# Voiture mixte`,`@ [[35 % déductible]] :: TVA 4 500 € ; 4 500 × 35 % = 1 575 déductible ; ((2 925 € ajoutés au 241))`,`Assurance : pas de TVA -> {{82}}`,`! Forfaits PC et smartphone : pas chiffrés dans tes fichiers`],
+[`# Choisir la grille d'achat`,`{{81}} marchandises · {{82}} services et biens divers · {{83}} investissements de plus de ((1 000 €))`,`{{81}} {{82}} {{83}} = ==base + TVA non déductible==`,`# Comptabiliser l'escompte`,`Acheteur [[756]] au crédit · vendeur [[653]] au débit`,`! Pour le vendeur, l'escompte est une charge, pas un produit`,`# Emballages repris et notes de crédit`,`Acheteur [[405]] · vendeur [[445]] · NC [[608]] / [[708]]`,`NC : acheteur {{85}} {{63}} · vendeur {{49}} {{64}}`,`! Emballages repris : jamais en 700`,`# Travaux immobiliers`,`((6 %)) habitation de 10 ans ou plus · ((21 %)) neuf · assujetti -> autoliquidation {{45}} / {{87}} {{56}} {{59}}`],
+[`# Vendre dans l'UE`,`Biens à un assujetti -> sans TVA -> {{46}} · services -> {{44}} · NC -> {{48}}`,`# Acheter dans l'UE`,`[[411]] / [[4511]] -> {{86}} {{55}} {{59}}`,`# Importer avec report`,`[[411]] / [[4515]] -> {{87}} {{57}} {{59}}`,`? Où trouver l'info :: la mention « autoliquidation » et le n° de TVA du client sur la facture`,`! Europe ≠ UE : Norvège, Suisse, Royaume-Uni hors UE`,`! Particulier d'un autre pays UE -> TVA belge`],
+[`# Calculer une tranche`,`@ [[HTVA × % puis TVA]] :: 30 % de 37 500 € ; 11 250 × 21 % ; ((TVA 2 362,50 €))`,`! Facture finale : déduire l'acompte`,`! Règles d'exigibilité : pas dans tes fichiers`],
+[`# Remplir le solde de la déclaration`,`==XX== = {{54}} + {{55}} + {{56}} + {{57}} + {{61}} + {{63}}`,`==YY== = {{59}} + {{62}} + {{64}}`,`@ [[71 = XX − YY]] :: dues 4 740, déductibles 4 000 ; 4 740 − 4 000 ; ((grille 71 = 740 €))`,`YY > XX -> {{72}} : créance`,`# Passer l'OD de TVA`,`Débit [[451x]] / crédit [[411]] -> solde en [[4512]] dette ou [[4112]] créance`,`! Grille 71 ≠ situation finale : 740 − créance précédente 390 = dette 350`,`? Où trouver l'info :: XX au cadre IV, YY au cadre V du formulaire`],
+[`# Tenir la caisse`,`@ [[SI + entrées − sorties]] :: 1 500 − 116 + 432 − 8 − 700 + 800 ; ((1 908 €))`,`Virements internes -> [[58]]`,`! Les comptes 58 doivent être soldés`,`# Retrouver des intérêts bruts`,`@ [[brut = net / 0,70]] :: intérêts nets 1 050 € ; 1 050 / 0,70 ; ((1 500 €))`,`Intérêts débiteurs [[65]] · créditeurs [[75]]`,`! Escompte conditionnel : vérifie la date de paiement`]],
+maths:[
+[`# Calculer x % d'un montant`,`@ [[montant × x / 100]] :: 12,5 % de 150 000 € ; 150 000 × 0,125 ; ((18 750 €))`,`# Trouver le PV quand la marge porte sur le PV`,`@ [[PV = PA / (1 − %)]] :: PA 89,25 €, marge 25 % du PV ; 89,25 / 0,75 ; ((119 €))`,`# Retirer la TVA d'un prix TVAC`,`%tva`,`@ [[HTVA = TVAC / 1,21]] :: 24,20 € TVAC ; 24,20 / 1,21 ; ((20 €))`,`# Calculer une variation`,`@ [[(après − avant) / avant × 100]] :: eau de 295 € à 212 € ; −83 / 295 × 100 ; ((−28,14 %))`,`Correspondance : ((10 % PA = 9,09 % PV)) · ((25 % PV = 33,33 % PA))`,`! 10 % puis 6 % ≠ 16 % -> 0,90 × 0,94 = 0,846 -> 15,4 %`,`! Pas d'unité = réponse fausse`],
+[`~ Intérêt simple :: le capital ne bouge pas, mêmes intérêts à chaque période`,`# Calculer l'intérêt`,`@ [[I = C₀ · i · n]] :: 15 000 € à 3 % pendant 6 mois ; 15 000 × 0,03/12 × 6 ; ((225 €))`,`# Calculer la valeur acquise`,`@ [[Cₙ = C₀ (1 + i·n)]] :: 1 240 € à 3,5 % pendant 17 mois ; 1 240 × (1 + 0,035/12 × 17) ; ((1 301,48 €))`,`# Compter les jours`,`@ [[du lendemain au dernier jour]] :: du 16/10 au 24/12 ; 15 + 30 + 24 ; ((69 jours))`,`! Mois -> i / 12 · jours -> i / 365`],
+[`~ Capitalisation :: les intérêts s'ajoutent au capital et rapportent à leur tour`,`%temps`,`# Capitaliser (présent -> futur)`,`@ [[Cₙ = C₀ (1 + i)ⁿ]] :: 23 747 € à 1 % par trimestre, 10 trimestres ; 23 747 × 1,01¹⁰ ; ((26 231,46 €))`,`# Actualiser (futur -> présent)`,`@ [[C₀ = Cₙ / (1 + i)ⁿ]] :: 1 487 € dans 10 mois à 3 % ; 1 487 / 1,03^(10/12) ; ((1 450,82 €))`,`# Convertir un taux`,`@ [[i_L = (1 + i_C)^p − 1]] :: 0,5 % par mois ; 1,005¹² − 1 ; ((6,17 % par an))`,`@ [[i_C = (1 + i_L)^(1/p) − 1]] :: 3 % par an ; 1,03^(1/12) − 1 ; ((0,25 % par mois))`,`! Pas de division simple en composé`,`# Trouver la durée`,`@ [[n = log(Cₙ/C₀) / log(1 + i)]] :: 100 000 € -> 140 710,04 € à 5 % ; log 1,4071 / log 1,05 ; ((7 ans))`],
+[`~ Somme empruntée :: somme des valeurs actuelles des remboursements`,`# Calculer l'annuité`,`@ [[a = S·i / (1 − (1 + i)⁻ⁿ)]] :: 25 000 € sur 5 ans à 6 % ; 25 000 × 0,06 / (1 − 1,06⁻⁵) ; ((5 935 €))`,`# Calculer la somme empruntable`,`@ [[S = a · (1 − (1 + i)⁻ⁿ) / i]] :: 10 × 500 € à 6 % ; 500 × (1 − 1,06⁻¹⁰) / 0,06 ; ((3 680,04 €))`,`! Remboursements mensuels -> taux mensuel équivalent`,`# Remplir une ligne du tableau`,`@ [[intérêt = CRD × i]] :: CRD 25 000 € à 6 % ; intérêt 1 500, capital amorti 5 935 − 1 500 = 4 435 ; ((nouveau CRD 20 565 €))`,`# Crédit à tempérament`,`@ [[M = S·c + S/n]] :: 10 000 €, 0,25 % par mois, 48 mois ; 25 + 208,33 ; ((233,33 €))`,`@ [[TAEG = 24·c·n / (n + 1)]] :: c = 0,25 %, n = 48 ; 24 × 0,0025 × 48 / 49 ; ((5,88 %))`,`! Chargement sur le montant total, pas sur le CRD`],
+[`! Théorie pas encore sur Moodle : formules du formulaire seulement`,`# Constituer un capital`,`@ [[Cₙ = a · [(1 + i)ⁿ − 1] / i]] :: 15 × 600 € à 3 % ; 600 × (1,03¹⁵ − 1) / 0,03 ; ((11 159,35 €))`,`Taux et durée = période des versements`]],
+nl:[
+[`# Écrire un pluriel ou une conjugaison`,`Voyelle brève -> ==doubler la consonne== {{pot -> potten}}`,`Voyelle longue : 1 lettre en syllabe ouverte, 2 en fermée {{boom -> bomen}}`,`! V et Z jamais en fin de syllabe -> F et S {{lief -> lieve · huis -> huizen}}`],
+[`# Choisir de ou het`,`((de)) = masculin, féminin et tous les pluriels · ((het)) = neutre singulier`,`het : -um, -isme, -ment, be-/ge-/ver-, -je, langues, sports`,`de : -heid, -ing, -ij, -ie, -tie, personnes, métiers`,`Mot composé -> article du dernier mot {{de huiskamer}}`,`# Choisir le possessif`,`! zijn / haar selon le possesseur {{het kot van Elisa -> haar kot}}`,`deze, die (de) · dit, dat (het)`],
+[`~ zich :: soi-même {{Ze ziet zich in de spiegel}}`,`~ elkaar :: l'un l'autre {{Ze houden van elkaar}}`,`al = déjà, tout + article · alle + pluriel · alles = tout · alleen = seul`,`als = si, lorsque · of = si (question) · alsof = comme si`,`! Après als, of, alsof : verbe à la fin`,`ofwel … ofwel -> inversion`],
+[`# Mettre au pluriel`,`==+ en== la plupart · ==+ s== -el, -er, -en, -je · ==+ ’s== -a, -o, -i, -u, -y`,`! stad -> steden · kind -> kinderen · ei -> eieren`,`! dag -> dagen · glas -> glazen`,`Après un nombre : [[uur, jaar, kwartier, euro]] invariables`],
+[`# Accorder l'adjectif`,`Attribut -> ==jamais accordé== {{Tom is klein}}`,`Épithète -> +e SAUF ((het + singulier + een)) {{een groot huis}}`,`iets, niets -> +s {{iets groots}}`,`# Comparer`,`Comparatif [[-er dan]] · [[-der]] si -r · égalité [[even … als]]`,`Superlatif [[de -ste]] · irréguliers [[goed, beter, best]]`],
+[`# Former le participe passé`,`ge + radical + ==t== si f k p s t ch ((Fanny Kok Prend Son Thé CHaud)), sinon + d {{maken -> gemaakt}}`,`! be-, ver-, ge-, er-, ont-, her- -> pas de ge- {{bezoeken -> bezocht}}`,`Séparable -> ge au milieu {{opgebeld}}`,`# Choisir l'auxiliaire`,`((zijn)) : direction, changement d'état, slagen, zakken · sinon ((hebben))`,`# Autres temps`,`Imparfait : radical + de(n) / te(n) · impératif de zijn -> [[wees]]`,`! Inversion avec je : le t tombe {{Werk je ?}}`],
+[`# Placer le verbe`,`==Verbe conjugué en 2e place== -> inversion {{Morgen vertrekken we}}`,`Temps -> manière -> lieu -> reste verbal à la fin`,`# Choisir niet ou geen`,`((geen)) = négation de een, nom indéterminé · ((niet)) pour le reste`,`! Dat is mijn boek niet : après le groupe déterminé`,`al -> nog niet · nog -> niet meer, geen … meer`],
+[`# Construire une subordonnée`,`Subordonnée -> ==verbes à la fin==`,`Subordonnée en tête -> la principale commence par le verbe`,`toen = une fois, au passé · als = présent ou répétition`,`die (de) · dat (het) · wie (personne + préposition) · wat (chose)`,`# Exprimer le but`,`om … te + infinitif {{om aan te zetten}}`,`! Sans te : kunnen, moeten, willen, zien, gaan, blijven…`],
+[`# Écrire un nombre`,`Unités + en + dizaines {{vijfentwintig}}`,`Tréma après twee et drie {{drieëndertig}}`,`! Ordinaux : eerste, derde, achtste`]],
+en:[
+[`# Choisir le présent`,`Simple : habitude, vérité, horaire {{Water boils}}`,`Continuous : maintenant, temporaire {{is boiling}}`,`do / does pour la question et la négation`,`! 3e personne : -s, -es, -ies {{watches · tries}}`,`! Verbes d'état jamais en -ing : know, like, want, need…`],
+[`# Choisir le passé`,`Past simple = fini · ((ago, last, yesterday))`,`Present perfect = lien avec maintenant · ((for)) durée · ((since)) point de départ`,`Past continuous interrompu par un past simple`,`! Ne jamais traduire à partir du français`],
+[`# Comparer`,`Court -> [[-er / the -est]] · -y -> [[-ier / the -iest]] · long -> [[more / the most]]`,`[[as … as]] · ((in)) lieu · ((of)) période`,`! good, better, best · bad, worse, worst`],
+[`# Prononcer -ed`,`((/t/)) consonne sourde · ((/d/)) sonore · ((/ɪd/)) après d et t`,`h prononcé · th sourd {{think}} / sonore {{clothes}}`],
+[`~ Hard skills :: ce que tu sais faire techniquement`,`~ Soft skills :: comment tu communiques et collabores`,`4 soft skills : communication, EQ, presentation, business writing`,`# Relancer un small talk`,`{{What about you ?}} · {{Shall we exchange contacts ?}}`]]
+};
+
+const C=[COMPTA,MATHS,NL,EN];
+
+
+
+const mk=t=>t.replace(/\[\[(.+?)\]\]/g,'<span class="mk-g">$1</span>').replace(/\{\{(.+?)\}\}/g,'<span class="mk-b">$1</span>').replace(/==(.+?)==/g,'<span class="mk-y">$1</span>').replace(/!!(.+?)!!/g,'<span class="mk-p">$1</span>').replace(/\(\((.+?)\)\)/g,'<span class="mk-c">$1</span>').replace(/->/g,'<span class="arr">→</span>');
+const legendHTML=c=>{const L=LEG[C[c].id];return `<div class="legend"><b>Code couleur</b><span><span class="mk-y">jaune</span> ${L.y}</span><span><span class="mk-g">vert</span> ${L.g}</span><span><span class="mk-b">bleu</span> ${L.b}</span><span><span class="mk-p">rose</span> ${L.p}</span><span><span class="mk-c">entouré</span> ${L.c}</span><span><span class="arr">→</span> donc, devient</span></div>`};
+const SCH={tva:`<div class="sch"><div class="tvabar"><span class="ht">PV HTVA</span><span class="tv">TVA</span></div><div class="brk">PV TVAC = PV HTVA × 1,21</div></div>`,
+temps:`<div class="sch"><div class="tl"><b>C₀</b><span class="tlm"><i>capitalisation × (1 + i)ⁿ →</i><span class="tline"></span><i>← actualisation ÷ (1 + i)ⁿ</i></span><b>Cₙ</b></div><div class="tlx"><span>aujourd'hui</span><span>dans n périodes</span></div></div>`};
+const fline=l=>{
+ if(l.startsWith('# '))return `<div class="fh">${mk(l.slice(2))}</div>`;
+ if(l.startsWith('! '))return `<div class="fl warn"><span class="wi">⚠</span> ${mk(l.slice(2))}</div>`;
+ if(l.startsWith('%'))return SCH[l.slice(1)]||'';
+ if(l.startsWith('@ ')){const [f,e]=l.slice(2).split(' :: ');const st=(e||'').split(' ; ');return `<div class="pair"><div class="fbox">${mk(f.replace(/^\[\[(.*)\]\]$/,'$1'))}</div><div class="ex">${st.map((x,i)=>`<div class="${i===st.length-1?'res1':''}">${i?'<span class="eq">=</span> ':''}${mk(x)}</div>`).join('')}</div></div>`}
+ if(l.startsWith('? ')){const [a,b]=l.slice(2).split(' :: ');return `<div class="where"><b>${a}</b> ${mk(b||'')}</div>`}
+ if(l.startsWith('~ ')){const [a,b]=l.slice(2).split(' :: ');return `<div class="fl def"><span class="term">${mk(a)}</span> <span class="arr">⇒</span> ${mk(b||'')}</div>`}
+ return `<div class="fl">${mk(l)}</div>`};
+const ficheHTML=(c,ch)=>{const f=(FICHES[C[c].id]||[])[ch]||[];return `<article class="fiche"><h3>${C[c].chapters[ch].title}</h3>${f.map(fline).join('')}</article>`};
+const coverHTML=c=>`<div class="cover"><span class="orb"></span><div><span class="cv1">Synthèse</span><h3>${C[c].name}</h3></div><div class="sym">${COVER[C[c].id]||''}</div></div>`;
+/* ---------- state ---------- */
+const KEY='etude-ephec-v1';
+let S={done:{},flash:{},srs:null,hist:[],exam:''};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+/* migration : l'ancienne progression (done, flash) entre dans la répétition espacée */
+function migrate(s){if(s.srs&&typeof s.srs==='object')return s;s.srs={};const now=Date.now();
+ for(const k of ['done','flash'])for(const id in (s[k]||{})){const v=s[k][id]===1?1:0;s.srs[id]={b:v,ok:v,ko:1-v,due:now,last:0,lk:v}}
+ s.hist=s.hist||[];return s}
+migrate(S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let cur={c:0,ch:0,mode:'fiche',tool:null};
+let run=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const exId=(c,ch,i)=>C[c].id+'-'+ch+'-'+i;
+const fmt=n=>n.toLocaleString('fr-BE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const parseNum=s=>{s=String(s).trim().replace(/[−–]/g,'-').replace(/\s|€|%|eur|ans?$/gi,'');if(/,/.test(s)){s=s.replace(/\./g,'').replace(',','.')}else if(/^\-?\d{1,3}(\.\d{3})+$/.test(s)){s=s.replace(/\./g,'')}const v=parseFloat(s);return isNaN(v)?null:v};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[.!?;,]+$/,'').replace(/\s+/g,' ').trim();
+const check=(it,v)=>{if(it.t==='num'){const x=parseNum(v);if(x===null)return false;const tol=it.tol??Math.max(0.011,Math.abs(it.ans)*0.0006);return Math.abs(x-it.ans)<=tol}return it.ans.some(a=>norm(a)===norm(v))};
+const chPct=(c,ch)=>{const ex=C[c].chapters[ch].ex||[];if(!ex.length)return null;return Math.round(100*ex.filter((e,i)=>S.done[exId(c,ch,i)]===1).length/ex.length)};
+const coursePct=c=>{let t=0,d=0;C[c].chapters.forEach((h,ch)=>(h.ex||[]).forEach((e,i)=>{t++;if(S.done[exId(c,ch,i)]===1)d++}));return t?Math.round(100*d/t):0};
+
+/* ---------- répétition espacée (boîtes de Leitner) ---------- */
+const DAY=864e5,BOX=[0,1,3,7,14,30],TODAY_C='#5856d6';
+const today0=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()};
+const daysLeft=()=>{if(!S.exam)return null;const e=new Date(S.exam+'T00:00:00').getTime();return isNaN(e)?null:Math.round((e-today0())/DAY)};
+const ALL={};
+C.forEach((co,c)=>{co.chapters.forEach((h,ch)=>{
+  (h.ex||[]).forEach((e,i)=>{const id=exId(c,ch,i);ALL[id]={...e,id,c,ch,chap:h.title,kind:'ex'}});
+  (h.quiz||[]).forEach((q,i)=>{const id=co.id+'-'+ch+'-q'+i;ALL[id]={...q,id,c,ch,chap:h.title,kind:'quiz'}})});
+  (co.flash||[]).forEach((s,k)=>s.cards.forEach((x,i)=>{const id=co.id+'-f'+k+'-'+i;ALL[id]={...x,id,c,ch:-1-k,chap:s.name,hint:s.hint,kind:'flash'}}))});
+/* juste : boîte suivante (1, 3, 7, 14, 30 jours), plafonnée à la moitié des jours avant l'examen ; faux : retour à zéro, à refaire aujourd'hui */
+function rec(id,ok){
+  const s=S.srs[id]||{b:0,ok:0,ko:0},now=Date.now();
+  if(ok){s.b=Math.min(s.b+1,BOX.length-1);s.ok++}else{s.b=0;s.ko++}
+  let d=BOX[s.b];const dl=daysLeft();if(dl>0)d=Math.min(d,Math.max(1,Math.floor(dl/2)));
+  s.due=ok?today0()+d*DAY:now;s.last=now;s.lk=ok?1:0;S.srs[id]=s;
+  const it=ALL[id];if(it){if(it.kind==='flash')S.flash[id]=ok?1:0;else if(it.kind==='ex')S.done[id]=ok?1:0}
+  save();
+}
+const dueIds=()=>{const now=Date.now();return Object.keys(S.srs).filter(id=>ALL[id]&&S.srs[id].due<=now)};
+const errIds=()=>Object.keys(S.srs).filter(id=>ALL[id]&&S.srs[id].lk===0).sort((a,b)=>(S.srs[b].last||0)-(S.srs[a].last||0));
+/* nouvelles questions : seulement dans les chapitres que tu as déjà commencés, les plus faciles d'abord */
+function newIds(){
+  const started=new Set(Object.keys(S.srs).filter(id=>ALL[id]).map(id=>ALL[id].c+':'+ALL[id].ch));
+  return shuffle(Object.values(ALL).filter(it=>!S.srs[it.id]&&started.has(it.c+':'+it.ch))).sort((a,b)=>(a.lvl||1)-(b.lvl||1)).map(it=>it.id)}
+const MAXS=20,MAXNEW=8;
+function sessionIds(){const due=dueIds().sort((a,b)=>S.srs[a].due-S.srs[b].due).slice(0,MAXS);const nw=newIds().slice(0,Math.min(MAXNEW,MAXS-due.length));return {due,nw}}
+const plain=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+const dfmt=t=>new Date(t).toLocaleDateString('fr-BE',{day:'numeric',month:'short'});
+
+/* ---------- render frame ---------- */
+function frame(){
+  const co=C[cur.c];
+  document.documentElement.style.setProperty('--c',co.color);
+  tabsHTML();document.querySelector('.wrap').classList.remove('solo');
+  const p=coursePct(cur.c);$('mpct').textContent=p+' %';$('mbar').style.width=p+'%';$('mlab').textContent='des exercices de '+co.name.toLowerCase()+' réussis';
+  $('sub').textContent=co.sub;$('htitle').textContent=co.name;
+  const tl=[['quiz','Quiz'],['rev','Révision']].concat(co.flash?[['flash','Flashcards']]:[]).concat(co.calc?[['calc','Calculatrice']]:[]);
+  $('tools').innerHTML=tl.map(([k,l])=>`<button class="tool${cur.tool===k?' on':''}" data-t="${k}">${l}</button>`).join('');
+  $('chs').innerHTML=co.chapters.map((h,i)=>{const pc=chPct(cur.c,i);return `<button class="ch${!cur.tool&&i===cur.ch?' on':''}" data-ch="${i}"><span>${h.title}</span><span class="pct">${pc===null?'':pc+' %'}</span><small>${h.short||''}</small></button>`}).join('');
+}
+function tabsHTML(){const n=dueIds().length,t=cur.view==='today';
+  $('tabs').innerHTML=`<button class="tab today" role="tab" aria-selected="${t}" data-today="1">Aujourd’hui${n?`<span class="badge" style="--c:${TODAY_C}">${n}</span>`:''}</button>`+C.map((x,i)=>`<button class="tab" role="tab" aria-selected="${!t&&i===cur.c}" data-c="${i}">${x.name}<span>${coursePct(i)} %</span></button>`).join('')}
+function render(){if(cur.view==='today'){renderToday();return}frame();cur.tool?renderTool():renderChapter()}
+
+function renderChapter(){
+  const h=C[cur.c].chapters[cur.ch];
+  const m=[['fiche','Fiche'],['ex','Exercices'],['quiz','Quiz']].filter(([k])=>k==='fiche'||(k==='ex'&&h.ex&&h.ex.length)||(k==='quiz'&&h.quiz&&h.quiz.length));
+  if(!m.some(x=>x[0]===cur.mode))cur.mode='fiche';
+  let body='';
+  if(cur.mode==='fiche')body=`${legendHTML(cur.c)}${ficheHTML(cur.c,cur.ch)}<details class="more"><summary>Explications détaillées et exemples du cours</summary><div class="att" style="margin-top:12px"><h3>Points d'attention</h3><ul>${h.att.map(a=>`<li>${a}</li>`).join('')}</ul></div><div class="txt">${h.body}</div></details>`;
+  $('sheet').innerHTML=`<div class="head"><div><h2>${h.title}</h2><div class="src">Source : ${h.src}</div></div><div class="modes" role="tablist">${m.map(([k,l])=>`<button class="mode" role="tab" aria-selected="${cur.mode===k}" data-m="${k}">${l}</button>`).join('')}</div></div><div id="zone">${body}</div>`;
+  if(cur.mode==='ex')startEx(h.ex.map((e,i)=>({...e,id:exId(cur.c,cur.ch,i),chap:h.title})),'ex');
+  if(cur.mode==='quiz')startQuiz(shuffle(h.quiz.map((q,i)=>({...q,chap:h.title,id:C[cur.c].id+'-'+cur.ch+'-q'+i}))).slice(0,5),'Quiz du chapitre');
+}
+
+/* ---------- écritures au journal ---------- */
+const jrow=()=>`<div class="jr"><input class="ja" placeholder="Compte" inputmode="numeric" autocomplete="off" aria-label="Compte"><input class="jt" placeholder="Libellé (non corrigé)" autocomplete="off" aria-label="Libellé"><input class="jd" placeholder="Débit" inputmode="decimal" autocomplete="off" aria-label="Débit"><input class="jc" placeholder="Crédit" inputmode="decimal" autocomplete="off" aria-label="Crédit"></div>`;
+const grow=()=>`<div class="jgr"><input class="gk" placeholder="Grille" inputmode="numeric" autocomplete="off" aria-label="Grille"><span>=</span><input class="gv" placeholder="Montant" inputmode="decimal" autocomplete="off" aria-label="Montant"></div>`;
+function jForm(e){return `<div class="jw">${e.blocks.map((bk,bi)=>`<div class="jb" data-b="${bi}"><b>${bk.l||'Écriture'}</b><div class="jhead"><span>Compte</span><span>Libellé</span><span>Débit</span><span>Crédit</span></div><div class="jl">${jrow()+jrow()+jrow()}</div>${bk.g?`<div class="jg">${grow()+grow()}</div>`:''}<div class="jtools"><button class="btn ghost sm" data-addl="${bi}">+ Ligne</button>${bk.g?`<button class="btn ghost sm" data-addg="${bi}">+ Grille</button>`:''}</div></div>`).join('')}</div>`}
+const acctNorm=s=>String(s).split('/')[0].replace(/\D/g,'');
+/* compte juste : identique, ou plus détaillé (440 → 4400), ou 4110 écrit 411 */
+const acctOk=(u,e)=>{e=acctNorm(e);u=acctNorm(u);if(!u)return false;return u===e||u.startsWith(e)||(e.length===4&&e.endsWith('0')&&u===e.slice(0,3))};
+const close=(a,b)=>a!==null&&Math.abs(a-b)<0.006;
+const gNorm=k=>String(parseInt(k,10));
+function jGrade(e){
+  let allOk=true;const msgs=[];
+  e.blocks.forEach((bk,bi)=>{
+    const el=document.querySelector(`.jb[data-b="${bi}"]`);const tag=e.blocks.length>1?(bk.l||'Écriture')+' : ':'';
+    const rows=[...el.querySelectorAll('.jr')].map(r=>({r,a:r.querySelector('.ja').value.trim(),d:parseNum(r.querySelector('.jd').value||'x'),c:parseNum(r.querySelector('.jc').value||'x')})).filter(x=>x.a||x.d!==null||x.c!==null);
+    rows.forEach(x=>x.r.classList.remove('good','bad'));
+    el.querySelectorAll('.jgr').forEach(x=>x.classList.remove('good','bad'));
+    const left=bk.e.map(l=>({a:l[0],side:l[1]?'d':'c',v:l[1]||l[2]}));let good=0;
+    rows.forEach(x=>{
+      const side=x.d!==null&&x.c===null?'d':x.c!==null&&x.d===null?'c':null,v=side==='d'?x.d:x.c;
+      const k=side?left.findIndex(l=>l.side===side&&acctOk(x.a,l.a)&&close(v,l.v)):-1;
+      if(k>=0){left.splice(k,1);x.r.classList.add('good');good++}else x.r.classList.add('bad')});
+    const sd=rows.reduce((s,x)=>s+(x.d||0),0),sc=rows.reduce((s,x)=>s+(x.c||0),0);
+    let ok=good===bk.e.length&&rows.length===bk.e.length;
+    if(!rows.length)msgs.push(tag+'aucune ligne écrite.');
+    else{
+      if(Math.abs(sd-sc)>0.005)msgs.push(tag+`écriture déséquilibrée : débit ${fmt(sd)} ≠ crédit ${fmt(sc)}.`);
+      msgs.push(tag+`${good} ligne${good>1?'s':''} juste${good>1?'s':''} sur ${bk.e.length}${rows.length>bk.e.length?`, ${rows.length-good} en trop ou fausse${rows.length-good>1?'s':''}`:''}.`);
+    }
+    if(bk.g){
+      const exp={};for(const k in bk.g)exp[gNorm(k)]=bk.g[k];
+      const gr=[...el.querySelectorAll('.jgr')].map(r=>({r,k:r.querySelector('.gk').value.trim(),v:parseNum(r.querySelector('.gv').value||'x')})).filter(x=>x.k||x.v!==null);
+      let gg=0;const seen=new Set();
+      gr.forEach(x=>{const k=gNorm(x.k);if(k in exp&&!seen.has(k)&&close(x.v,exp[k])){seen.add(k);gg++;x.r.classList.add('good')}else x.r.classList.add('bad')});
+      const n=Object.keys(exp).length;if(gg!==n||gr.length!==n)ok=false;
+      msgs.push(tag+`grilles : ${gg} juste${gg>1?'s':''} sur ${n}${gr.length>gg?`, ${gr.length-gg} fausse${gr.length-gg>1?'s':''} ou en trop`:''}.`);
+    }
+    if(!ok)allOk=false;
+  });
+  return {ok:allOk,html:`<ul class="jres">${msgs.map(m=>`<li>${m}</li>`).join('')}</ul><p class="note">Vert = juste, rouge = faux ou en trop. Le libellé n’est pas corrigé automatiquement : compare-le avec la correction.</p>`};
+}
+const jAnyInput=()=>[...document.querySelectorAll('.jw input')].some(i=>i.value.trim());
+
+/* ---------- exercises, one at a time ---------- */
+function startEx(list,kind){
+  const firstTodo=list.findIndex(e=>S.done[e.id]!==1);
+  run={kind,list,i:firstTodo<0?0:firstTodo};drawEx();
+}
+function lvl(n){return `<span class="lvl">Niveau ${[1,2,3].map(k=>`<i class="${k<=n?'f1':''}"></i>`).join('')}</span>`}
+function dotsEx(){return `<div class="dots">${run.list.map((e,i)=>{const d=S.done[e.id];return `<button class="dot${i===run.i?' cur':''}${d===1?' y':d===0?' n':''}" data-go="${i}" aria-label="Exercice ${i+1}">${i+1}</button>`}).join('')}</div>`}
+function drawEx(){
+  const e=run.list[run.i];
+  let inp='';
+  if(e.t==='num')inp=`<div class="row"><input type="text" id="ans" inputmode="decimal" autocomplete="off" placeholder="Ta réponse"><span class="unit">${e.unit||''}</span><button class="btn" id="go">Corriger</button></div>`;
+  if(e.t==='txt')inp=`<div class="row"><input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse"><button class="btn" id="go">Corriger</button></div>`;
+  if(e.t==='jnl')inp=`${jForm(e)}<div class="row"><button class="btn" id="go">Corriger</button></div>`;
+  if(e.t==='open')inp=`<textarea id="ans" placeholder="Écris ta réponse complète ici (comptes, libellés, montants, grilles…) avant de regarder la correction."></textarea><div class="row"><button class="btn" id="go">Voir la correction</button></div>`;
+  $('zone').innerHTML=`${dotsEx()}<div class="card" style="margin-top:14px"><div class="cardtop"><span>Exercice ${run.i+1} sur ${run.list.length}</span>${lvl(e.lvl)}</div><div class="q">${e.q}</div>${inp}<div id="fb"></div></div>`;
+  const a=$('ans')||document.querySelector('.ja');a.focus({preventScroll:true});
+  if(e.t!=='open'&&e.t!=='jnl')a.addEventListener('keydown',ev=>{if(ev.key==='Enter')$('go').click()});
+}
+function correct(){
+  const e=run.list[run.i];
+  const next0=run.i<run.list.length-1?'<button class="btn" id="nx">Exercice suivant</button>':'<button class="btn ghost" id="nx">Recommencer la série</button>';
+  if(e.t==='jnl'){
+    if(!jAnyInput()){$('fb').innerHTML='<div class="fb">Écris d\'abord ton écriture. Pas de correction sans essai.</div>';return}
+    const g=jGrade(e);rec(e.id,g.ok);
+    $('fb').innerHTML=`<div class="fb"><b class="${g.ok?'ok':'ko'}">${g.ok?'Juste. Écriture complète.':'Pas encore.'}</b>${g.html}<details${g.ok?'':' open'}><summary>Correction</summary><div class="sol">${e.sol}</div></details><div class="row" style="margin-top:10px">${next0}</div></div>`;
+    $('go').disabled=true;frame();return;
+  }
+  const v=$('ans').value;
+  if(e.t!=='open'&&!v.trim()){$('fb').innerHTML='<div class="fb">Écris d\'abord une réponse. Pas de correction sans essai.</div>';return}
+  const next=run.i<run.list.length-1?'<button class="btn" id="nx">Exercice suivant</button>':'<button class="btn ghost" id="nx">Recommencer la série</button>';
+  if(e.t==='open'){
+    $('fb').innerHTML=`<div class="fb"><b>Correction</b><div class="sol">${e.sol}</div><p>Compare ligne par ligne : à l'examen, seules les imputations complètes (numéro, libellé, montant) sont corrigées.</p><div class="row"><button class="btn" data-self="1">J'avais tout juste</button><button class="btn ghost" data-self="0">J'avais des erreurs</button></div></div>`;
+    $('go').disabled=true;return;
+  }
+  const ok=check(e,v);rec(e.id,ok);
+  const good=e.t==='num'?fmt(e.ans)+' '+(e.unit||''):e.ans[0];
+  $('fb').innerHTML=`<div class="fb"><b class="${ok?'ok':'ko'}">${ok?'Juste.':'Faux. La bonne réponse : '+esc(good)}</b><div class="sol">${e.sol}</div><div class="row" style="margin-top:10px">${next}</div></div>`;
+  $('go').disabled=true;frame();
+}
+
+/* ---------- quiz ---------- */
+function startQuiz(list,label){run={kind:'quiz',label,list,i:0,res:[]};drawQ()}
+function drawQ(){
+  const r=run,q=r.list[r.i];
+  const top=`<div class="cardtop"><span>${r.label} · question ${r.i+1} sur ${r.list.length}</span><span>${r.mixed?C[q.c].name+' · ':''}${q.chap||''}</span></div>`;
+  const st=` style="margin-top:14px${r.mixed?';--c:'+C[q.c].color:''}"`;
+  if(q.kind==='flash'){
+    $('zone').innerHTML=`${qdots()}<div class="card"${st}>${top}<div class="flip"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Retourner la carte"><div class="face"><div><big>${q.f}</big><p class="note">${q.hint||''}</p></div></div><div class="face b"><div><big>${q.b}</big>${q.x?`<p>${q.x}</p>`:''}</div></div></div></div><div class="row"><button class="btn ghost" id="fflip">Retourner</button><button class="btn" data-qself="1">Je savais</button><button class="btn ghost" data-qself="0">À revoir</button></div><div id="fb"></div></div>`;return;
+  }
+  if(q.t==='jnl'){
+    $('zone').innerHTML=`${qdots()}<div class="card"${st}>${top}<div class="q">${q.q}</div>${jForm(q)}<div class="row"><button class="btn" id="qj">Valider</button></div><div id="fb"></div></div>`;return;
+  }
+  if(q.t==='open'){
+    $('zone').innerHTML=`${qdots()}<div class="card"${st}>${top}<div class="q">${q.q}</div><textarea id="qa" placeholder="Écris ta réponse complète (comptes, libellés, montants, grilles…) avant de regarder la correction."></textarea><div class="row"><button class="btn" id="qopen">Voir la correction</button></div><div id="fb"></div></div>`;return;
+  }
+  if(q.t){ // auto-graded exercise inside an exam
+    $('zone').innerHTML=`${qdots()}<div class="card"${st}>${top}<div class="q">${q.q}</div><div class="row"><input type="text" id="qa" autocomplete="off" placeholder="Ta réponse"><span class="unit">${q.unit||''}</span><button class="btn" id="qgo">Valider</button></div><div id="fb"></div></div>`;
+    $('qa').addEventListener('keydown',ev=>{if(ev.key==='Enter')$('qgo').click()});return;
+  }
+  const ord=shuffle(q.o.map((t,k)=>({t,k})));
+  $('zone').innerHTML=`${qdots()}<div class="card"${st}>${top}<div class="q">${q.q}</div><div class="opts">${ord.map(x=>`<button class="opt" data-k="${x.k}">${x.t}</button>`).join('')}</div><div id="fb"></div></div>`;
+}
+function qdots(){return `<div class="dots">${run.list.map((q,i)=>`<span class="dot${i===run.i?' cur':''}${run.res[i]===true?' y':run.res[i]===false?' n':''}">${i+1}</span>`).join('')}</div>`}
+function answerQ(ok,expl){
+  run.res[run.i]=ok;const q0=run.list[run.i];if(q0.id)rec(q0.id,ok);if(run.mixed)heroToday();
+  const last=run.i===run.list.length-1;
+  $('fb').innerHTML=`<div class="fb"><b class="${ok?'ok':'ko'}">${ok?'Juste.':'Faux.'}</b><div class="sol">${expl}</div><div class="row" style="margin-top:10px"><button class="btn" id="qnx">${last?'Voir ma note':'Question suivante'}</button></div></div>`;
+}
+function endQ(){
+  const n=run.res.filter(x=>x).length,t=run.list.length,note=Math.round(20*n/t*2)/2;
+  S.hist.push({t:Date.now(),c:run.mixed?-1:cur.c,label:run.label,n,tot:t,note});S.hist=S.hist.slice(-200);save();
+  const weak={};run.list.forEach((q,i)=>{if(!run.res[i]){const k=(run.mixed?C[q.c].name+' · ':'')+q.chap;weak[k]=(weak[k]||0)+1}});
+  const w=Object.entries(weak).sort((a,b)=>b[1]-a[1]);
+  const verdict=note>=16?'Solide. Garde ce niveau en refaisant les exercices de niveau 3.':note>=10?'C\'est passable, pas plus. Reprends les points faibles ci-dessous avant de passer à autre chose.':'Pas suffisant. Relis la fiche des chapitres cités, puis refais leurs exercices un par un.';
+  $('zone').innerHTML=`<div class="card"><div class="cardtop"><span>${run.label} terminé</span><span>${n} bonne${n>1?'s':''} réponse${n>1?'s':''} sur ${t}</span></div><div class="score">${String(note).replace('.',',')} / 20</div><p class="q">${verdict}</p>${w.length?`<div><b>Points faibles</b><ul>${w.map(([c,k])=>`<li>${c} : ${k} erreur${k>1?'s':''}</li>`).join('')}</ul></div>`:'<p>Aucune erreur.</p>'}<div class="row">${run.mixed?'<button class="btn" data-today="1">Retour à Aujourd’hui</button>':'<button class="btn" id="qagain">Nouveau tirage</button>'}</div></div>`;
+}
+
+/* ---------- course-level tools ---------- */
+function pool(c){return C[c].chapters.flatMap((h,ch)=>(h.quiz||[]).map((q,i)=>({...q,chap:h.title,id:C[c].id+'-'+ch+'-q'+i})))}
+function autoEx(c){return C[c].chapters.flatMap((h,ch)=>(h.ex||[]).map((e,i)=>({...e,chap:h.title,id:exId(c,ch,i)})).filter(e=>e.t!=='open'))}
+function renderTool(){
+  const co=C[cur.c],k=cur.tool;
+  const titles={quiz:'Quiz',rev:'Révision',flash:'Flashcards',calc:'Calculatrice'};
+  const subs={quiz:'5 questions tirées dans tout le cours, une par une, note finale et points faibles.',rev:'Les fiches de synthèse de chaque chapitre, puis un mini-examen type EPHEC.',flash:'Retourne la carte, sois honnête sur ce que tu savais.',calc:'Pour vérifier tes résultats, pas pour remplacer la méthode écrite.'};
+  $('sheet').innerHTML=`<div class="head"><div><h2>${titles[k]} · ${co.name}</h2><div class="src">${subs[k]}</div></div></div><div id="zone"></div>`;
+  if(k==='quiz')startQuiz(shuffle(pool(cur.c)).slice(0,5),'Quiz');
+  if(k==='rev')drawRev();
+  if(k==='flash')startFlash();
+  if(k==='calc')drawCalc();
+}
+function drawRev(){
+  const co=C[cur.c];
+  $('zone').innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:16px"><span class="note">Toutes les fiches de ${co.name}. Relis-les, cache-les, puis teste-toi.</span><button class="btn" id="exam">Mini-examen (8 questions)</button></div>${coverHTML(cur.c)}${legendHTML(cur.c)}<div class="fiches">${co.chapters.map((h,i)=>ficheHTML(cur.c,i)).join('')}</div>`;
+}
+function startExam(){
+  const mc=shuffle(pool(cur.c)).slice(0,5),ex=shuffle(autoEx(cur.c)).slice(0,3);
+  startQuiz(shuffle(mc.concat(ex)),'Mini-examen');
+}
+let fl=null;
+function startFlash(){
+  const co=C[cur.c];const sets=co.flash;
+  fl={set:fl&&fl.c===cur.c?fl.set:0,c:cur.c};
+  const cards=shuffle(sets[fl.set].cards.map((x,i)=>({...x,id:co.id+'-f'+fl.set+'-'+i})));
+  const todo=cards.filter(x=>S.flash[x.id]!==1);fl.deck=(todo.length?todo:cards);fl.i=0;drawFlash();
+}
+function drawFlash(){
+  const co=C[cur.c],sets=co.flash,set=sets[fl.set];
+  const known=set.cards.filter((x,i)=>S.flash[co.id+'-f'+fl.set+'-'+i]===1).length;
+  const c=fl.deck[fl.i];
+  $('zone').innerHTML=`<div class="row" style="margin-bottom:14px"><select id="fset" aria-label="Paquet">${sets.map((s,i)=>`<option value="${i}"${i===fl.set?' selected':''}>${s.name}</option>`).join('')}</select><span class="note">${known} sur ${set.cards.length} cartes sues · carte ${fl.i+1} sur ${fl.deck.length}</span></div>${c?`<div class="flip"><div class="fc" id="fc" tabindex="0" role="button" aria-label="Retourner la carte"><div class="face"><div><big>${c.f}</big><p class="note">${set.hint}</p></div></div><div class="face b"><div><big>${c.b}</big>${c.x?`<p>${c.x}</p>`:''}</div></div></div></div><div class="row" style="margin-top:14px"><button class="btn ghost" id="fflip">Retourner</button><button class="btn" data-know="1">Je savais</button><button class="btn ghost" data-know="0">À revoir</button></div>`:''}`;
+}
+function drawCalc(){
+  $('zone').innerHTML=`<div class="calc"><div><label>Formule<select id="cf"><option value="is">Intérêts simples : Cn = C0 (1 + i·n)</option><option value="ic">Intérêts composés : Cn = C0 (1 + i)ⁿ</option><option value="act">Actualisation composée : C0 = Cn / (1 + i)ⁿ</option><option value="eq">Taux équivalent composé : iC = (1 + iL)^(1/p) − 1</option><option value="ann">Annuité de remboursement : a = S·i / [1 − (1+i)⁻ⁿ]</option><option value="taeg">Taux de chargement : M = S·c + S/n et TAEG</option></select></label><div id="cin"></div></div><div class="res" id="cres"></div></div>`;
+  calcFields();
+}
+const CF={
+  is:{f:[['C0','Capital C0 (EUR)',1000],['i','Taux annuel (%)',3],['n','Durée en années (ex. 6 mois = 0,5)',0.5]],r:v=>{const x=v.C0*(1+v.i/100*v.n);return [fmt(x)+' EUR','Valeur acquise. Intérêt = '+fmt(x-v.C0)+' EUR. Rappel : n en jours → n = jours/365.']}},
+  ic:{f:[['C0','Capital C0 (EUR)',1000],['i','Taux par période (%)',5],['n','Nombre de périodes',2]],r:v=>{const x=v.C0*Math.pow(1+v.i/100,v.n);return [fmt(x)+' EUR','Valeur acquise. Intérêts capitalisés = '+fmt(x-v.C0)+' EUR.']}},
+  act:{f:[['Cn','Valeur future Cn (EUR)',1000],['i','Taux par période (%)',3],['n','Nombre de périodes',1]],r:v=>{const x=v.Cn/Math.pow(1+v.i/100,v.n);return [fmt(x)+' EUR','Valeur actuelle.']}},
+  eq:{f:[['iL','Taux de la grande période (%)',3],['p','p = petites périodes dans la grande (12 mois, 4 trim., 2 sem.)',12]],r:v=>{const x=(Math.pow(1+v.iL/100,1/v.p)-1)*100;return [x.toLocaleString('fr-BE',{maximumFractionDigits:4})+' %','Taux de la petite période. Contrôle : (1 + iC)^p − 1 = '+((Math.pow(1+x/100,v.p)-1)*100).toLocaleString('fr-BE',{maximumFractionDigits:4})+' %.']}},
+  ann:{f:[['S','Somme empruntée S (EUR)',25000],['i','Taux par période de remboursement (%)',6],['n','Nombre de termes',5]],r:v=>{const i=v.i/100,a=v.S*i/(1-Math.pow(1+i,-v.n));return [fmt(a)+' EUR','Terme constant. Total payé = '+fmt(a*v.n)+' EUR, dont intérêts '+fmt(a*v.n-v.S)+' EUR. 1re ligne du tableau : intérêt '+fmt(v.S*i)+', capital amorti '+fmt(a-v.S*i)+'.']}},
+  taeg:{f:[['S','Montant emprunté S (EUR)',10000],['c','Taux de chargement mensuel (%)',0.25],['n','Nombre de mensualités',48]],r:v=>{const c=v.c/100,M=v.S*c+v.S/v.n,t=24*c*v.n/(v.n+1)*100;return [fmt(M)+' EUR','Mensualité. TAEG = 24·c·n/(n+1) = '+t.toLocaleString('fr-BE',{maximumFractionDigits:2})+' %. Le chargement porte sur le montant total, pas sur le CRD.']}}
+};
+function calcFields(){const k=$('cf').value;$('cin').innerHTML=CF[k].f.map(([id,l,d])=>`<label>${l}<input type="text" inputmode="decimal" id="v_${id}" value="${String(d).replace('.',',')}"></label>`).join('');calcRun()}
+function calcRun(){const k=$('cf').value,v={};let bad=false;CF[k].f.forEach(([id])=>{const x=parseNum($('v_'+id).value);if(x===null)bad=true;v[id]=x});if(bad){$('cres').innerHTML='<p>Entre des nombres valides.</p>';return}const [r,d]=CF[k].r(v);$('cres').innerHTML=`<span class="note">Résultat</span><big>${r}</big><p>${d}</p>`}
+
+/* ---------- Aujourd'hui ---------- */
+function heroToday(){
+  document.documentElement.style.setProperty('--c',TODAY_C);tabsHTML();
+  const due=dueIds().length,t0=today0(),done=Object.values(S.srs).filter(s=>(s.last||0)>=t0).length;
+  $('htitle').textContent='Aujourd’hui';
+  const dl=daysLeft();
+  $('sub').textContent=dl===null?'Ta révision du jour, tous cours confondus. Ajoute la date de ton premier examen pour que l’app adapte le rythme.':dl>0?`Premier examen dans ${dl} jour${dl>1?'s':''}. Révise un peu chaque jour plutôt que tout la veille.`:dl===0?'Examen aujourd’hui. Relis tes erreurs, pas de nouvelle matière.':'Ta révision du jour, tous cours confondus.';
+  $('mpct').textContent=due;$('mlab').textContent=`à réviser maintenant · ${done} déjà revue${done>1?'s':''} aujourd’hui`;
+  $('mbar').style.width=(done+due?Math.round(100*done/(done+due)):100)+'%';
+}
+function renderToday(){
+  heroToday();document.querySelector('.wrap').classList.add('solo');
+  const {due,nw}=sessionIds(),err=errIds(),dl=daysLeft();
+  const total=due.length+nw.length;
+  const go=total?`<div><big>${total}</big><span class="note">${due.length} à revoir${nw.length?` + ${nw.length} nouvelle${nw.length>1?'s':''}`:''} · environ ${Math.max(1,Math.round(total*1.2))} min</span></div><div class="row"><button class="btn" data-rv="day">Commencer la révision</button>${err.length?`<button class="btn ghost" data-rv="err">Refaire mes ${Math.min(err.length,MAXS)} erreurs</button>`:''}</div>`
+   :`<div><big>0</big><span class="note">${Object.keys(S.srs).length?'Tout est à jour. Reviens demain, ou avance dans un nouveau chapitre.':'Rien encore. Fais les exercices ou le quiz d’un chapitre : ses questions entreront ensuite dans ta révision.'}</span></div>${err.length?`<div class="row"><button class="btn ghost" data-rv="err">Refaire mes ${Math.min(err.length,MAXS)} erreurs</button></div>`:''}`;
+  // maîtrise par cours
+  const per=C.map((co,c)=>{const ids=Object.values(ALL).filter(it=>it.c===c).map(it=>it.id);const seen=ids.filter(id=>S.srs[id]),m=ids.filter(id=>S.srs[id]&&S.srs[id].b>=3);return {co,n:ids.length,seen:seen.length,m:m.length}});
+  const cg=per.map(p=>`<div class="cstat" style="--cc:${p.co.color}"><b>${p.co.name}</b><div class="sbar"><i style="width:${100*p.m/p.n}%"></i><i style="width:${100*(p.seen-p.m)/p.n}%"></i></div><span>${p.m} maîtrisées · ${p.seen} vues sur ${p.n}</span></div>`).join('');
+  // points faibles par chapitre
+  const agg={};Object.entries(S.srs).forEach(([id,s])=>{const it=ALL[id];if(!it||it.ch<0)return;const k=it.c+':'+it.ch;const a=agg[k]||(agg[k]={c:it.c,ch:it.ch,chap:it.chap,ok:0,ko:0});a.ok+=s.ok||0;a.ko+=s.ko||0});
+  const weak=Object.values(agg).filter(a=>a.ok+a.ko>=3).map(a=>({...a,r:Math.round(100*a.ok/(a.ok+a.ko))})).filter(a=>a.r<80).sort((a,b)=>a.r-b.r).slice(0,6);
+  const wl=weak.length?`<div class="list">${weak.map(a=>`<button class="lrow" style="--cc:${C[a.c].color}" data-goch="${a.c}:${a.ch}"><span class="dotc"></span><span>${a.chap}</span><span class="r${a.r<50?' bad':''}">${a.r} %</span><small>${C[a.c].name} · ${a.ok} juste${a.ok>1?'s':''}, ${a.ko} faute${a.ko>1?'s':''} · ouvrir les exercices</small></button>`).join('')}</div>`:'<p class="empty">Pas encore assez de réponses (3 par chapitre minimum), ou tout est au-dessus de 80 %.</p>';
+  // carnet d'erreurs
+  const el=err.length?`<div class="list">${err.slice(0,25).map(id=>{const it=ALL[id];return `<button class="lrow" style="--cc:${C[it.c].color}" data-err="${id}"><span class="dotc"></span><span>${esc(cut(plain(it.q||it.f),130))}</span><span class="r bad">${S.srs[id].ko}×</span><small>${C[it.c].name} · ${it.chap} · ratée le ${dfmt(S.srs[id].last||Date.now())}</small></button>`}).join('')}</div>${err.length>25?`<p class="note">… et ${err.length-25} autres.</p>`:''}`:'<p class="empty">Aucune erreur en cours. Une question ratée arrive ici et en sort dès que tu la réussis.</p>';
+  // historique des notes
+  const h=S.hist.slice(-20);
+  const sp=h.length<3?'':`<div class="spark" aria-hidden="true">${h.map(x=>`<i class="${x.note<10?'lo':x.note<14?'mid':''}" style="height:${Math.max(6,x.note*5)}%" title="${x.note}/20"></i>`).join('')}</div>`;
+  const hl=h.length?`${sp}<div class="list">${h.slice(-6).reverse().map(x=>`<div class="lrow" style="--cc:${x.c<0?TODAY_C:C[x.c].color}"><span class="dotc"></span><span>${x.label}${x.c>=0?' · '+C[x.c].name:''}</span><span class="r${x.note<10?' bad':''}">${String(x.note).replace('.',',')} / 20</span><small>${dfmt(x.t)} · ${x.n} sur ${x.tot}</small></div>`).join('')}</div>`:'<p class="empty">Tes notes de quiz, de mini-examen et de révision s’afficheront ici.</p>';
+  $('sheet').innerHTML=`<div class="head"><div><h2>Révision du jour</h2><div class="src">Juste → tu la reverras dans 1, 3, 7, 14 puis 30 jours. Faux → retour au début.</div></div></div><div id="zone"><div class="tgrid">
+   <div class="card go">${go}</div>
+   <div class="sec exam"><label for="exdate"><b>Premier examen</b></label><input type="date" id="exdate" value="${S.exam||''}"><span class="note">${dl>0?`J − ${dl} · les intervalles sont raccourcis pour tout revoir avant`:'Les intervalles se resserrent à l’approche de cette date.'}</span></div>
+   <div class="sec"><h3>Ta maîtrise par cours</h3><div class="cgrid">${cg}</div><p class="note">Maîtrisée = réussie au moins 3 fois d’affilée, à des jours différents.</p></div>
+   <div class="sec"><h3>Points faibles</h3>${wl}</div>
+   <div class="sec"><h3>Carnet d’erreurs (${err.length})</h3>${el}</div>
+   <div class="sec"><h3>Historique des notes</h3>${hl}</div>
+   <div class="sec"><h3>Ta progression sur un autre appareil</h3><p class="note">Ta progression reste dans ce navigateur. Pour la passer sur ton téléphone ou ta tablette : exporte-la ici, puis importe le fichier là-bas. Les deux sont fusionnées, rien n’est perdu.</p><div class="row"><button class="btn ghost" id="exp">Exporter ma progression</button><button class="btn ghost" id="imp">Importer un fichier</button><input type="file" id="impf" accept=".json,application/json" hidden></div><p class="note" id="impmsg" role="status"></p></div>
+  </div></div>`;
+}
+function startReview(mode,id){
+  let ids,label;
+  if(mode==='day'){const s=sessionIds();ids=shuffle(s.due.concat(s.nw));label='Révision du jour'}
+  else if(mode==='err'){ids=shuffle(errIds().slice(0,MAXS));label='Mes erreurs'}
+  else {ids=[id];label='Erreur à refaire'}
+  if(!ids.length){renderToday();return}
+  $('sheet').innerHTML=`<div class="head"><div><h2>${label}</h2><div class="src">Tous cours confondus. Réponds avant de regarder la correction.</div></div><button class="btn ghost" data-today="1">Arrêter</button></div><div id="zone"></div>`;
+  startQuiz(ids.map(i=>ALL[i]),label);run.mixed=true;drawQ();
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify({app:'etude-ephec',v:2,date:new Date().toISOString(),S})],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progression-etude-'+new Date().toISOString().slice(0,10)+'.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  $('impmsg').textContent='Fichier téléchargé. Ouvre l’app sur ton autre appareil et importe-le.';
+}
+/* fusion : pour chaque question, on garde la réponse la plus récente des deux appareils */
+function mergeData(o){
+  const I=o&&o.app==='etude-ephec'&&o.S;if(!I||typeof I!=='object')throw new Error('format');
+  migrate(I);let n=0;
+  for(const id in I.srs){const a=S.srs[id],b=I.srs[id];if(!b||typeof b!=='object')continue;
+    if(!a||(b.last||0)>(a.last||0)){S.srs[id]=b;n++;for(const k of ['done','flash'])if(I[k]&&id in I[k])S[k][id]=I[k][id]}}
+  for(const k of ['done','flash'])for(const id in (I[k]||{}))if(!(id in S[k]))S[k][id]=I[k][id];
+  const seen=new Set(S.hist.map(x=>x.t));(I.hist||[]).forEach(x=>{if(x&&x.t&&!seen.has(x.t))S.hist.push(x)});
+  S.hist.sort((a,b)=>a.t-b.t);S.hist=S.hist.slice(-200);
+  if(I.exam&&!S.exam)S.exam=I.exam;save();return n;
+}
+function importData(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{let msg;try{const n=mergeData(JSON.parse(r.result));msg=`Import réussi : ${n} question${n>1?'s':''} mise${n>1?'s':''} à jour.`}catch(e){msg='Ce fichier n’est pas une progression de l’app. Rien n’a été modifié.'}
+    renderToday();$('impmsg').textContent=msg};
+  r.readAsText(f);
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button,[data-know],#fc');if(!b)return;
+  if(b.dataset.today){cur.view='today';if(location.hash!=='#aujourdhui')history.replaceState(null,'','#aujourdhui');render();window.scrollTo({top:0});return}
+  if(b.dataset.rv){startReview(b.dataset.rv);return}
+  if(b.dataset.err){startReview('one',b.dataset.err);return}
+  if(b.dataset.goch){const [c,ch]=b.dataset.goch.split(':').map(Number);cur={c,ch,mode:'ex',tool:null};location.hash=C[c].id;render();return}
+  if(b.id==='exp'){exportData();return}
+  if(b.id==='imp'){$('impf').click();return}
+  if(b.dataset.addl!==undefined){document.querySelector(`.jb[data-b="${b.dataset.addl}"] .jl`).insertAdjacentHTML('beforeend',jrow());return}
+  if(b.dataset.addg!==undefined){document.querySelector(`.jb[data-b="${b.dataset.addg}"] .jg`).insertAdjacentHTML('beforeend',grow());return}
+  if(b.id==='qj'){const q=run.list[run.i];if(!jAnyInput())return;b.disabled=true;const g=jGrade(q);answerQ(g.ok,g.html+`<details open><summary>Correction</summary><div class="sol">${q.sol}</div></details>`);return}
+  if(b.id==='qopen'){const q=run.list[run.i];b.disabled=true;$('fb').innerHTML=`<div class="fb"><b>Correction</b><div class="sol">${q.sol}</div><p>Compare ligne par ligne : à l'examen, seules les imputations complètes (numéro, libellé, montant) sont corrigées.</p><div class="row"><button class="btn" data-qself="1">J'avais tout juste</button><button class="btn ghost" data-qself="0">J'avais des erreurs</button></div></div>`;return}
+  if(b.dataset.qself!==undefined){const q=run.list[run.i],ok=b.dataset.qself==='1';document.querySelectorAll('[data-qself]').forEach(x=>x.disabled=true);
+    answerQ(ok,q.kind==='flash'?`<big>${q.b}</big>${q.x?' · '+q.x:''}`:(q.t==='open'?'Correction ci-dessus.':''));if(q.kind==='flash')$('fc').classList.add('back');return}
+  if(b.dataset.c!==undefined){cur={c:+b.dataset.c,ch:0,mode:'fiche',tool:null};location.hash=C[cur.c].id;render();return}
+  if(b.dataset.ch!==undefined){cur.ch=+b.dataset.ch;cur.tool=null;cur.mode='fiche';render();$('sheet').scrollIntoView({block:'nearest'});return}
+  if(b.dataset.t){cur.tool=b.dataset.t;render();return}
+  if(b.dataset.m){cur.mode=b.dataset.m;render();return}
+  if(b.dataset.go!==undefined){run.i=+b.dataset.go;drawEx();return}
+  if(b.id==='go'){correct();return}
+  if(b.dataset.self!==undefined){const e=run.list[run.i];rec(e.id,b.dataset.self==='1');frame();run.i=(run.i+1)%run.list.length;drawEx();return}
+  if(b.id==='nx'){run.i=(run.i+1)%run.list.length;drawEx();return}
+  if(b.dataset.k!==undefined){const q=run.list[run.i];document.querySelectorAll('.opt').forEach(o=>{o.disabled=true;if(+o.dataset.k===q.a)o.classList.add('good')});const ok=+b.dataset.k===q.a;if(!ok)b.classList.add('bad');answerQ(ok,q.e);return}
+  if(b.id==='qgo'){const q=run.list[run.i],v=$('qa').value;if(!v.trim())return;const ok=check(q,v);b.disabled=true;answerQ(ok,(ok?'':'Bonne réponse : '+esc(q.t==='num'?fmt(q.ans)+' '+(q.unit||''):q.ans[0])+'.<br>')+q.sol);return}
+  if(b.id==='qnx'){if(run.i<run.list.length-1){run.i++;drawQ()}else endQ();return}
+  if(b.id==='qagain'){cur.tool==='rev'?startExam():cur.tool==='quiz'?startQuiz(shuffle(pool(cur.c)).slice(0,5),'Quiz'):renderChapter();return}
+  if(b.id==='exam'){startExam();return}
+  if(b.id==='fflip'||b.id==='fc'){$('fc').classList.toggle('back');return}
+  if(b.dataset.know!==undefined){const c=fl.deck[fl.i];rec(c.id,b.dataset.know==='1');fl.i++;if(fl.i>=fl.deck.length)startFlash();else drawFlash();return}
+});
+document.addEventListener('change',ev=>{if(ev.target.id==='exdate'){S.exam=ev.target.value;save();renderToday();return}if(ev.target.id==='impf'){importData(ev.target);return}if(ev.target.id==='fset'){fl.set=+ev.target.value;startFlash()}if(ev.target.id==='cf')calcFields()});
+document.addEventListener('input',ev=>{if(ev.target.id&&ev.target.id.startsWith('v_'))calcRun()});
+document.addEventListener('keydown',ev=>{if(ev.target.id==='fc'&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();$('fc').classList.toggle('back')}});
+const fromHash=()=>{const h=location.hash.slice(1);if(h==='aujourdhui'||!h){if(h||Object.keys(S.srs).length)cur.view='today';return}const i=C.findIndex(x=>x.id===h);if(i>=0&&(i!==cur.c||cur.view)){cur={c:i,ch:0,mode:'fiche',tool:null}}};
+window.addEventListener('hashchange',()=>{fromHash();render()});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+fromHash();render();
+}
+</script>
+</body>
+</html>

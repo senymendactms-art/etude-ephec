@@ -1,0 +1,5 @@
+tools/_script.js
+.DS_Store
+node_modules/
+# textes des syllabus : jamais publiés
+docs/cours/

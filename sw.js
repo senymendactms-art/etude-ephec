@@ -1,0 +1,15 @@
+/* Service worker : l'app fonctionne hors ligne une fois ouverte une première fois.
+   Page : réseau d'abord (pour recevoir les mises à jour), cache si pas d'internet. Polices : cache d'abord. */
+const V='etude-ephec-2851ea2646';
+const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+const put=(r,res)=>{if(res&&(res.ok||res.type==='opaque')){const cp=res.clone();caches.open(V).then(c=>c.put(r,cp))}return res};
+self.addEventListener('fetch',e=>{
+  const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
+  if(u.origin===location.origin){
+    e.respondWith(fetch(r).then(res=>put(r,res)).catch(()=>caches.match(r,{ignoreSearch:true}).then(m=>m||caches.match('index.html'))));
+  }else if(/^fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)){
+    e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>put(r,res))));
+  }
+});
