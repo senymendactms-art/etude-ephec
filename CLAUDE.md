@@ -64,6 +64,6 @@ Fiches (`fiches.js`), une liste de lignes par chapitre, dans l'ordre des chapitr
 
 ## Design
 
-Style épuré façon Apple, avec un effet verre translucide (« liquid glass ») et un relief léger (« soft 3D ») : voir le skill `.claude/skills/site-epure-style-apple`. Les fiches gardent le fluo, les mots entourés et les flèches : c'est voulu, l'étudiant y tient. Chaque cours a sa couleur : bleu `#0071e3` (compta), rouge `#ff3b30` (maths), orange `#f56300` (néerlandais), violet `#af52de` (anglais).
+Style épuré façon Apple : fond gris uni, cartes opaques nettes, police système en 18 px aérée (choix de Seny, 2026-11-29 : plus de halos ni de verre translucide) : voir le skill `.claude/skills/site-epure-style-apple`. Les fiches gardent le fluo, les mots entourés et les flèches : c'est voulu, l'étudiant y tient. Chaque cours a sa couleur : bleu `#0071e3` (compta), rouge `#ff3b30` (maths), orange `#f56300` (néerlandais), violet `#af52de` (anglais).
 
 La progression est enregistrée dans le navigateur (`localStorage`, clé `etude-ephec-v1`) : `done` et `flash` (réussites), `srs` (répétition espacée par question : boîte, échéance, justes, fautes), `hist` (notes de quiz), `exam` (date du premier examen). Les identifiants de questions dépendent de leur position : ajoute les nouvelles questions à la fin d'un chapitre pour ne pas décaler la progression. Garde cette clé, ou prévois une migration, pour ne pas effacer la progression de l'étudiant.
