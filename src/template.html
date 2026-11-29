@@ -306,6 +306,37 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .wtt td:first-child,.wtt th:first-child{border-right:2px solid var(--ink)}
 tr.wsep td{border-top:2px solid var(--line)}
 @media(max-width:700px){.wbil{grid-template-columns:minmax(0,1fr)}.wr.j,.wjh{grid-template-columns:minmax(0,1fr) 84px 84px 22px}.wr.am{grid-template-columns:minmax(0,1fr) 110px 22px}.wsh,.wtot{grid-template-columns:minmax(0,1fr) 110px}.wres,.wq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wres b,.wq>span:first-child{grid-column:1/-1}.wtabs,.wjs,.wts{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- look cahier (choix de Seny, 2026-11-29) : papier quadrillé, marge rouge, titres manuscrits, encre bic ----------
+   clair : papier crème sur bureau kraft ; sombre : ardoise, quadrillage discret, encre craie */
+:root{--bg:light-dark(#e9e4d8,#15181d);--sheet:light-dark(#fdfcf7,#1f242b);--ink:light-dark(#1f2a44,#eef1f6);--soft:light-dark(#5f6675,#a3abb8);--line:light-dark(#d9d3c3,#353c46);--tint:light-dark(#f6f3ea,#262c34);--grid:light-dark(#e3e9f1,#2a3039);--marge:light-dark(#e0453a,#c2453d);--bic:light-dark(#1d3fa8,#9db6ff);--fluo:light-dark(#fff35c,rgba(230,210,60,.38));--hand:Caveat,"Segoe Print","Bradley Hand",cursive}
+.sheet,.fiche{background:linear-gradient(90deg,transparent 30px,var(--marge) 30px,var(--marge) 32px,transparent 32px),repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 28px),var(--sheet)}
+.sheet{padding-left:clamp(48px,6vw,64px);border-radius:6px;box-shadow:0 1px 0 var(--line),0 14px 30px -18px rgba(0,0,0,.35)}
+.fiche{background:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 28px),var(--sheet);border:1.5px solid var(--line);border-radius:4px}
+.chs,.legend,.att,.card,.res,.where,.lrow{border-radius:6px 12px 8px 10px;box-shadow:none;border:1.5px solid var(--line)}
+.chs{background:var(--sheet)}
+h1,h2,.head h2,.cover h3,.fiche h3,.score,.meter b,.go big,.res big{font-family:var(--hand);font-weight:700;letter-spacing:0;color:var(--bic)}
+.hero h1{font-size:clamp(52px,7vw,84px);line-height:.95}
+.head h2{font-size:clamp(40px,4.4vw,54px);line-height:1}
+.meter b,.go big{font-size:64px}
+.score{font-size:clamp(72px,11vw,110px)}
+.fiche h3{text-transform:none;font-size:32px;background:linear-gradient(transparent 55%,var(--fluo) 55%);display:inline-block;padding:0 8px;border-radius:0;color:var(--ink);box-shadow:none}
+.fh{color:var(--bic)}
+.cover{background:var(--sheet);color:var(--ink);border:2px solid var(--ink);border-radius:8px 16px 10px 14px;box-shadow:4px 5px 0 var(--ink)}
+.cover h3{color:var(--bic)}
+.tool,.btn{background:var(--sheet);color:var(--bic);border:2px solid var(--ink);border-radius:10px 16px 10px 14px;box-shadow:3px 3px 0 var(--ink);font-weight:600}
+.tool.on,.tool:hover,.btn{background:var(--bic);color:light-dark(#fff,#111)}
+.btn:active:not(:disabled),.tool:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.ghost{background:var(--sheet);color:var(--bic);box-shadow:3px 3px 0 var(--ink)}
+.tabs,.modes{background:transparent;border-radius:0;padding:0;gap:4px}
+.tab,.mode{border-radius:0}
+.tab[aria-selected=true],.mode[aria-selected=true]{background:linear-gradient(transparent 55%,var(--fluo) 55%);color:var(--ink);box-shadow:none;font-weight:600}
+.ch.on{background:linear-gradient(transparent 50%,color-mix(in srgb,var(--fluo) 75%,transparent) 50%)}
+.mbar{height:10px;border-radius:2px;background:transparent;border:1.5px solid var(--ink)}
+.mbar i{background:var(--bic);border-radius:0}
+.opt{border-radius:6px 12px 8px 10px}
+.nav{background:color-mix(in srgb,var(--bg) 88%,transparent)}
+@media(max-width:820px){.ch{background:var(--sheet);border:1.5px solid var(--line);border-radius:8px 14px 10px 12px}.sheet{padding-left:44px}}
 </style>
 </head>
 <body>
