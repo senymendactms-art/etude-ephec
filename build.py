@@ -129,13 +129,14 @@ def cards_vocab():
 def cards_en():
     data=json.load(open(os.path.join(D,'en_irr.json'),encoding='utf-8'))
     return [{'f':'to '+v,'b':f'{p} — {pp}','x':fr} for v,p,pp,fr in data]
-d = '\n'.join(open(os.path.join(D,f),encoding='utf-8').read() for f in ['compta.js','maths.js','langues.js','fiches.js'])
+d = '\n'.join(open(os.path.join(D,f),encoding='utf-8').read() for f in ['compta.js','maths.js','langues.js','fiches.js','ateliers.js'])
 d = d.replace("cards:'NLIRR'","cards:"+json.dumps(cards_nl_irr(),ensure_ascii=False))
 d = d.replace("cards:'NLVOC'","cards:"+json.dumps(cards_vocab(),ensure_ascii=False))
 d = d.replace("cards:'ENIRR'","cards:"+json.dumps(cards_en(),ensure_ascii=False))
 d += "\nconst C=[COMPTA,MATHS,NL,EN];\n"
 t = open(os.path.join(ROOT,'src','template.html'),encoding='utf-8').read()
 out = t.replace('__DATA__', d)
+out = out.replace('__ATELIERS__', open(os.path.join(ROOT,'src','ateliers-moteur.js'),encoding='utf-8').read())
 open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(out)
 # extract script for syntax check
 s = out.split('<script>')[-1].split('</script>')[0]

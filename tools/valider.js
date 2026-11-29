@@ -32,8 +32,15 @@ report = (() => {
       });
     });
   });
-  return { errs, ex, quiz, cours: C.length, chapitres: C.reduce((a, c) => a + c.chapters.length, 0) };
+  const A = o => Object.values(o).reduce((s, x) => s + x, 0);
+  DOSS.forEach(d => {
+    d.ops.forEach((o, i) => { const s = r2(o.e.reduce((t, e) => t + e[1], 0)); if (Math.abs(s) > 0.005) errs.push('atelier ' + d.id + ' : opération ' + (i + 1) + ' déséquilibrée (' + s + ')'); o.e.forEach(([k]) => { if (!ACC[k]) errs.push('atelier ' + d.id + ' : compte inconnu ' + k); }); });
+    for (const k in d.open) if (!ACC[k]) errs.push('atelier ' + d.id + ' : compte inconnu ' + k);
+    const m = wbModel(d);
+    ['bo', 'bf'].forEach(b => { const x = m[b]; const a = r2(A(x.AI) + A(x.AC)), p = r2(A(x.CP) + A(x.DET)); if (Math.abs(a - p) > 0.005) errs.push('atelier ' + d.id + ' : ' + b + ' déséquilibré (' + a + ' ≠ ' + p + ')'); });
+  });
+  return { errs, ex, quiz, dossiers: DOSS.length, cours: C.length, chapitres: C.reduce((a, c) => a + c.chapters.length, 0) };
 })();`);
-console.log(`${report.cours} cours, ${report.chapitres} chapitres, ${report.ex} exercices, ${report.quiz} questions de quiz`);
+console.log(`${report.cours} cours, ${report.chapitres} chapitres, ${report.ex} exercices, ${report.quiz} questions de quiz, ${report.dossiers} ateliers`);
 if (report.errs.length) { console.log('\nProblèmes :\n- ' + report.errs.join('\n- ')); process.exit(1); }
 console.log('Aucun problème détecté.');

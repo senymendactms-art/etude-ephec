@@ -262,6 +262,76 @@ button.lrow:hover{background:color-mix(in srgb,var(--cc) 10%,var(--tint))}
 .jtools{display:flex;flex-wrap:wrap;gap:8px}
 .jres{margin:6px 0 0;padding-left:20px}
 @media(max-width:600px){.jhead{display:none}.jr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:8px;border-bottom:1px solid var(--line)}.jr .jd,.jr .jc{grid-column:auto}}
+
+/* ---------- ateliers façon tableur ---------- */
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.wcard{border:0;text-align:left;background:var(--tint);border-radius:18px;padding:16px;display:grid;gap:8px;min-height:44px}
+.wcard:hover{background:var(--cs)}
+.wcard b{font-size:17px}
+.wchips{display:flex;flex-wrap:wrap;gap:4px}
+.wchips i{font-style:normal;font-size:11px;padding:2px 8px;border-radius:980px;background:var(--sheet);color:var(--soft)}
+.wchips i.ok{background:color-mix(in srgb,var(--ok) 18%,var(--sheet));color:var(--ok)}
+.wchips i.mid{background:color-mix(in srgb,#ff9f0a 18%,var(--sheet));color:light-dark(#a05a00,#ffb340)}
+.wcard .sbar i{background:var(--c)}
+.wintro{border:0;background:var(--tint);border-radius:16px;padding:12px 18px;margin-bottom:16px}
+.wintro .txt{max-width:none;font-size:15px}
+.wintro ol,.wintro ul{padding-left:22px;margin:6px 0}
+.wmodes{margin-bottom:16px;width:max-content;max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
+.wmodes .mode{white-space:nowrap;flex:none}
+.wmodes small{font-size:11px;color:var(--ok)}
+.wbz{display:grid;gap:14px}
+.wbz input,.wbz select{font:inherit;font-size:15px;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-height:40px;width:100%}
+.wbz .wn{text-align:right;font-variant-numeric:tabular-nums}
+.wbz .g,.wbz .g input,.wbz .g select{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 11%,var(--sheet))}
+.wbz .b,.wbz .b input,.wbz .b select{border-color:var(--ko)!important;background:color-mix(in srgb,var(--ko) 9%,var(--sheet))}
+.wbil{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wcol{background:var(--tint);border-radius:16px;padding:14px;display:grid;gap:12px;align-content:start}
+.wcol h4{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:center}
+.wsec{display:grid;gap:6px}
+.wsh{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;align-items:center}
+.wsh b{font-size:14px}
+.wsh span,.wtot span{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.wl{display:grid;gap:5px}
+.wr.am{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:6px}
+.wr.as{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px}
+.wr.j,.wjh{display:grid;grid-template-columns:minmax(0,1fr) 120px 120px;gap:6px}
+.wjh span{font-size:12px;color:var(--soft);padding-left:4px}
+.wtot{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;align-items:center;border-top:2px solid var(--line);padding-top:10px}
+.wadd{justify-self:start;border:0;background:none;color:var(--c);font-size:14px;font-weight:500;padding:4px 2px;min-height:32px}
+.wtabs,.wjs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.wtab,.wjb{background:var(--tint);border-radius:14px;padding:12px;display:grid;gap:6px;align-content:start}
+.wop{font-size:14px}
+.wtq{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:13px;color:var(--soft)}
+.wtq label{display:grid;gap:3px}
+.wts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.wt{background:var(--tint);border-radius:14px;padding:10px 12px;display:grid;gap:6px;align-content:start}
+.wth{font-weight:600;font-size:14px;text-align:center;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.wtc{display:grid;grid-template-columns:1fr 1fr;font-size:11px;color:var(--soft);text-align:center}
+.wtb{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.wtb>div{display:grid;gap:5px;align-content:start;padding:0 6px}
+.wtb>div:first-child{border-right:2px solid var(--ink);padding-left:0}
+.wtb>div:last-child{padding-right:0}
+.wtb .wadd{justify-self:center}
+.wtf{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:6px}
+.wtsol{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;align-items:center;font-size:13px;color:var(--soft)}
+.wbal{width:100%}
+.wbal td{padding:4px 6px}
+.wbal td:first-child{white-space:nowrap;font-size:14px}
+.wbal input{min-width:100px}
+.wbt td{border-top:2px solid var(--line)}
+.wres{display:grid;grid-template-columns:minmax(0,1fr) 150px 150px;gap:8px;align-items:center;background:var(--tint);border-radius:14px;padding:12px 14px}
+.wqs{display:grid;gap:10px}
+.wq{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;align-items:center;background:var(--tint);border-radius:14px;padding:12px 14px}
+.wqi{display:flex;gap:6px;align-items:center}
+.wbtn{margin-top:4px}
+.wsol table{width:100%;margin:0}
+.wst td{padding:4px 2px;border:0;font-size:14px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.wtt{width:100%;margin:0}
+.wtt th{text-align:center}
+.wtt td:first-child,.wtt th:first-child{border-right:2px solid var(--ink)}
+tr.wsep td{border-top:2px solid var(--line)}
+@media(max-width:700px){.wbil{grid-template-columns:minmax(0,1fr)}.wr.j,.wjh{grid-template-columns:minmax(0,1fr) 90px 90px}.wr.am,.wsh,.wtot{grid-template-columns:minmax(0,1fr) 110px}.wres,.wq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wres b,.wq>span:first-child{grid-column:1/-1}.wtabs,.wjs,.wts{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -904,6 +974,160 @@ en:[
 [`~ Hard skills :: ce que tu sais faire techniquement`,`~ Soft skills :: comment tu communiques et collabores`,`4 soft skills : communication, EQ, presentation, business writing`,`# Relancer un small talk`,`{{What about you ?}} · {{Shall we exchange contacts ?}}`]]
 };
 
+/* ================= ATELIERS : dossiers à remplir façon tableur =================
+   Plan comptable des ateliers (PCMN des fardes). cat : AI, AC (actif) ; CP, DLT, DCT (passif) ; CH, PR (résultat).
+   sec (charges/produits) : E exploitation, F financier, I impôts. al : autres noms acceptés. */
+const ACC={
+cap:{p:'100',n:'Capital',cat:'CP',al:['apport','capital apport','capital / apport','capital social']},
+rl:{p:'130',n:'Réserve légale',cat:'CP'},
+benrep:{p:'14',n:'Résultat reporté',cat:'CP',al:['bénéfice reporté','perte reportée','resultat reporte']},
+res:{p:'',n:'Résultat de l’exercice',cat:'CP',al:['résultat','bénéfice','bénéfice de l’exercice','perte','perte de l’exercice','résultat de l exercice','bénéfice de l exercice']},
+dflt:{p:'17',n:'Dettes financières LT',cat:'DLT',al:['173','emprunt lt','emprunt à long terme','dettes financières à long terme','dette financière lt','crédit lt','emprunt bancaire lt']},
+dclt:{p:'',n:'Dettes commerciales LT',cat:'DLT',al:['fournisseurs lt','dettes fournisseurs lt','dette commerciale lt']},
+imm:{p:'22',n:'Immeuble',cat:'AI',al:['immeubles','construction','constructions','bâtiment','terrains et constructions','221']},
+imo:{p:'23',n:'Installations, machines et outillage',cat:'AI',al:['imo','machines','machine','machine de production','outillage','installations machines et outillage']},
+mob:{p:'240',n:'Mobilier',cat:'AI',al:['mobilier de bureau','mobilier et matériel de bureau','matériel de bureau']},
+info:{p:'240',n:'Matériel informatique',cat:'AI',al:['ordinateur','informatique','pc']},
+mr:{p:'241',n:'Matériel roulant',cat:'AI',al:['voiture','camionnette','véhicule','vehicules','véhicules']},
+stmp:{p:'30',n:'Stock de matières premières',cat:'AC',al:['stock matières premières','matières premières en stock','stock mp']},
+stm:{p:'34',n:'Stock de marchandises',cat:'AC',al:['stock marchandises','stocks de marchandises','stock']},
+cli:{p:'400',n:'Clients',cat:'AC',al:['client','créances commerciales','créances clients','créance client','autres créances','créances','40','41']},
+ccb:{p:'550',n:'CCB',cat:'AC',al:['banque','compte courant bancaire','compte bancaire','55']},
+caisse:{p:'570',n:'Caisse',cat:'AC',al:['57','espèces','liquidités en caisse']},
+dfct:{p:'43',n:'Dettes financières CT',cat:'DCT',al:['emprunt ct','emprunt à court terme','dettes financières à court terme','crédit ct','dette financière ct']},
+fourn:{p:'440',n:'Fournisseurs',cat:'DCT',al:['44','dettes fournisseurs','fournisseur','dettes commerciales','dettes commerciales ct','fournisseurs ct','dettes fournisseurs ct']},
+achmp:{p:'600',n:'Achats de matières premières',cat:'CH',sec:'E',al:['achats mp','achat de matières premières','achats de mp','approvisionnements','achats d’approvisionnements']},
+ach:{p:'604',n:'Achats de marchandises',cat:'CH',sec:'E',al:['achat de marchandises','achats marchandises','achats']},
+sbd:{p:'61',n:'Services et biens divers',cat:'CH',sec:'E',al:['sbd','services et biens divers','loyer','loyers','loyers payés','entretien','entretiens et réparations','entretien et réparations','eau','électricité','téléphone','assurance','assurances','fournitures','fournitures de bureau','publicité','frais de publicité','frais de communication','communication','614','610','611','612','613','615','616','617','618','619']},
+rem:{p:'62',n:'Rémunérations et charges sociales',cat:'CH',sec:'E',al:['salaires','salaires et charges sociales','rémunérations']},
+amort:{p:'630',n:'Amortissements',cat:'CH',sec:'E',al:['dotations aux amortissements','amortissement','63']},
+aco:{p:'64',n:'Autres charges d’exploitation',cat:'CH',sec:'E',al:['taxes','autres charges d exploitation','640']},
+int:{p:'65',n:'Charges financières',cat:'CH',sec:'F',al:['intérêts','intérêts sur emprunt','intérêts payés','intérêts à payer','charges financieres','650']},
+imp:{p:'67',n:'Impôts sur le résultat',cat:'CH',sec:'I',al:['impôts','impôt','670']},
+ventes:{p:'700',n:'Chiffre d’affaires (ventes)',cat:'PR',sec:'E',al:['70','ventes','vente','ventes de marchandises','chiffre d affaires','chiffre d’affaires','ca','prestations','prestations de services','ventes de produits finis']},
+apr:{p:'74',n:'Autres produits d’exploitation',cat:'PR',sec:'E',al:['loyers perçus','autres produits d exploitation']},
+pf:{p:'75',n:'Produits financiers',cat:'PR',sec:'F',al:['intérêts perçus','produits financiers','750']}
+};
+/* Un dossier : open = soldes de départ (montants positifs) ; ops = opérations, e = [compte, montant] (+ débit, − crédit).
+   given:true = bilan de départ fourni dans l'énoncé (pas de feuille « Bilan initial »). qs = questions chiffrées. */
+const DOSS=[
+{id:'tp1-fmit',t:'FM-IT',src:'TP farde 1, exercice 1',ch:0,
+ intro:`<p>Au 01/01/20N, MEHDI et FLORIAN constituent la société FM-IT (conseil en informatique, achat et vente de matériel IT).</p><ul><li>MEHDI apporte un immeuble estimé à 245.000,00 € et une voiture d’occasion estimée à 14.000,00 €.</li><li>FLORIAN apporte 24.000,00 € en liquide.</li><li>Ils achètent au nom de la société du mobilier et matériel de bureau pour 10.500,00 € et un stock de marchandises pour 13.000,00 €. Ils veulent démarrer avec 6.000 € en banque.</li><li>La partie des achats qu’ils ne peuvent pas payer avec leur liquide est financée par un emprunt à court terme (moins d’un an) chez Belfius.</li></ul><p>a) Capital des fondateurs ? b) Bilan de FM-IT au 01/01/20N.</p>`,
+ open:{imm:245000,mr:14000,mob:10500,stm:13000,ccb:6000,cap:283000,dfct:5500},ops:[],
+ qs:[{q:'a) À combien s’élève le capital (l’apport) des fondateurs ?',ans:283000,unit:'€',sol:'245.000 + 14.000 + 24.000 = 283.000 €. Le liquide de FLORIAN sert aux achats et à la banque : il n’apparaît pas comme « caisse » au bilan.'}]},
+{id:'oj1-depart',t:'Bilan de départ (fonds de commerce)',src:'OJ farde 1, 1.1 exercice 1',ch:0,
+ intro:`<p>Présentez le bilan de départ d’une nouvelle entreprise qui crée son fonds de commerce en acquérant :</p><ul><li>un immeuble de 250.000,00 € ;</li><li>du matériel informatique pour 2.500,00 € ;</li><li>un mobilier de bureau pour 500,00 € ;</li><li>un stock de marchandises de 20.000,00 € (40 % de ce stock est payable dans 2 mois) ;</li><li>il dépose 6.500,00 € sur son compte bancaire et met 500,00 € d’espèces en caisse.</li></ul><p>Toutes ces opérations (sauf une partie des stocks) sont financées par un apport personnel et un emprunt bancaire de 100.000,00 €. Détaillez les 4 masses bilantaires.</p><p class="note">L’énoncé ne précise pas la durée de l’emprunt : « Dettes financières LT » ou « CT » sont acceptées.</p>`,
+ open:{imm:250000,info:2500,mob:500,stm:20000,ccb:6500,caisse:500,cap:172000,dflt:100000,fourn:8000},ops:[],alt:{dflt:['dfct']}},
+{id:'oj1-z',t:'Société Z',src:'OJ farde 1, 1.1 exercice 2',ch:0,
+ intro:`<p>X et Y constituent la société Z le 01/01/20N.</p><ul><li>X fait un apport en numéraire de 25.000,00 €.</li><li>Y fait un apport en nature de 170.000,00 € : une voiture estimée à 20.000,00 € et un immeuble estimé à 150.000,00 €.</li><li>Ensemble, ils achètent des machines pour 35.000,00 €, un stock de matières premières pour 15.000,00 €, du mobilier pour 10.000,00 € et laissent 5.000,00 € sur le CCB.</li><li>Ils contractent un crédit long terme pour tous les actifs qui ne peuvent pas être financés par le capital de départ.</li></ul><p>Établissez le bilan de départ de la société Z.</p>`,
+ open:{imm:150000,mr:20000,imo:35000,mob:10000,stmp:15000,ccb:5000,cap:195000,dflt:40000},ops:[]},
+{id:'oj1-abc',t:'Société ABC',src:'OJ farde 1, 1.2 exercices 1 et 2',ch:0,
+ intro:`<p>A et B créent la société ABC le 01/01/20N. A apporte un immeuble de 100.000,00 € et 10.000,00 € de liquidités (mises en caisse). B apporte 20.000,00 € de liquidités (mises sur un CCB) et du mobilier pour 25.000,00 €.</p><p>Dressez le bilan d’ouverture, ouvrez les comptes, enregistrez les 4 opérations dans les comptes en T, clôturez-les et dressez le bilan final.</p><ol><li>02/01 : transfert de 4.000,00 € de la caisse vers le compte bancaire.</li><li>14/01 : achat d’une camionnette d’occasion de 18.000,00 € ; le fournisseur accorde un délai de paiement de 6 mois.</li><li>14/03 : paiement de 7.000,00 € au fournisseur de la camionnette, par virement bancaire.</li><li>20/03 : le fournisseur accepte une échéance à 15 mois pour le solde de la dette.</li></ol>`,
+ open:{imm:100000,mob:25000,ccb:20000,caisse:10000,cap:155000},
+ ops:[{l:'Transfert de la caisse vers le CCB : 4.000,00 €',e:[['ccb',4000],['caisse',-4000]]},
+      {l:'Achat d’une camionnette 18.000,00 €, paiement à 6 mois',e:[['mr',18000],['fourn',-18000]]},
+      {l:'Paiement de 7.000,00 € au fournisseur par banque',e:[['fourn',7000],['ccb',-7000]]},
+      {l:'Échéance à 15 mois pour le solde de la dette fournisseur',e:[['fourn',11000],['dclt',-11000]]}]},
+{id:'tp1-guntop',t:'GUNTOP',src:'TP farde 1, exercice 2',ch:0,
+ intro:`<p>Au 01/01/20N, la société industrielle GUNTOP est fondée par Eric MAVER qui apporte un capital de 210.000,00 €. Le reste est emprunté chez ING, remboursable à plus d’un an. Avec cet argent, il investit dans : immeuble 259.000,00 € ; camionnette 22.000,00 € ; IMO 8.500,00 € ; CCB ING 18.000,00 € ; caisse 900,00 €.</p><p>a) Bilan initial et ouverture des comptes. b) Opérations de 20N :</p><ol><li>Complément de crédit long terme ING de 20.000,00 €, versé sur le compte courant (ECB).</li><li>Facture du fournisseur DESIGN : mobilier de bureau 5.000,00 € (paiement 30 jours).</li><li>Règlement de la facture DESIGN par banque (ECB).</li><li>Achat d’une nouvelle machine de production de 21.000,00 € au fournisseur TOOLY (facture, 30 jours fin de mois).</li><li>Règlement de 50 % de la facture TOOLY par banque (ECB).</li></ol><p>c) Bilan final au 31/12/20N.</p>`,
+ open:{imm:259000,mr:22000,imo:8500,ccb:18000,caisse:900,cap:210000,dflt:98400},
+ ops:[{l:'Complément de crédit LT ING versé sur le CCB : 20.000,00 €',e:[['ccb',20000],['dflt',-20000]]},
+      {l:'Facture DESIGN, mobilier de bureau : 5.000,00 €',e:[['mob',5000],['fourn',-5000]]},
+      {l:'Paiement de DESIGN par banque',e:[['fourn',5000],['ccb',-5000]]},
+      {l:'Facture TOOLY, machine de production : 21.000,00 €',e:[['imo',21000],['fourn',-21000]]},
+      {l:'Paiement de 50 % de TOOLY par banque',e:[['fourn',10500],['ccb',-10500]]}]},
+{id:'tp1-ecoconseil',t:'ECOCONSEIL',src:'TP farde 1, exercice 3',ch:0,
+ intro:`<p>Au 01/01/20N, ROBIN et RANIA constituent ECOCONSEIL ; chacun apporte 15.000,00 € : ROBIN libère 15.000,00 € sur un CCB BNP PARIBAS, RANIA apporte une voiture d’occasion. Grâce à un emprunt BNP PARIBAS, ils achètent du mobilier de bureau pour 6.250,00 € et alimentent une caisse de 250,00 €. L’emprunt est remboursable à 25 % dans moins d’un an, le solde à plus d’un an.</p><ol><li>Achat d’un PC portable 1.200,00 €, paiement à 8 jours (facture VDB).</li><li>Paiement de la facture du PC par banque.</li><li>Achat d’un immeuble de 260.000 € financé par un emprunt hypothécaire BNP PARIBAS remboursable en 15 ans.</li><li>Transfert du CCB vers la caisse : 200,00 €.</li><li>Achat d’un logiciel (intégré au PC portable) : 3.250,00 € (facture ODO).</li><li>Paiement au grand comptant par banque de la facture ODO.</li></ol><p class="note">Choix de correction : le logiciel, intégré au PC, va au compte du matériel informatique. Fais valider par ton prof.</p>`,
+ open:{ccb:15000,mr:15000,mob:6250,caisse:250,cap:30000,dflt:4875,dfct:1625},
+ ops:[{l:'Facture VDB, PC portable : 1.200,00 €',e:[['info',1200],['fourn',-1200]]},
+      {l:'Paiement de VDB par banque',e:[['fourn',1200],['ccb',-1200]]},
+      {l:'Immeuble 260.000 € financé par emprunt hypothécaire (15 ans)',e:[['imm',260000],['dflt',-260000]]},
+      {l:'Transfert du CCB vers la caisse : 200,00 €',e:[['caisse',200],['ccb',-200]]},
+      {l:'Facture ODO, logiciel intégré au PC : 3.250,00 €',e:[['info',3250],['fourn',-3250]]},
+      {l:'Paiement de ODO par banque',e:[['fourn',3250],['ccb',-3250]]}]},
+{id:'tp1-simon',t:'SIMON & ARTHUR',src:'TP farde 1, exercice 4',ch:1,
+ intro:`<p>Le 01/01/20N, SIMON et ARTHUR constituent une société d’achat et vente de matériel informatique. SIMON apporte un immeuble (250.000,00 €) et du mobilier (10.000,00 €). ARTHUR apporte une voiture (18.750,00 €), 29.000,00 € sur le CCB et 2.500,00 € en caisse. Ils négocient un crédit ING pour acheter du mobilier pour 26.000,00 €, dont 20.000,00 € à long terme et le solde à court terme.</p><ol><li>Facture du fournisseur WIN, matériel informatique destiné à la revente, 30 jours fin de mois : 8.000,00 €.</li><li>Facture d’entretien du véhicule (garage VW) : 625,00 €, 8 jours date facture.</li><li>Facture de vente de matériel informatique au client SRL LABO, 60 jours fin de mois : 20.500,00 €.</li><li>Le client SRL LABO paie sur le CCB.</li><li>Achat d’une voiture (facture garage VW) : 22.500,00 €.</li><li>Paiement de la voiture au comptant par CCB.</li><li>Paiement du fournisseur WIN par CCB.</li><li>Facture d’eau SWDE de 850,00 €, payable par domiciliation dans 15 jours.</li><li>Remboursement du crédit à court terme ING : 6.000,00 €, prélevé sur le CCB.</li></ol><p>Comptes en T, compte de résultats et bilan final au 31/12/20N.</p>`,
+ open:{imm:250000,mob:36000,mr:18750,ccb:29000,caisse:2500,cap:310250,dflt:20000,dfct:6000},
+ ops:[{l:'Facture WIN, marchandises à revendre : 8.000,00 €',e:[['ach',8000],['fourn',-8000]]},
+      {l:'Facture garage VW, entretien du véhicule : 625,00 €',e:[['sbd',625],['fourn',-625]]},
+      {l:'Facture de vente à SRL LABO : 20.500,00 €',e:[['cli',20500],['ventes',-20500]]},
+      {l:'SRL LABO paie sur le CCB',e:[['ccb',20500],['cli',-20500]]},
+      {l:'Facture garage VW, achat d’une voiture : 22.500,00 €',e:[['mr',22500],['fourn',-22500]]},
+      {l:'Paiement de la voiture par CCB',e:[['fourn',22500],['ccb',-22500]]},
+      {l:'Paiement de WIN par CCB',e:[['fourn',8000],['ccb',-8000]]},
+      {l:'Facture d’eau SWDE : 850,00 €',e:[['sbd',850],['fourn',-850]]},
+      {l:'Remboursement du crédit CT ING par CCB : 6.000,00 €',e:[['dfct',6000],['ccb',-6000]]}]},
+{id:'tp1-biodelices',t:'BIODELICES',src:'TP farde 1, exercice 5',ch:1,given:true,
+ intro:`<p>Bilan initial au 01/01/20N de la boulangerie BIODELICES :</p><div class="scroll"><table><tr><th>Actif</th><th></th><th>Passif</th><th></th></tr><tr><td>Machines</td><td>37.500,00</td><td>Capital (apport)</td><td>30.000,00</td></tr><tr><td>Mobilier</td><td>6.000,00</td><td>Dettes financières LT</td><td>21.750,00</td></tr><tr><td>CCB</td><td>8.000,00</td><td></td><td></td></tr><tr><td>Caisse</td><td>250,00</td><td></td><td></td></tr><tr><td><b>Total</b></td><td>51.750,00</td><td><b>Total</b></td><td>51.750,00</td></tr></table></div><ol><li>Crédit supplémentaire de 8.000,00 €, remboursable à plus de 12 mois, versé sur le compte courant.</li><li>Facture de farines du fournisseur PETITMOULIN, 30 jours fin de mois : 2.250,00 €.</li><li>Facture de vente d’une machine à J. JOLI : 2.500,00 € (= valeur de la machine), 30 jours date facture.</li><li>Facture d’électricité ENGIE : 1.150,00 €, domiciliation dans 15 jours.</li><li>Facture MOBY, caisse enregistreuse tactile : 1.400,00 €.</li><li>Paiement de la caisse enregistreuse au comptant par CCB.</li><li>Paiement de PETITMOULIN par CCB.</li><li>Facture de vente de pains et pâtisseries au client COMPTOIR : 9.500,00 €.</li><li>L’opération 8 est réglée pour 9.000 € par banque et le solde par caisse.</li><li>Transfert de la caisse vers le CCB : 400,00 €.</li><li>Paiement du loyer annuel par banque : 9.000,00 €.</li></ol><p class="note">Choix de correction : farine = achats de matières premières ; caisse enregistreuse = mobilier et matériel de bureau. Fais valider par ton prof.</p>`,
+ open:{imo:37500,mob:6000,ccb:8000,caisse:250,cap:30000,dflt:21750},
+ ops:[{l:'Crédit LT supplémentaire versé sur le CCB : 8.000,00 €',e:[['ccb',8000],['dflt',-8000]]},
+      {l:'Facture PETITMOULIN, farines : 2.250,00 €',e:[['achmp',2250],['fourn',-2250]]},
+      {l:'Facture de vente d’une machine à J. JOLI : 2.500,00 €',e:[['cli',2500],['imo',-2500]]},
+      {l:'Facture ENGIE, électricité : 1.150,00 €',e:[['sbd',1150],['fourn',-1150]]},
+      {l:'Facture MOBY, caisse enregistreuse : 1.400,00 €',e:[['mob',1400],['fourn',-1400]]},
+      {l:'Paiement de MOBY par CCB',e:[['fourn',1400],['ccb',-1400]]},
+      {l:'Paiement de PETITMOULIN par CCB',e:[['fourn',2250],['ccb',-2250]]},
+      {l:'Facture de vente à COMPTOIR : 9.500,00 €',e:[['cli',9500],['ventes',-9500]]},
+      {l:'COMPTOIR paie 9.000 € par banque et 500 € par caisse',e:[['ccb',9000],['caisse',500],['cli',-9500]]},
+      {l:'Transfert de la caisse vers le CCB : 400,00 €',e:[['ccb',400],['caisse',-400]]},
+      {l:'Loyer annuel payé par banque : 9.000,00 €',e:[['sbd',9000],['ccb',-9000]]}],
+ qs:[{q:'d) Si le loyer avait été de 6.000 €, quel aurait été le résultat au 31/12/20N ? (négatif si perte)',ans:100,unit:'€',sol:'Produits 9.500 − charges (2.250 + 1.150 + 6.000 = 9.400) = bénéfice de 100 €, au lieu d’une perte de 2.900 €.'}]},
+{id:'tp1-bilboquet',t:'MENUISERIE BILBOQUET',src:'TP farde 1, exercice 6',ch:1,given:true,
+ intro:`<p>Bilan au 01/01/20N de la MENUISERIE BILBOQUET :</p><div class="scroll"><table><tr><th>Actif</th><th></th><th>Passif</th><th></th></tr><tr><td>Immeuble</td><td>130.500,00</td><td>Capital</td><td>125.000,00</td></tr><tr><td>Machines</td><td>40.000,00</td><td>Bénéfice reporté</td><td>2.000,00</td></tr><tr><td>Mobilier</td><td>2.000,00</td><td>Dettes financières LT</td><td>40.500,00</td></tr><tr><td>Créances clients</td><td>8.000,00</td><td>Dettes financières CT</td><td>23.000,00</td></tr><tr><td>CCB</td><td>10.750,00</td><td>Fournisseurs CT</td><td>2.000,00</td></tr><tr><td>Caisse</td><td>1.250,00</td><td></td><td></td></tr><tr><td><b>Total</b></td><td>192.500,00</td><td><b>Total</b></td><td>192.500,00</td></tr></table></div><ol><li>Restauration de meubles pour le client WOOD : 14.000,00 €, 30 jours fin de mois.</li><li>WOOD règle sa facture sur le CCB.</li><li>Achat de vernis chez XYLOX : 600,00 €.</li><li>Paiement du vernis au grand comptant par caisse.</li><li>Achat d’une ponceuse : 500,00 €, 60 jours fin de mois (facture RENOV).</li><li>Remboursement par banque d’une partie du crédit CT : 15.000,00 €.</li><li>Facture de téléphone PROXIMUS : 725,00 €, 15 jours.</li><li>Paiement de la facture de téléphone par banque.</li><li>Apport de mobilier par un actionnaire : 3.000,00 € (augmentation de capital).</li></ol><p class="note">Choix de correction : vernis = achats de matières premières ; ponceuse (plus de 250 €) = machines. Au bilan final, le résultat peut être écrit seul ou ajouté au bénéfice reporté.</p>`,
+ open:{imm:130500,imo:40000,mob:2000,cli:8000,ccb:10750,caisse:1250,cap:125000,benrep:2000,dflt:40500,dfct:23000,fourn:2000},
+ ops:[{l:'Facture de vente au client WOOD : 14.000,00 €',e:[['cli',14000],['ventes',-14000]]},
+      {l:'WOOD paie sur le CCB',e:[['ccb',14000],['cli',-14000]]},
+      {l:'Facture XYLOX, vernis : 600,00 €',e:[['achmp',600],['fourn',-600]]},
+      {l:'Paiement de XYLOX par caisse',e:[['fourn',600],['caisse',-600]]},
+      {l:'Facture RENOV, ponceuse : 500,00 €',e:[['imo',500],['fourn',-500]]},
+      {l:'Remboursement du crédit CT par banque : 15.000,00 €',e:[['dfct',15000],['ccb',-15000]]},
+      {l:'Facture PROXIMUS, téléphone : 725,00 €',e:[['sbd',725],['fourn',-725]]},
+      {l:'Paiement de PROXIMUS par banque',e:[['fourn',725],['ccb',-725]]},
+      {l:'Apport de mobilier par un actionnaire : 3.000,00 €',e:[['mob',3000],['cap',-3000]]}]},
+{id:'oj2-cr1',t:'Compte de résultats 1',src:'OJ farde 1, 2.2 exercice 1',ch:1,
+ intro:`<p>Présentez le compte de résultats au 31/12/20N en classant les produits et les charges par nature :</p><ul><li>Ventes de marchandises : 2.400.000,00 €</li><li>Achats de marchandises : 1.100.000,00 €</li><li>Salaires et charges sociales : 863.000,00 €</li><li>Intérêts à payer sur emprunt : 65.000,00 €</li><li>Entretiens et réparations : 100.000,00 €</li><li>Assurances : 15.000,00 €</li><li>Loyers perçus : 20.000,00 €</li><li>Frais de publicité : 10.000,00 €</li><li>Impôts : 50.000,00 €</li></ul>`,
+ open:{ventes:2400000,ach:1100000,rem:863000,int:65000,sbd:125000,apr:20000,imp:50000},ops:[]},
+{id:'oj2-cr2',t:'Compte de résultats 2',src:'OJ farde 1, 2.2 exercice 2',ch:1,
+ intro:`<p>Présentez le compte de résultats au 31/12/20N en classant les produits et les charges par nature :</p><ul><li>Ventes de produits finis : 700.000,00 €</li><li>Achats de matières premières : 500.000,00 €</li><li>Taxes : 10.000,00 €</li><li>Salaires et charges sociales : 65.000,00 €</li><li>Amortissements des machines de production : 55.000,00 €</li><li>Intérêts perçus sur un placement de trésorerie : 5.000,00 €</li><li>Loyers payés : 25.000,00 €</li><li>Fournitures consommées : 5.000,00 €</li><li>Frais de communication : 1.000,00 €</li><li>Intérêts payés sur emprunts : 50.000,00 €</li></ul>`,
+ open:{ventes:700000,achmp:500000,aco:10000,rem:65000,amort:55000,pf:5000,sbd:31000,int:50000},ops:[]},
+{id:'oj3-canard',t:'Le canard Laqué',src:'OJ farde 1, 3. exercice 1',ch:1,
+ intro:`<p>Éléments du bilan au 01/01/20N du traiteur « Le canard Laqué » : immeuble 185.920,00 € ; dettes financières LT 74.368,00 € ; stock de matières premières 3.740,00 € ; compte courant bancaire 16.113,00 € ; dettes fournisseurs CT 18.170,00 € ; caisse 3.545,00 € ; machine 19.831,00 € ; matériel roulant 12.395,00 € ; capital : ?</p><ol><li>Facture au client Grossebouffe : 110 menus à 48,00 € = 5.280,00 €, 60 jours fin de mois.</li><li>Facture du fournisseur IBM, ordinateur : 2.200,00 €, 90 jours fin de mois.</li><li>Facture Gavagedoie, 5 kg de foie gras : 160,00 €, 30 jours fin de mois.</li><li>ECB du 1er remboursement de l’emprunt LT : 5.354,50 €, dont 4.957,87 € de capital et 396,63 € d’intérêts.</li><li>ECB : paiement du client Grossebouffe.</li><li>Facture de vente de la camionnette : 12.395,00 €, 90 jours fin de mois.</li><li>Facture Burotic, fournitures de bureau : 150,00 €, paiement cash au grand comptant.</li><li>Pièce de caisse : paiement de Burotic, 150,00 €.</li><li>Facture de téléphone Proximus : 380,00 €, 15 jours.</li><li>Facture Confi, confitures d’oignons et ingrédients : 850,00 €, 30 jours date facture.</li></ol><p>Sans TVA ni variation de stocks ; le résultat est entièrement reporté au passif.</p>`,
+ open:{imm:185920,imo:19831,mr:12395,stmp:3740,ccb:16113,caisse:3545,cap:149006,dflt:74368,fourn:18170},
+ ops:[{l:'Facture de vente à Grossebouffe : 5.280,00 €',e:[['cli',5280],['ventes',-5280]]},
+      {l:'Facture IBM, ordinateur : 2.200,00 €',e:[['info',2200],['fourn',-2200]]},
+      {l:'Facture Gavagedoie, foie gras : 160,00 €',e:[['achmp',160],['fourn',-160]]},
+      {l:'Remboursement d’emprunt LT : 4.957,87 € de capital + 396,63 € d’intérêts',e:[['dflt',4957.87],['int',396.63],['ccb',-5354.5]]},
+      {l:'Grossebouffe paie sur le CCB',e:[['ccb',5280],['cli',-5280]]},
+      {l:'Facture de vente de la camionnette : 12.395,00 €',e:[['cli',12395],['mr',-12395]]},
+      {l:'Facture Burotic, fournitures de bureau : 150,00 €',e:[['sbd',150],['fourn',-150]]},
+      {l:'Paiement de Burotic par caisse',e:[['fourn',150],['caisse',-150]]},
+      {l:'Facture Proximus, téléphone : 380,00 €',e:[['sbd',380],['fourn',-380]]},
+      {l:'Facture Confi, ingrédients : 850,00 €',e:[['achmp',850],['fourn',-850]]}],
+ qs:[{q:'Montant du capital au 01/01/20N ?',ans:149006,unit:'€',sol:'Total actif 241.544 − dettes (74.368 + 18.170 = 92.538) = 149.006 €.'}]}
+];
+/* Modèle calculé d'un dossier : comptes en T, balance, résultat, bilans. Toutes les corrections en découlent. */
+const r2=x=>Math.round(x*100)/100;
+const sumA=a=>r2(a.reduce((s,x)=>s+x,0));
+const debNat=k=>['AI','AC','CH'].includes(ACC[k].cat);
+const massOf=k=>{const c=ACC[k].cat;return c==='DLT'||c==='DCT'?'DET':c};
+const CAT_ORDER=['AI','AC','CP','DLT','DCT','CH','PR'];
+function wbModel(d){
+  const keys=[],T={};const t=k=>{if(!T[k]){T[k]={d:[],c:[]};keys.push(k)}return T[k]};
+  for(const k in d.open)(debNat(k)?t(k).d:t(k).c).push(d.open[k]);
+  d.ops.forEach(o=>o.e.forEach(([k,v])=>(v>0?t(k).d:t(k).c).push(Math.abs(v))));
+  keys.sort((a,b)=>CAT_ORDER.indexOf(ACC[a].cat)-CAT_ORDER.indexOf(ACC[b].cat));
+  const bal={};keys.forEach(k=>{const td=sumA(T[k].d),tc=sumA(T[k].c);bal[k]={td,tc,sd:td>tc?r2(td-tc):0,sc:tc>td?r2(tc-td):0}});
+  const ch=keys.filter(k=>ACC[k].cat==='CH'),pr=keys.filter(k=>ACC[k].cat==='PR');
+  const totCH=sumA(ch.map(k=>bal[k].sd-bal[k].sc)),totPR=sumA(pr.map(k=>bal[k].sc-bal[k].sd)),resultat=r2(totPR-totCH);
+  const bo={AI:{},AC:{},CP:{},DET:{}},bf={AI:{},AC:{},CP:{},DET:{}};
+  for(const k in d.open)if(!['CH','PR'].includes(ACC[k].cat))bo[massOf(k)][k]=d.open[k];
+  keys.forEach(k=>{if(['CH','PR'].includes(ACC[k].cat))return;const s=debNat(k)?bal[k].sd-bal[k].sc:bal[k].sc-bal[k].sd;if(Math.abs(s)>0.004)bf[massOf(k)][k]=r2(s)});
+  if(d.ops.length&&(ch.length||pr.length))bf.CP.res=resultat;
+  const crE={CH:{E:{},F:{},I:{}},PR:{E:{},F:{}}};
+  ch.forEach(k=>crE.CH[ACC[k].sec][k]=r2(bal[k].sd-bal[k].sc));pr.forEach(k=>crE.PR[ACC[k].sec][k]=r2(bal[k].sc-bal[k].sd));
+  return {keys,T,bal,ch,pr,totCH,totPR,resultat,bo,bf,crE};
+}
+
 const C=[COMPTA,MATHS,NL,EN];
 
 
@@ -982,7 +1206,7 @@ function frame(){
   tabsHTML();document.querySelector('.wrap').classList.remove('solo');
   const p=coursePct(cur.c);$('mpct').textContent=p+' %';$('mbar').style.width=p+'%';$('mlab').textContent='des exercices de '+co.name.toLowerCase()+' réussis';
   $('sub').textContent=co.sub;$('htitle').textContent=co.name;
-  const tl=[['quiz','Quiz'],['rev','Révision']].concat(co.flash?[['flash','Flashcards']]:[]).concat(co.calc?[['calc','Calculatrice']]:[]);
+  const tl=(co.id==='compta'?[['wb','Ateliers']]:[]).concat([['quiz','Quiz'],['rev','Révision']]).concat(co.flash?[['flash','Flashcards']]:[]).concat(co.calc?[['calc','Calculatrice']]:[]);
   $('tools').innerHTML=tl.map(([k,l])=>`<button class="tool${cur.tool===k?' on':''}" data-t="${k}">${l}</button>`).join('');
   $('chs').innerHTML=co.chapters.map((h,i)=>{const pc=chPct(cur.c,i);return `<button class="ch${!cur.tool&&i===cur.ch?' on':''}" data-ch="${i}"><span>${h.title}</span><span class="pct">${pc===null?'':pc+' %'}</span><small>${h.short||''}</small></button>`}).join('');
 }
@@ -1125,9 +1349,10 @@ function pool(c){return C[c].chapters.flatMap((h,ch)=>(h.quiz||[]).map((q,i)=>({
 function autoEx(c){return C[c].chapters.flatMap((h,ch)=>(h.ex||[]).map((e,i)=>({...e,chap:h.title,id:exId(c,ch,i)})).filter(e=>e.t!=='open'))}
 function renderTool(){
   const co=C[cur.c],k=cur.tool;
-  const titles={quiz:'Quiz',rev:'Révision',flash:'Flashcards',calc:'Calculatrice'};
-  const subs={quiz:'5 questions tirées dans tout le cours, une par une, note finale et points faibles.',rev:'Les fiches de synthèse de chaque chapitre, puis un mini-examen type EPHEC.',flash:'Retourne la carte, sois honnête sur ce que tu savais.',calc:'Pour vérifier tes résultats, pas pour remplacer la méthode écrite.'};
+  const titles={wb:'Ateliers',quiz:'Quiz',rev:'Révision',flash:'Flashcards',calc:'Calculatrice'};
+  const subs={wb:'Des dossiers complets à remplir comme dans un tableur : bilan, tableau des opérations, journal, comptes en T, balance, compte de résultats.',quiz:'5 questions tirées dans tout le cours, une par une, note finale et points faibles.',rev:'Les fiches de synthèse de chaque chapitre, puis un mini-examen type EPHEC.',flash:'Retourne la carte, sois honnête sur ce que tu savais.',calc:'Pour vérifier tes résultats, pas pour remplacer la méthode écrite.'};
   $('sheet').innerHTML=`<div class="head"><div><h2>${titles[k]} · ${co.name}</h2><div class="src">${subs[k]}</div></div></div><div id="zone"></div>`;
+  if(k==='wb'){renderAteliers();return}
   if(k==='quiz')startQuiz(shuffle(pool(cur.c)).slice(0,5),'Quiz');
   if(k==='rev')drawRev();
   if(k==='flash')startFlash();
@@ -1241,9 +1466,226 @@ function importData(inp){
   r.readAsText(f);
 }
 
+/* ================= ATELIERS : moteur des feuilles « façon tableur » =================
+   Les données (ACC, DOSS, wbModel) sont dans src/data/ateliers.js.
+   Chaque champ porte data-f="chemin" ; une feuille se lit en un objet plat {chemin: valeur}. */
+S.wb=S.wb||{};
+const CATS={AI:'Actifs immobilisés',AC:'Actifs circulants',CP:'Capitaux propres',DET:'Dettes'};
+const CRS={CH:{E:'Charges d’exploitation',F:'Charges financières',I:'Impôts'},PR:{E:'Produits d’exploitation',F:'Produits financiers'}};
+const accLabel=k=>(ACC[k].p?ACC[k].p+' ':'')+ACC[k].n;
+const nrmA=s=>norm(s).replace(/[’'`]/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+let ACCIDX=null;
+/* texte saisi -> comptes possibles (nom, autre nom ou numéro PCMN) */
+function resolveAcc(s){
+  if(!ACCIDX){ACCIDX={};for(const k in ACC){[ACC[k].n,accLabel(k),...(ACC[k].al||[])].forEach(x=>{const y=nrmA(x);(ACCIDX[y]=ACCIDX[y]||[]).includes(k)||(ACCIDX[y]=ACCIDX[y]||[]).push(k)})}}
+  const t=nrmA(s);if(!t)return [];if(ACCIDX[t])return ACCIDX[t];
+  const m=t.match(/^(\d{2,4})(?:\s+(.*))?$/);
+  if(m){const d=m[1],rest=m[2]||'';if(rest&&ACCIDX[rest])return ACCIDX[rest];
+    return Object.keys(ACC).filter(k=>{const p=ACC[k].p;return p&&(d===p||d.startsWith(p)||(p.startsWith(d)&&d.length>=2))})}
+  return [];
+}
+/* parmi les comptes possibles, garde celui qu'on attend (ou son équivalent accepté) */
+function pickAcc(d,s,exp){
+  const c=resolveAcc(s);if(!c.length)return null;
+  const hit=c.find(k=>k in exp);if(hit)return hit;
+  if(d.alt)for(const e in d.alt)if(e in exp&&c.some(k=>d.alt[e].includes(k)))return e;
+  return c[0];
+}
+const numv=x=>x===undefined||x===''?null:parseNum(x);
+const near=(a,b)=>Math.abs((a||0)-b)<0.006;
+const vEsc=(V,f)=>esc(V[f]||'').replace(/"/g,'&quot;');
+const iAcc=(V,f)=>`<input class="wa" data-f="${f}" data-c="a" list="acclist" value="${vEsc(V,f)}" placeholder="Compte" autocomplete="off" spellcheck="false" aria-label="Compte">`;
+const numDisp=(V,f)=>{const x=V[f];if(x===undefined||x==='')return '';const n=parseNum(x);return n===null?vEsc(V,f):fmt(n)};
+const iNum=(V,f,c,ph)=>`<input class="wn" data-f="${f}" data-c="${c||'n'}" inputmode="decimal" value="${numDisp(V,f)}" placeholder="${ph||''}" autocomplete="off" aria-label="${ph||'Montant'}">`;
+const iSel=(V,f,opts,lab)=>`<select class="ws" data-f="${f}" aria-label="${lab||''}">${opts.map(([v,l])=>`<option value="${v}"${(V[f]||'')===v?' selected':''}>${l}</option>`).join('')}</select>`;
+function rowHTML(kind,f,V){
+  if(kind==='am')return `<div class="wr am">${iAcc(V,f+'.a')}${iNum(V,f+'.v','v','Montant')}</div>`;
+  if(kind==='as')return `<div class="wr as">${iAcc(V,f+'.a')}${iSel(V,f+'.s',[['','+ / −'],['+','+'],['-','−']],'Sens')}</div>`;
+  if(kind==='j')return `<div class="wr j">${iAcc(V,f+'.a')}${iNum(V,f+'.d','d','Débit')}${iNum(V,f+'.c','c','Crédit')}</div>`;
+  return `<div class="wr n">${iNum(V,f+'.v',f.endsWith('.d')||/\.d\.\d+$/.test(f)?'td':'tc','')}</div>`;
+}
+function listHTML(V,L,kind,def){const n=Math.max(def,+(V[L+'#n']||0));let h='';for(let i=0;i<n;i++)h+=rowHTML(kind,L+'.'+i,V);return `<div class="wl" data-l="${L}" data-k="${kind}">${h}</div>`}
+const addBtn=(L,txt)=>`<button class="wadd" data-addrow="${L}" type="button">${txt||'+ ligne'}</button>`;
+const wrows=(V,L)=>{const n=+(V[L+'#n']||0),r=[];for(let i=0;i<n;i++){const f=L+'.'+i;r.push({f,a:V[f+'.a']||'',v:numv(V[f+'.v']),d:numv(V[f+'.d']),c:numv(V[f+'.c']),s:V[f+'.s']||''})}return r};
+const filled=r=>r.a||r.v!==null||r.d!==null||r.c!==null||r.s;
+function wbSheets(d){
+  const m=wbModel(d),s=[];if(d.qs)s.push(['qs','Questions']);
+  if(!d.given&&Object.keys(m.bo.AI).length+Object.keys(m.bo.AC).length)s.push(['bo',d.ops.length?'Bilan initial':'Bilan']);
+  if(d.ops.length)s.push(['tab','Tableau des opérations'],['jnl','Journal'],['T','Grand livre (T)'],['bal','Balance']);
+  if(m.ch.length||m.pr.length)s.push(['cr','Compte de résultats']);
+  if(d.ops.length)s.push(['bf','Bilan final']);
+  return s;
+}
+/* ---------- rendu des feuilles ---------- */
+function sheetHTML(d,sh,V){
+  const m=wbModel(d);
+  if(sh==='qs')return `<div class="wqs">${d.qs.map((q,i)=>`<div class="wq"><span>${q.q}</span><span class="wqi">${iNum(V,'qs.'+i,'q','Ta réponse')}<span class="unit">${q.unit||''}</span></span></div>`).join('')}</div>`;
+  if(sh==='bo'||sh==='bf'){const E=sh==='bo'?m.bo:m.bf,sec=s=>`<div class="wsec"><div class="wsh"><b>${CATS[s]}</b>${iNum(V,sh+'.s'+s,'t','Sous-total')}</div>${listHTML(V,sh+'.'+s,'am',2)}${addBtn(sh+'.'+s)}</div>`;
+    return `<div class="wbil"><div class="wcol"><h4>Actif</h4>${sec('AI')}${sec('AC')}<div class="wtot"><b>Total actif</b>${iNum(V,sh+'.tA','t','Total')}</div></div><div class="wcol"><h4>Passif</h4>${sec('CP')}${sec('DET')}<div class="wtot"><b>Total passif</b>${iNum(V,sh+'.tP','t','Total')}</div></div></div>`}
+  if(sh==='tab')return `<p class="note">Pour chaque opération : les comptes touchés et leur sens (+ augmente, − diminue), puis l’opération est-elle productive (elle modifie le résultat) et que devient le total du bilan ?</p><div class="wtabs">${d.ops.map((o,i)=>`<div class="wtab"><div class="wop"><b>${i+1}.</b> ${o.l}</div>${listHTML(V,'tab.'+i,'as',2)}${addBtn('tab.'+i)}<div class="wtq"><label>Productive ? ${iSel(V,'tab.'+i+'.p',[['','—'],['o','oui'],['n','non']],'Productive')}</label><label>Total du bilan ${iSel(V,'tab.'+i+'.t',[['','—'],['+','augmente'],['-','diminue'],['=','ne change pas']],'Total du bilan')}</label></div></div>`).join('')}</div>`;
+  if(sh==='jnl')return `<div class="wjs">${d.ops.map((o,i)=>`<div class="wjb"><div class="wop"><b>${i+1}.</b> ${o.l}</div><div class="wjh"><span>Compte</span><span>Débit</span><span>Crédit</span></div>${listHTML(V,'jnl.'+i,'j',2)}${addBtn('jnl.'+i)}</div>`).join('')}</div>`;
+  if(sh==='T')return `<p class="note">Ouvre chaque compte avec son solde de départ (actif au débit, passif au crédit), reporte les opérations, totalise et calcule le solde.</p><div class="wts">${m.keys.map(k=>`<div class="wt"><div class="wth">${accLabel(k)}</div><div class="wtc"><span>Débit</span><span>Crédit</span></div><div class="wtb"><div>${listHTML(V,'T.'+k+'.d','n',2)}${addBtn('T.'+k+'.d','+')}</div><div>${listHTML(V,'T.'+k+'.c','n',2)}${addBtn('T.'+k+'.c','+')}</div></div><div class="wtf">${iNum(V,'T.'+k+'.td','ttd','Total D')}${iNum(V,'T.'+k+'.tc','ttc','Total C')}</div><div class="wtsol"><span>Solde</span>${iNum(V,'T.'+k+'.sv','sv','')}${iSel(V,'T.'+k+'.ss',[['','—'],['D','débiteur'],['C','créditeur'],['0','soldé (0)']],'Sens du solde')}</div></div>`).join('')}</div>`;
+  if(sh==='bal')return `<div class="scroll"><table class="wbal"><tr><th>Compte</th><th>Total débit</th><th>Total crédit</th><th>Solde débiteur</th><th>Solde créditeur</th></tr>${m.keys.map(k=>`<tr><td>${accLabel(k)}</td>${['td','tc','sd','sc'].map(c=>`<td>${iNum(V,'bal.'+k+'.'+c,c,'')}</td>`).join('')}</tr>`).join('')}<tr class="wbt"><td><b>Totaux</b></td>${['td','tc','sd','sc'].map(c=>`<td>${iNum(V,'bal.T.'+c,c,'')}</td>`).join('')}</tr></table></div>`;
+  if(sh==='cr'){const sec=(side,s)=>`<div class="wsec"><div class="wsh"><b>${CRS[side][s]}</b></div>${listHTML(V,'cr.'+side+s,'am',1)}${addBtn('cr.'+side+s)}</div>`;
+    return `<div class="wbil"><div class="wcol"><h4>Charges</h4>${sec('CH','E')}${sec('CH','F')}${sec('CH','I')}<div class="wtot"><b>Total charges</b>${iNum(V,'cr.tCH','t','Total')}</div></div><div class="wcol"><h4>Produits</h4>${sec('PR','E')}${sec('PR','F')}<div class="wtot"><b>Total produits</b>${iNum(V,'cr.tPR','t','Total')}</div></div></div><div class="wres"><b>Résultat de l’exercice</b>${iSel(V,'cr.rs',[['','—'],['B','bénéfice'],['P','perte']],'Bénéfice ou perte')}${iNum(V,'cr.rv','t','Montant')}</div>`}
+  return '';
+}
+/* ---------- correction ---------- */
+function gradeSheet(d,sh,V){
+  const m=wbModel(d),G={good:0,total:0,marks:{},msgs:[]};
+  const one=(f,val,exp)=>{G.total++;const ok=near(val??0,exp)&&(val!==null||Math.abs(exp)<0.006);G.marks[f]=ok?'g':'b';if(ok)G.good++;return ok};
+  /* lignes compte + montant, cumulées par compte */
+  const group=(L,exp,label,others)=>{
+    const rs=wrows(V,L).filter(filled);const grp={};
+    rs.forEach(r=>{r.k=pickAcc(d,r.a,exp);if(r.k)(grp[r.k]=grp[r.k]||[]).push(r)});
+    let good=0;const n=Object.keys(exp).length;
+    for(const k in exp){const g=grp[k];if(g&&near(sumA(g.map(r=>r.v||0)),exp[k])){good++;g.forEach(r=>r.ok=1)}}
+    G.total+=n;G.good+=good;rs.forEach(r=>G.marks[r.f]=r.ok?'g':'b');
+    const bad=rs.filter(r=>!r.ok);
+    bad.forEach(r=>{if(!r.k)G.msgs.push(`${label} : « ${esc(r.a||'?')} » n’est pas un compte reconnu.`);else if(others&&others(r.k))G.msgs.push(`${label} : ${ACC[r.k].n} n’est pas à sa place ici.`)});
+    if(good<n||bad.length)G.msgs.push(`${label} : ${good} compte${good>1?'s':''} juste${good>1?'s':''} sur ${n}${bad.length?`, ${bad.length} ligne${bad.length>1?'s':''} fausse${bad.length>1?'s':''} ou en trop`:''}.`);
+    return {grp,rs};
+  };
+  if(sh==='qs')d.qs.forEach((q,i)=>one('qs.'+i,numv(V['qs.'+i]),q.ans));
+  if(sh==='bo'||sh==='bf'){const E=sh==='bo'?m.bo:m.bf;
+    ['AI','AC','CP','DET'].forEach(s=>{
+      let exp=E[s];
+      /* résultat reporté : on accepte « résultat » seul ou ajouté au résultat reporté */
+      if(s==='CP'&&'res' in exp&&'benrep' in exp){const rs=wrows(V,sh+'.CP').filter(filled);if(!rs.some(r=>pickAcc(d,r.a,exp)==='res')){exp={...exp};exp.benrep=r2(exp.benrep+exp.res);delete exp.res;G.total++;G.good++}}
+      group(sh+'.'+s,exp,CATS[s],k=>['AI','AC','CP','DET'].some(o=>o!==s&&k in E[o]));
+      one(sh+'.s'+s,numv(V[sh+'.s'+s]),sumA(Object.values(E[s])));
+    });
+    one(sh+'.tA',numv(V[sh+'.tA']),sumA([...Object.values(E.AI),...Object.values(E.AC)]));
+    one(sh+'.tP',numv(V[sh+'.tP']),sumA([...Object.values(E.CP),...Object.values(E.DET)]));
+  }
+  if(sh==='tab')d.ops.forEach((o,i)=>{
+    const exp={};o.e.forEach(([k,v])=>exp[k]=((v>0)===debNat(k))?'+':'-');
+    const rs=wrows(V,'tab.'+i).filter(filled);const seen=new Set();let good=0;
+    rs.forEach(r=>{const k=pickAcc(d,r.a,exp);if(k&&k in exp&&!seen.has(k)&&exp[k]===r.s){seen.add(k);good++;G.marks[r.f]='g'}else G.marks[r.f]='b'});
+    G.total+=Object.keys(exp).length;G.good+=good;
+    const prod=o.e.some(([k])=>['CH','PR'].includes(ACC[k].cat))?'o':'n';
+    const da=r2(o.e.filter(([k])=>['AI','AC'].includes(ACC[k].cat)).reduce((s,[,v])=>s+v,0));
+    const tot=da>0.004?'+':da<-0.004?'-':'=';
+    G.total+=2;const p=V['tab.'+i+'.p']===prod,t=V['tab.'+i+'.t']===tot;G.marks['tab.'+i+'.p']=p?'g':'b';G.marks['tab.'+i+'.t']=t?'g':'b';G.good+=p+t;
+    if(good<Object.keys(exp).length||rs.length>good||!p||!t)G.msgs.push(`Opération ${i+1} : à revoir${good<Object.keys(exp).length||rs.length>good?' (comptes ou sens)':''}${!p?' (productive ?)':''}${!t?' (total du bilan)':''}.`);
+  });
+  if(sh==='jnl')d.ops.forEach((o,i)=>{
+    const exp={};o.e.forEach(([k,v])=>{const key=k+(v>0?'|d':'|c');exp[key]=r2((exp[key]||0)+Math.abs(v))});
+    const expK={};o.e.forEach(([k])=>expK[k]=1);
+    const rs=wrows(V,'jnl.'+i).filter(filled);const grp={};
+    rs.forEach(r=>{const side=r.d!==null&&r.c===null?'d':r.c!==null&&r.d===null?'c':null;const k=pickAcc(d,r.a,expK);r.key=k&&side?k+'|'+side:null;r.val=side==='d'?r.d:r.c;if(r.key)(grp[r.key]=grp[r.key]||[]).push(r)});
+    let good=0;for(const key in exp){const g=grp[key];if(g&&near(sumA(g.map(r=>r.val||0)),exp[key])){good++;g.forEach(r=>r.ok=1)}}
+    G.total+=Object.keys(exp).length;G.good+=good;rs.forEach(r=>G.marks[r.f]=r.ok?'g':'b');
+    const sd=sumA(rs.map(r=>r.d||0)),sc=sumA(rs.map(r=>r.c||0));
+    if(rs.length&&!near(sd,sc))G.msgs.push(`Opération ${i+1} : écriture déséquilibrée (débit ${fmt(sd)} ≠ crédit ${fmt(sc)}).`);
+    else if(good<Object.keys(exp).length||rs.some(r=>!r.ok))G.msgs.push(`Opération ${i+1} : ${good} ligne${good>1?'s':''} juste${good>1?'s':''} sur ${Object.keys(exp).length}.`);
+  });
+  if(sh==='T')m.keys.forEach(k=>{
+    let bad=0;
+    ['d','c'].forEach(side=>{const left=m.T[k][side].slice();const rs=wrows(V,'T.'+k+'.'+side).filter(r=>r.v!==null);
+      rs.forEach(r=>{const j=left.findIndex(x=>near(r.v,x));if(j>=0){left.splice(j,1);G.marks[r.f]='g';G.good++}else{G.marks[r.f]='b';bad++}});G.total+=m.T[k][side].length;bad+=left.length});
+    const b=m.bal[k];
+    if(!one('T.'+k+'.td',numv(V['T.'+k+'.td']),b.td))bad++;
+    if(!one('T.'+k+'.tc',numv(V['T.'+k+'.tc']),b.tc))bad++;
+    G.total++;const ss=V['T.'+k+'.ss']||'',sv=numv(V['T.'+k+'.sv']);
+    const ok=b.sd?ss==='D'&&near(sv,b.sd):b.sc?ss==='C'&&near(sv,b.sc):(ss==='0'||(ss===''&&sv!==null&&near(sv,0)));
+    G.marks['T.'+k+'.sv']=G.marks['T.'+k+'.ss']=ok?'g':'b';if(ok)G.good++;else bad++;
+    if(bad)G.msgs.push(`${ACC[k].n} : à revoir.`);
+  });
+  if(sh==='bal'){m.keys.forEach(k=>['td','tc','sd','sc'].forEach(c=>one('bal.'+k+'.'+c,numv(V['bal.'+k+'.'+c]),m.bal[k][c])));
+    ['td','tc','sd','sc'].forEach(c=>one('bal.T.'+c,numv(V['bal.T.'+c]),sumA(m.keys.map(k=>m.bal[k][c]))));
+    const t=sumA(m.keys.map(k=>m.bal[k].td));G.msgs.push(`Contrôle : total débit = total crédit = ${fmt(t)} ; total des soldes débiteurs = total des soldes créditeurs.`)}
+  if(sh==='cr'){
+    [['CH','E'],['CH','F'],['CH','I'],['PR','E'],['PR','F']].forEach(([side,s])=>group('cr.'+side+s,m.crE[side][s],CRS[side][s],k=>Object.keys(m.crE).some(sd=>Object.keys(m.crE[sd]).some(o=>(sd!==side||o!==s)&&k in m.crE[sd][o]))));
+    one('cr.tCH',numv(V['cr.tCH']),m.totCH);one('cr.tPR',numv(V['cr.tPR']),m.totPR);
+    G.total++;const rs=V['cr.rs']||'',rv=numv(V['cr.rv']),R=m.resultat;
+    const ok=near(Math.abs(rv??NaN),Math.abs(R))&&(R>0?rs==='B':R<0?rs==='P':true);G.marks['cr.rs']=G.marks['cr.rv']=ok?'g':'b';if(ok)G.good++;
+    if(!ok)G.msgs.push('Résultat : à revoir (produits − charges ; bénéfice si positif, perte si négatif).');
+  }
+  G.ok=G.good===G.total&&!Object.values(G.marks).includes('b');
+  return G;
+}
+/* ---------- solution ---------- */
+const am=v=>fmt(v);
+function solutionHTML(d,sh){
+  const m=wbModel(d);
+  const lines=o=>Object.entries(o).map(([k,v])=>`<tr><td>${accLabel(k)}</td><td class="r">${am(v)}</td></tr>`).join('');
+  const twoCol=(Lh,L,Rh,R,lt,rt)=>`<div class="wbil wsol"><div class="wcol"><h4>${Lh}</h4>${L}<div class="wtot"><b>Total</b><span>${am(lt)}</span></div></div><div class="wcol"><h4>${Rh}</h4>${R}<div class="wtot"><b>Total</b><span>${am(rt)}</span></div></div></div>`;
+  const secT=(t,o)=>`<div class="wsec"><div class="wsh"><b>${t}</b><span>${am(sumA(Object.values(o)))}</span></div><table class="wst">${lines(o)}</table></div>`;
+  if(sh==='qs')return d.qs.map(q=>`<p><b>${q.q}</b><br>${fmt(q.ans)} ${q.unit||''}. ${q.sol||''}</p>`).join('');
+  if(sh==='bo'||sh==='bf'){const E=sh==='bo'?m.bo:m.bf;return twoCol('Actif',secT(CATS.AI,E.AI)+secT(CATS.AC,E.AC),'Passif',secT(CATS.CP,E.CP)+secT(CATS.DET,E.DET),sumA([...Object.values(E.AI),...Object.values(E.AC)]),sumA([...Object.values(E.CP),...Object.values(E.DET)]))+(sh==='bf'&&'res' in E.CP?`<p class="note">Résultat de l’exercice : ${am(E.CP.res)} € (${E.CP.res>=0?'bénéfice':'perte'}), repris dans les capitaux propres.</p>`:'')}
+  if(sh==='tab')return `<div class="scroll"><table><tr><th>Op.</th><th>Comptes touchés</th><th>Productive</th><th>Total du bilan</th></tr>${d.ops.map((o,i)=>{const prod=o.e.some(([k])=>['CH','PR'].includes(ACC[k].cat));const da=r2(o.e.filter(([k])=>['AI','AC'].includes(ACC[k].cat)).reduce((s,[,v])=>s+v,0));return `<tr><td>${i+1}</td><td>${o.e.map(([k,v])=>`${ACC[k].n} ${((v>0)===debNat(k))?'+':'−'}`).join(' · ')}</td><td>${prod?'oui':'non'}</td><td>${da>0.004?'augmente':da<-0.004?'diminue':'ne change pas'}</td></tr>`}).join('')}</table></div>`;
+  if(sh==='jnl')return `<div class="scroll"><table><tr><th>Op.</th><th>Compte</th><th class="r">Débit</th><th class="r">Crédit</th></tr>${d.ops.map((o,i)=>o.e.slice().sort((a,b)=>b[1]-a[1]).map(([k,v],j)=>`<tr${j?'':' class="wsep"'}><td>${j?'':i+1}</td><td>${v<0?'&nbsp;&nbsp;&nbsp;à ':''}${accLabel(k)}</td><td class="r">${v>0?am(v):''}</td><td class="r">${v<0?am(-v):''}</td></tr>`).join('')).join('')}</table></div>`;
+  if(sh==='T')return `<div class="wts">${m.keys.map(k=>{const b=m.bal[k],n=Math.max(m.T[k].d.length,m.T[k].c.length);let rows='';for(let i=0;i<n;i++)rows+=`<tr><td class="r">${m.T[k].d[i]!==undefined?am(m.T[k].d[i]):''}</td><td class="r">${m.T[k].c[i]!==undefined?am(m.T[k].c[i]):''}</td></tr>`;return `<div class="wt"><div class="wth">${accLabel(k)}</div><table class="wtt"><tr><th>Débit</th><th>Crédit</th></tr>${rows}<tr class="wbt"><td class="r">${am(b.td)}</td><td class="r">${am(b.tc)}</td></tr></table><div class="note">Solde ${b.sd?'débiteur '+am(b.sd):b.sc?'créditeur '+am(b.sc):'nul (compte soldé)'}</div></div>`}).join('')}</div>`;
+  if(sh==='bal')return `<div class="scroll"><table><tr><th>Compte</th><th class="r">Total D</th><th class="r">Total C</th><th class="r">Solde D</th><th class="r">Solde C</th></tr>${m.keys.map(k=>`<tr><td>${accLabel(k)}</td>${['td','tc','sd','sc'].map(c=>`<td class="r">${m.bal[k][c]?am(m.bal[k][c]):''}</td>`).join('')}</tr>`).join('')}<tr class="wbt"><td><b>Totaux</b></td>${['td','tc','sd','sc'].map(c=>`<td class="r"><b>${am(sumA(m.keys.map(k=>m.bal[k][c])))}</b></td>`).join('')}</tr></table></div>`;
+  if(sh==='cr'){const R=m.resultat;return twoCol('Charges',['E','F','I'].filter(s=>Object.keys(m.crE.CH[s]).length).map(s=>secT(CRS.CH[s],m.crE.CH[s])).join(''),'Produits',['E','F'].filter(s=>Object.keys(m.crE.PR[s]).length).map(s=>secT(CRS.PR[s],m.crE.PR[s])).join(''),m.totCH,m.totPR)+`<p><b>${R>=0?'Bénéfice':'Perte'} de l’exercice : ${am(Math.abs(R))} €</b> (produits ${am(m.totPR)} − charges ${am(m.totCH)}).</p>`}
+  return '';
+}
+/* ---------- écrans ---------- */
+const wbState=id=>S.wb[id]||(S.wb[id]={v:{},r:{}});
+function wbPct(d){const sh=wbSheets(d),st=S.wb[d.id];if(!st)return 0;return Math.round(sh.reduce((s,[k])=>s+(st.r[k]||0),0)/sh.length)}
+function renderAteliers(){
+  const zone=$('zone');const co=C[cur.c];
+  if(!cur.wb){
+    const byCh={};DOSS.forEach(d=>(byCh[d.ch]=byCh[d.ch]||[]).push(d));
+    zone.innerHTML=`<p class="note">Chaque dossier se remplit feuille par feuille, comme dans un tableur : Entrée ou les flèches pour descendre, Tab pour avancer. Ton travail est sauvegardé automatiquement.</p>${Object.keys(byCh).map(ch=>`<div class="sec"><h3>${co.chapters[ch].title}</h3><div class="wgrid">${byCh[ch].map(d=>{const p=wbPct(d),sh=wbSheets(d);return `<button class="wcard" data-wbo="${d.id}"><b>${d.t}</b><span class="note">${d.src}</span><span class="wchips">${sh.map(([k,l])=>{const r=(S.wb[d.id]||{r:{}}).r[k];return `<i class="${r===100?'ok':r?'mid':''}" title="${l}${r!==undefined?' : '+r+' %':''}">${l}</i>`}).join('')}</span><span class="sbar" style="--cc:var(--c)"><i style="width:${p}%"></i></span></button>`}).join('')}</div></div>`).join('')}<p class="note">Lot 2 à venir : les dossiers avec TVA (Greniers de Manon, ProSystem, EVENTS).</p>`;
+    return;
+  }
+  const d=DOSS.find(x=>x.id===cur.wb.id);const sh=wbSheets(d);if(!sh.some(([k])=>k===cur.wb.sh))cur.wb.sh=sh[0][0];
+  const st=wbState(d.id),V=st.v[cur.wb.sh]||{};
+  $('sheet').innerHTML=`<div class="head"><div><h2>${d.t}</h2><div class="src">Atelier · ${d.src}</div></div><button class="btn ghost" data-wbback="1">Tous les ateliers</button></div>
+  <details class="wintro" open><summary>Énoncé</summary><div class="txt">${d.intro}</div></details>
+  <div class="modes wmodes" role="tablist">${sh.map(([k,l])=>{const r=st.r[k];return `<button class="mode" role="tab" aria-selected="${k===cur.wb.sh}" data-ws="${k}">${l}${r!==undefined?` <small>${r} %</small>`:''}</button>`}).join('')}</div>
+  <div id="zone"><div id="wbz" class="wbz">${sheetHTML(d,cur.wb.sh,V)}</div><div class="row wbtn"><button class="btn" id="wbgo">Corriger la feuille</button><button class="btn ghost" id="wbsol">Voir la solution</button><button class="btn ghost" id="wbclr">Effacer la feuille</button></div><div id="wbfb" aria-live="polite"></div></div>`;
+  if(!$('acclist'))document.body.insertAdjacentHTML('beforeend',`<datalist id="acclist">${Object.keys(ACC).map(k=>`<option value="${accLabel(k)}">`).join('')}</datalist>`);
+  document.querySelector('.wrap').classList.add('solo');
+}
+function wbCollect(){const V={};document.querySelectorAll('#wbz [data-f]').forEach(i=>{if(i.value!=='')V[i.dataset.f]=i.value});document.querySelectorAll('#wbz .wl').forEach(l=>V[l.dataset.l+'#n']=String(l.children.length));return V}
+let wbT=null;
+function wbSave(){if(!cur.wb)return;const st=wbState(cur.wb.id);st.v[cur.wb.sh]=wbCollect();save()}
+function wbGrade(){
+  const d=DOSS.find(x=>x.id===cur.wb.id);wbSave();const V=wbState(d.id).v[cur.wb.sh];
+  const G=gradeSheet(d,cur.wb.sh,V);
+  document.querySelectorAll('#wbz .g,#wbz .b').forEach(e=>e.classList.remove('g','b'));
+  for(const f in G.marks){const el=document.querySelector(`#wbz [data-f="${f}"]`);if(el)el.classList.add(G.marks[f]);else document.querySelectorAll(`#wbz [data-f^="${f}."]`).forEach(x=>x.classList.add(G.marks[f]))}
+  const pct=G.total?Math.round(100*G.good/G.total):0;const st=wbState(d.id);st.r[cur.wb.sh]=Math.max(st.r[cur.wb.sh]||0,G.ok?100:Math.min(pct,99));save();
+  const sm=document.querySelector(`[data-ws="${cur.wb.sh}"]`);if(sm)sm.innerHTML=sm.textContent.replace(/\s*\d+ %$/,'')+` <small>${st.r[cur.wb.sh]} %</small>`;
+  $('wbfb').innerHTML=`<div class="fb"><b class="${G.ok?'ok':'ko'}">${G.ok?'Feuille juste. Passe à la suivante.':`${G.good} case${G.good>1?'s':''} juste${G.good>1?'s':''} sur ${G.total} (${pct} %).`}</b>${G.msgs.length?`<ul class="jres">${G.msgs.slice(0,12).map(x=>`<li>${x}</li>`).join('')}${G.msgs.length>12?`<li>… et ${G.msgs.length-12} autres remarques.</li>`:''}</ul>`:''}<p class="note">Vert = juste, rouge = faux ou en trop. Corrige les cases rouges puis recorrige.</p></div>`;
+}
+/* événements propres aux ateliers, appelés depuis le gestionnaire général */
+function wbClick(b){
+  if(b.dataset.wbo){cur.wb={id:b.dataset.wbo,sh:null};renderTool();window.scrollTo({top:0});return true}
+  if(b.dataset.wbback){cur.wb=null;render();return true}
+  if(b.dataset.ws){wbSave();cur.wb.sh=b.dataset.ws;renderTool();return true}
+  if(b.dataset.addrow){const l=document.querySelector(`#wbz .wl[data-l="${b.dataset.addrow}"]`);l.insertAdjacentHTML('beforeend',rowHTML(l.dataset.k,l.dataset.l+'.'+l.children.length,{}));l.lastElementChild.querySelector('input,select').focus();wbSave();return true}
+  if(b.id==='wbgo'){wbGrade();return true}
+  if(b.id==='wbsol'){const d=DOSS.find(x=>x.id===cur.wb.id);$('wbfb').innerHTML=`<div class="fb"><b>Solution</b>${solutionHTML(d,cur.wb.sh)}</div>`;$('wbfb').scrollIntoView({block:'nearest'});return true}
+  if(b.id==='wbclr'){if(b.dataset.sure){const st=wbState(cur.wb.id);delete st.v[cur.wb.sh];save();renderTool()}else{b.dataset.sure=1;b.textContent='Confirmer : tout effacer ?'}return true}
+  return false;
+}
+document.addEventListener('input',ev=>{if(ev.target.closest&&ev.target.closest('#wbz')){clearTimeout(wbT);wbT=setTimeout(wbSave,400);ev.target.classList.remove('g','b')}});
+document.addEventListener('change',ev=>{if(ev.target.closest&&ev.target.closest('#wbz'))wbSave()});
+document.addEventListener('focusout',ev=>{const t=ev.target;if(t.classList&&t.classList.contains('wn')&&t.closest('#wbz')&&t.value.trim()){const x=parseNum(t.value);if(x!==null)t.value=fmt(x)}});
+/* navigation façon tableur : Entrée / ↓ = case suivante de la même colonne, ↑ = précédente */
+document.addEventListener('keydown',ev=>{
+  const t=ev.target;if(!t.closest||!t.closest('#wbz')||t.tagName!=='INPUT')return;
+  if(!['Enter','ArrowDown','ArrowUp'].includes(ev.key))return;
+  if(t.classList.contains('wa')&&ev.key!=='Enter')return; /* laisse les flèches à la liste de comptes */
+  /* Entrée sur la dernière ligne d'une liste : ajoute une ligne, comme un tableur */
+  if(ev.key==='Enter'){const row=t.closest('.wr'),l=row&&row.parentElement;if(l&&l.classList.contains('wl')&&row===l.lastElementChild&&(t.value.trim()||[...row.querySelectorAll('input')].some(x=>x.value.trim()))){
+    ev.preventDefault();const idx=[...row.querySelectorAll('input,select')].indexOf(t);l.insertAdjacentHTML('beforeend',rowHTML(l.dataset.k,l.dataset.l+'.'+l.children.length,{}));const nf=l.lastElementChild.querySelectorAll('input,select')[t.classList.contains('wn')&&l.dataset.k!=='n'?idx:0];(nf||l.lastElementChild.querySelector('input')).focus();wbSave();return}}
+  const all=[...document.querySelectorAll('#wbz input')],i=all.indexOf(t),c=t.dataset.c;
+  const up=ev.key==='ArrowUp';let n=null;
+  if(up){for(let j=i-1;j>=0;j--)if(all[j].dataset.c===c){n=all[j];break}}
+  else{for(let j=i+1;j<all.length;j++)if(all[j].dataset.c===c){n=all[j];break}if(!n&&ev.key==='Enter')n=all[i+1]}
+  if(n){ev.preventDefault();n.focus();n.select&&n.select()}
+});
+
+
 /* ---------- events ---------- */
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button,[data-know],#fc');if(!b)return;
+  if(wbClick(b))return;
   if(b.dataset.today){cur.view='today';if(location.hash!=='#aujourdhui')history.replaceState(null,'','#aujourdhui');render();window.scrollTo({top:0});return}
   if(b.dataset.rv){startReview(b.dataset.rv);return}
   if(b.dataset.err){startReview('one',b.dataset.err);return}
@@ -1258,7 +1700,7 @@ document.addEventListener('click',ev=>{
     answerQ(ok,q.kind==='flash'?`<big>${q.b}</big>${q.x?' · '+q.x:''}`:(q.t==='open'?'Correction ci-dessus.':''));if(q.kind==='flash')$('fc').classList.add('back');return}
   if(b.dataset.c!==undefined){cur={c:+b.dataset.c,ch:0,mode:'fiche',tool:null};location.hash=C[cur.c].id;render();return}
   if(b.dataset.ch!==undefined){cur.ch=+b.dataset.ch;cur.tool=null;cur.mode='fiche';render();$('sheet').scrollIntoView({block:'nearest'});return}
-  if(b.dataset.t){cur.tool=b.dataset.t;render();return}
+  if(b.dataset.t){cur.tool=b.dataset.t;if(cur.tool==='wb')cur.wb=null;render();return}
   if(b.dataset.m){cur.mode=b.dataset.m;render();return}
   if(b.dataset.go!==undefined){run.i=+b.dataset.go;drawEx();return}
   if(b.id==='go'){correct();return}
