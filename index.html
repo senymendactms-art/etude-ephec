@@ -330,7 +330,12 @@ h1,h2,.head h2,.cover h3,.fiche h3,.score,.meter b,.go big,.res big{font-family:
 .btn.ghost{background:var(--sheet);color:var(--bic);box-shadow:3px 3px 0 var(--ink)}
 .tabs,.modes{background:transparent;border-radius:0;padding:0;gap:4px}
 .tab,.mode{border-radius:0}
-.tab[aria-selected=true],.mode[aria-selected=true]{background:linear-gradient(transparent 55%,var(--fluo) 55%);color:var(--ink);box-shadow:none;font-weight:600}
+.tab[aria-selected=true]{background:linear-gradient(transparent 55%,var(--fluo) 55%);color:var(--ink);box-shadow:none;font-weight:600}
+/* Fiche / Exercices / Quiz : vrais boutons encrés, bien visibles (Seny ne les voyait pas) */
+.modes{gap:10px;margin:4px 0 8px}
+.mode{min-height:48px;padding:10px 22px;font-size:17px;font-weight:600;color:var(--bic);background:var(--sheet);border:2px solid var(--ink);border-radius:10px 16px 10px 14px;box-shadow:3px 3px 0 var(--ink)}
+.mode:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+.mode[aria-selected=true]{background:var(--bic);color:light-dark(#fff,#111);box-shadow:1px 1px 0 var(--ink);transform:translate(2px,2px)}
 .ch.on{background:linear-gradient(transparent 50%,color-mix(in srgb,var(--fluo) 75%,transparent) 50%)}
 .mbar{height:10px;border-radius:2px;background:transparent;border:1.5px solid var(--ink)}
 .mbar i{background:var(--bic);border-radius:0}
@@ -340,7 +345,7 @@ h1,h2,.head h2,.cover h3,.fiche h3,.score,.meter b,.go big,.res big{font-family:
 </style>
 </head>
 <body>
-<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC <small class="ver">v29/11 21h58</small></span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
+<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC <small class="ver">v29/11 22h07</small></span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
 <header class="hero">
   <div><h1 id="htitle">Compta &amp; TVA</h1><p id="sub">Tout vient de tes cours.</p></div>
   <div class="meter"><b id="mpct">0 %</b><span id="mlab">des exercices réussis</span><div class="mbar"><i id="mbar"></i></div></div>
