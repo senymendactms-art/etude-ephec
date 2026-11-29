@@ -34,6 +34,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
 .navin{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px);min-height:52px;display:flex;align-items:center;gap:20px}
 .brand{font-weight:600;font-size:15px;white-space:nowrap}
+.ver{font-weight:400;font-size:11px;color:var(--soft)}
 .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-left:auto;background:var(--tint);border-radius:980px;padding:3px}
 .tab{flex:none;border:0;background:none;border-radius:980px;padding:6px 14px;min-height:36px;font-size:14px;font-weight:500;color:var(--soft);display:flex;gap:6px;align-items:center;transition:background .2s,color .2s}
 .tab span{font-size:12px;opacity:.8}
@@ -292,10 +293,13 @@ button.lrow:hover{background:color-mix(in srgb,var(--cc) 10%,var(--tint))}
 .wsh b{font-size:14px}
 .wsh span,.wtot span{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .wl{display:grid;gap:5px}
-.wr.am{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:6px}
-.wr.as{display:grid;grid-template-columns:minmax(0,1fr) 78px 92px;gap:6px}
-@media(max-width:420px){.wr.as{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wr.as .wa{grid-column:1/-1}}
-.wr.j,.wjh{display:grid;grid-template-columns:minmax(0,1fr) 120px 120px;gap:6px}
+.wr.am{display:grid;grid-template-columns:minmax(0,1fr) 130px 26px;gap:6px}
+.wr.n{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:3px}
+.wdel{border:0;background:none;color:var(--soft);font-size:18px;line-height:1;padding:0;min-height:32px;border-radius:8px}
+.wdel:hover{color:var(--ko);background:color-mix(in srgb,var(--ko) 10%,transparent)}
+.wr.as{display:grid;grid-template-columns:minmax(0,1fr) 78px 92px 26px;gap:6px}
+@media(max-width:420px){.wr.as{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 26px}.wr.as .wa{grid-column:1/-1}}
+.wr.j,.wjh{display:grid;grid-template-columns:minmax(0,1fr) 120px 120px 26px;gap:6px}
 .wjh span{font-size:12px;color:var(--soft);padding-left:4px}
 .wtot{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;align-items:center;border-top:2px solid var(--line);padding-top:10px}
 .wadd{justify-self:start;border:0;background:none;color:var(--c);font-size:14px;font-weight:500;padding:4px 2px;min-height:32px}
@@ -332,11 +336,11 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .wtt th{text-align:center}
 .wtt td:first-child,.wtt th:first-child{border-right:2px solid var(--ink)}
 tr.wsep td{border-top:2px solid var(--line)}
-@media(max-width:700px){.wbil{grid-template-columns:minmax(0,1fr)}.wr.j,.wjh{grid-template-columns:minmax(0,1fr) 90px 90px}.wr.am,.wsh,.wtot{grid-template-columns:minmax(0,1fr) 110px}.wres,.wq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wres b,.wq>span:first-child{grid-column:1/-1}.wtabs,.wjs,.wts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.wbil{grid-template-columns:minmax(0,1fr)}.wr.j,.wjh{grid-template-columns:minmax(0,1fr) 84px 84px 22px}.wr.am{grid-template-columns:minmax(0,1fr) 110px 22px}.wsh,.wtot{grid-template-columns:minmax(0,1fr) 110px}.wres,.wq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wres b,.wq>span:first-child{grid-column:1/-1}.wtabs,.wjs,.wts{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC</span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
+<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC <small class="ver">__VERSION__</small></span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
 <header class="hero">
   <div><h1 id="htitle">Compta &amp; TVA</h1><p id="sub">Tout vient de tes cours.</p></div>
   <div class="meter"><b id="mpct">0 %</b><span id="mlab">des exercices réussis</span><div class="mbar"><i id="mbar"></i></div></div>

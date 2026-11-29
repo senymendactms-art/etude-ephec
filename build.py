@@ -137,6 +137,8 @@ d += "\nconst C=[COMPTA,MATHS,NL,EN];\n"
 t = open(os.path.join(ROOT,'src','template.html'),encoding='utf-8').read()
 out = t.replace('__DATA__', d)
 out = out.replace('__ATELIERS__', open(os.path.join(ROOT,'src','ateliers-moteur.js'),encoding='utf-8').read())
+import datetime
+out = out.replace('__VERSION__', 'v'+datetime.datetime.now(__import__('zoneinfo').ZoneInfo('Europe/Brussels')).strftime('%d/%m %Hh%M'))
 open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(out)
 # extract script for syntax check
 s = out.split('<script>')[-1].split('</script>')[0]

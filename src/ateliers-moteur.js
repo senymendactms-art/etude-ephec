@@ -30,11 +30,12 @@ const iAcc=(V,f)=>`<input class="wa" data-f="${f}" data-c="a" list="acclist" val
 const numDisp=(V,f)=>{const x=V[f];if(x===undefined||x==='')return '';const n=parseNum(x);return n===null?vEsc(V,f):fmt(n)};
 const iNum=(V,f,c,ph)=>`<input class="wn" data-f="${f}" data-c="${c||'n'}" inputmode="decimal" value="${numDisp(V,f)}" placeholder="${ph||''}" autocomplete="off" aria-label="${ph||'Montant'}">`;
 const iSel=(V,f,opts,lab)=>`<select class="ws" data-f="${f}" aria-label="${lab||''}">${opts.map(([v,l])=>`<option value="${v}"${(V[f]||'')===v?' selected':''}>${l}</option>`).join('')}</select>`;
+const DEL='<button class="wdel" type="button" data-delrow="1" aria-label="Supprimer la ligne" title="Supprimer la ligne">×</button>';
 function rowHTML(kind,f,V){
-  if(kind==='am')return `<div class="wr am">${iAcc(V,f+'.a')}${iNum(V,f+'.v','v','Montant')}</div>`;
-  if(kind==='as')return `<div class="wr as">${iAcc(V,f+'.a')}${iSel(V,f+'.s',[['','+ / −'],['+','+'],['-','−']],'Augmente ou diminue')}${iSel(V,f+'.dc',[['','D / C'],['D','débit'],['C','crédit']],'Débit ou crédit')}</div>`;
-  if(kind==='j')return `<div class="wr j">${iAcc(V,f+'.a')}${iNum(V,f+'.d','d','Débit')}${iNum(V,f+'.c','c','Crédit')}</div>`;
-  return `<div class="wr n">${iNum(V,f+'.v',f.endsWith('.d')||/\.d\.\d+$/.test(f)?'td':'tc','')}</div>`;
+  if(kind==='am')return `<div class="wr am">${iAcc(V,f+'.a')}${iNum(V,f+'.v','v','Montant')}${DEL}</div>`;
+  if(kind==='as')return `<div class="wr as">${iAcc(V,f+'.a')}${iSel(V,f+'.s',[['','+ / −'],['+','+'],['-','−']],'Augmente ou diminue')}${iSel(V,f+'.dc',[['','D / C'],['D','débit'],['C','crédit']],'Débit ou crédit')}${DEL}</div>`;
+  if(kind==='j')return `<div class="wr j">${iAcc(V,f+'.a')}${iNum(V,f+'.d','d','Débit')}${iNum(V,f+'.c','c','Crédit')}${DEL}</div>`;
+  return `<div class="wr n">${iNum(V,f+'.v',f.endsWith('.d')||/\.d\.\d+$/.test(f)?'td':'tc','')}${DEL}</div>`;
 }
 function listHTML(V,L,kind,def){const n=Math.max(def,+(V[L+'#n']||0));let h='';for(let i=0;i<n;i++)h+=rowHTML(kind,L+'.'+i,V);return `<div class="wl" data-l="${L}" data-k="${kind}">${h}</div>`}
 const addBtn=(L,txt)=>`<button class="wadd" data-addrow="${L}" type="button">${txt||'+ ligne'}</button>`;
@@ -190,6 +191,10 @@ function wbClick(b){
   if(b.dataset.wbback){cur.wb=null;render();return true}
   if(b.dataset.ws){wbSave();cur.wb.sh=b.dataset.ws;renderTool();return true}
   if(b.dataset.addrow){const l=document.querySelector(`#wbz .wl[data-l="${b.dataset.addrow}"]`);l.insertAdjacentHTML('beforeend',rowHTML(l.dataset.k,l.dataset.l+'.'+l.children.length,{}));l.lastElementChild.querySelector('input,select').focus();wbSave();return true}
+  if(b.dataset.delrow){const row=b.closest('.wr'),l=row.parentElement;
+    if(l.children.length<=1)row.querySelectorAll('input,select').forEach(x=>{x.value='';x.classList.remove('g','b')});
+    else{row.remove();[...l.children].forEach((r,i)=>r.querySelectorAll('[data-f]').forEach(x=>{x.dataset.f=l.dataset.l+'.'+i+x.dataset.f.slice(x.dataset.f.indexOf('.',l.dataset.l.length+1))}))}
+    wbSave();return true}
   if(b.id==='wbgo'){wbGrade();return true}
   if(b.id==='wbsol'){const d=DOSS.find(x=>x.id===cur.wb.id);$('wbfb').innerHTML=`<div class="fb"><b>Solution</b>${solutionHTML(d,cur.wb.sh)}</div>`;$('wbfb').scrollIntoView({block:'nearest'});return true}
   if(b.id==='wbclr'){if(b.dataset.sure){const st=wbState(cur.wb.id);delete st.v[cur.wb.sh];save();renderTool()}else{b.dataset.sure=1;b.textContent='Confirmer : tout effacer ?'}return true}
