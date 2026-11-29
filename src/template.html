@@ -265,6 +265,15 @@ button.lrow:hover{background:color-mix(in srgb,var(--cc) 10%,var(--tint))}
 @media(max-width:600px){.jhead{display:none}.jr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:8px;border-bottom:1px solid var(--line)}.jr .jd,.jr .jc{grid-column:auto}}
 
 /* ---------- ateliers façon tableur ---------- */
+:root{--deb:light-dark(#0a6cd6,#5ab0ff);--cre:light-dark(#c2410c,#ff9f5a)}
+.wbz input[data-c="d"],.wbz input[data-c="td"],.wbz input[data-c="ttd"],.wbz input[data-c="sd"]{background:color-mix(in srgb,var(--deb) 7%,var(--sheet));border-color:color-mix(in srgb,var(--deb) 35%,var(--line))}
+.wbz input[data-c="c"],.wbz input[data-c="tc"],.wbz input[data-c="ttc"],.wbz input[data-c="sc"]{background:color-mix(in srgb,var(--cre) 7%,var(--sheet));border-color:color-mix(in srgb,var(--cre) 35%,var(--line))}
+.wbz .ws[data-f$=".dc"]{font-weight:600}
+.dh,.ch2{font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.dh{color:var(--deb)}.ch2{color:var(--cre)}
+.waide{background:var(--tint);border-radius:14px;padding:10px 16px;border:0;margin:0}
+.waide table{margin:6px 0;font-size:14px}
+.waide td,.waide th{padding:5px 10px}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .wcard{border:0;text-align:left;background:var(--tint);border-radius:18px;padding:16px;display:grid;gap:8px;min-height:44px}
 .wcard:hover{background:var(--cs)}

@@ -265,6 +265,15 @@ button.lrow:hover{background:color-mix(in srgb,var(--cc) 10%,var(--tint))}
 @media(max-width:600px){.jhead{display:none}.jr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-bottom:8px;border-bottom:1px solid var(--line)}.jr .jd,.jr .jc{grid-column:auto}}
 
 /* ---------- ateliers façon tableur ---------- */
+:root{--deb:light-dark(#0a6cd6,#5ab0ff);--cre:light-dark(#c2410c,#ff9f5a)}
+.wbz input[data-c="d"],.wbz input[data-c="td"],.wbz input[data-c="ttd"],.wbz input[data-c="sd"]{background:color-mix(in srgb,var(--deb) 7%,var(--sheet));border-color:color-mix(in srgb,var(--deb) 35%,var(--line))}
+.wbz input[data-c="c"],.wbz input[data-c="tc"],.wbz input[data-c="ttc"],.wbz input[data-c="sc"]{background:color-mix(in srgb,var(--cre) 7%,var(--sheet));border-color:color-mix(in srgb,var(--cre) 35%,var(--line))}
+.wbz .ws[data-f$=".dc"]{font-weight:600}
+.dh,.ch2{font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.dh{color:var(--deb)}.ch2{color:var(--cre)}
+.waide{background:var(--tint);border-radius:14px;padding:10px 16px;border:0;margin:0}
+.waide table{margin:6px 0;font-size:14px}
+.waide td,.waide th{padding:5px 10px}
 .wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
 .wcard{border:0;text-align:left;background:var(--tint);border-radius:18px;padding:16px;display:grid;gap:8px;min-height:44px}
 .wcard:hover{background:var(--cs)}
@@ -340,7 +349,7 @@ tr.wsep td{border-top:2px solid var(--line)}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC <small class="ver">v29/11 01h20</small></span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
+<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC <small class="ver">v29/11 01h32</small></span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
 <header class="hero">
   <div><h1 id="htitle">Compta &amp; TVA</h1><p id="sub">Tout vient de tes cours.</p></div>
   <div class="meter"><b id="mpct">0 %</b><span id="mlab">des exercices réussis</span><div class="mbar"><i id="mbar"></i></div></div>
@@ -1523,15 +1532,17 @@ function wbSheets(d){
   return s;
 }
 /* ---------- rendu des feuilles ---------- */
+const AIDE=`<details class="waide"><summary>Rappel : quand mettre au <span class="dh">débit</span> ou au <span class="ch2">crédit</span> ?</summary><table><tr><th>Type de compte</th><th>Augmente au</th><th>Diminue au</th><th>Solde normal</th></tr><tr><td>Actif (immeuble, CCB, caisse, clients…)</td><td class="dh">débit</td><td class="ch2">crédit</td><td class="dh">débiteur</td></tr><tr><td>Passif (capital, dettes, fournisseurs…)</td><td class="ch2">crédit</td><td class="dh">débit</td><td class="ch2">créditeur</td></tr><tr><td>Charges (achats, SBD, intérêts…)</td><td class="dh">débit</td><td></td><td class="dh">débiteur</td></tr><tr><td>Produits (ventes…)</td><td class="ch2">crédit</td><td></td><td class="ch2">créditeur</td></tr></table><p class="note">Dans chaque écriture : total des débits = total des crédits.</p></details>`;
 function sheetHTML(d,sh,V){
-  const m=wbModel(d);
+  const m=wbModel(d);const h=sheetHTML0(d,sh,V,m);return ['tab','jnl','T','bal'].includes(sh)?AIDE+h:h}
+function sheetHTML0(d,sh,V,m){
   if(sh==='qs')return `<div class="wqs">${d.qs.map((q,i)=>`<div class="wq"><span>${q.q}</span><span class="wqi">${iNum(V,'qs.'+i,'q','Ta réponse')}<span class="unit">${q.unit||''}</span></span></div>`).join('')}</div>`;
   if(sh==='bo'||sh==='bf'){const E=sh==='bo'?m.bo:m.bf,sec=s=>`<div class="wsec"><div class="wsh"><b>${CATS[s]}</b>${iNum(V,sh+'.s'+s,'t','Sous-total')}</div>${listHTML(V,sh+'.'+s,'am',2)}${addBtn(sh+'.'+s)}</div>`;
     return `<div class="wbil"><div class="wcol"><h4>Actif</h4>${sec('AI')}${sec('AC')}<div class="wtot"><b>Total actif</b>${iNum(V,sh+'.tA','t','Total')}</div></div><div class="wcol"><h4>Passif</h4>${sec('CP')}${sec('DET')}<div class="wtot"><b>Total passif</b>${iNum(V,sh+'.tP','t','Total')}</div></div></div>`}
   if(sh==='tab')return `<p class="note">Pour chaque opération : les comptes touchés, s’ils augmentent (+) ou diminuent (−), et s’ils sont mouvementés au débit ou au crédit. Puis : l’opération est-elle productive (elle modifie le résultat) et que devient le total du bilan ?</p><div class="wtabs">${d.ops.map((o,i)=>`<div class="wtab"><div class="wop"><b>${i+1}.</b> ${o.l}</div>${listHTML(V,'tab.'+i,'as',2)}${addBtn('tab.'+i)}<div class="wtq"><label>Productive ? ${iSel(V,'tab.'+i+'.p',[['','—'],['o','oui'],['n','non']],'Productive')}</label><label>Total du bilan ${iSel(V,'tab.'+i+'.t',[['','—'],['+','augmente'],['-','diminue'],['=','ne change pas']],'Total du bilan')}</label></div></div>`).join('')}</div>`;
-  if(sh==='jnl')return `<div class="wjs">${d.ops.map((o,i)=>`<div class="wjb"><div class="wop"><b>${i+1}.</b> ${o.l}</div><div class="wjh"><span>Compte</span><span>Débit</span><span>Crédit</span></div>${listHTML(V,'jnl.'+i,'j',2)}${addBtn('jnl.'+i)}</div>`).join('')}</div>`;
-  if(sh==='T')return `<p class="note">Ouvre chaque compte avec son solde de départ (actif au débit, passif au crédit), reporte les opérations, totalise et calcule le solde.</p><div class="wts">${m.keys.map(k=>`<div class="wt"><div class="wth">${accLabel(k)}</div><div class="wtc"><span>Débit</span><span>Crédit</span></div><div class="wtb"><div>${listHTML(V,'T.'+k+'.d','n',2)}${addBtn('T.'+k+'.d','+')}</div><div>${listHTML(V,'T.'+k+'.c','n',2)}${addBtn('T.'+k+'.c','+')}</div></div><div class="wtf">${iNum(V,'T.'+k+'.td','ttd','Total D')}${iNum(V,'T.'+k+'.tc','ttc','Total C')}</div><div class="wtsol"><span>Solde</span>${iNum(V,'T.'+k+'.sv','sv','')}${iSel(V,'T.'+k+'.ss',[['','—'],['D','débiteur'],['C','créditeur'],['0','soldé (0)']],'Sens du solde')}</div></div>`).join('')}</div>`;
-  if(sh==='bal')return `<div class="scroll"><table class="wbal"><tr><th>Compte</th><th>Total débit</th><th>Total crédit</th><th>Solde débiteur</th><th>Solde créditeur</th></tr>${m.keys.map(k=>`<tr><td>${accLabel(k)}</td>${['td','tc','sd','sc'].map(c=>`<td>${iNum(V,'bal.'+k+'.'+c,c,'')}</td>`).join('')}</tr>`).join('')}<tr class="wbt"><td><b>Totaux</b></td>${['td','tc','sd','sc'].map(c=>`<td>${iNum(V,'bal.T.'+c,c,'')}</td>`).join('')}</tr></table></div>`;
+  if(sh==='jnl')return `<div class="wjs">${d.ops.map((o,i)=>`<div class="wjb"><div class="wop"><b>${i+1}.</b> ${o.l}</div><div class="wjh"><span>Compte</span><span class="dh">Débit</span><span class="ch2">Crédit</span></div>${listHTML(V,'jnl.'+i,'j',2)}${addBtn('jnl.'+i)}</div>`).join('')}</div>`;
+  if(sh==='T')return `<p class="note">Ouvre chaque compte avec son solde de départ (actif au débit, passif au crédit), reporte les opérations, totalise et calcule le solde.</p><div class="wts">${m.keys.map(k=>`<div class="wt"><div class="wth">${accLabel(k)}</div><div class="wtc"><span class="dh">D · Débit</span><span class="ch2">Crédit · C</span></div><div class="wtb"><div>${listHTML(V,'T.'+k+'.d','n',2)}${addBtn('T.'+k+'.d','+')}</div><div>${listHTML(V,'T.'+k+'.c','n',2)}${addBtn('T.'+k+'.c','+')}</div></div><div class="wtf">${iNum(V,'T.'+k+'.td','ttd','Total D')}${iNum(V,'T.'+k+'.tc','ttc','Total C')}</div><div class="wtsol"><span>Solde</span>${iNum(V,'T.'+k+'.sv','sv','')}${iSel(V,'T.'+k+'.ss',[['','—'],['D','débiteur'],['C','créditeur'],['0','soldé (0)']],'Sens du solde')}</div></div>`).join('')}</div>`;
+  if(sh==='bal')return `<div class="scroll"><table class="wbal"><tr><th>Compte</th><th class="dh">Total débit</th><th class="ch2">Total crédit</th><th class="dh">Solde débiteur</th><th class="ch2">Solde créditeur</th></tr>${m.keys.map(k=>`<tr><td>${accLabel(k)}</td>${['td','tc','sd','sc'].map(c=>`<td>${iNum(V,'bal.'+k+'.'+c,c,'')}</td>`).join('')}</tr>`).join('')}<tr class="wbt"><td><b>Totaux</b></td>${['td','tc','sd','sc'].map(c=>`<td>${iNum(V,'bal.T.'+c,c,'')}</td>`).join('')}</tr></table></div>`;
   if(sh==='cr'){const sec=(side,s)=>`<div class="wsec"><div class="wsh"><b>${CRS[side][s]}</b></div>${listHTML(V,'cr.'+side+s,'am',1)}${addBtn('cr.'+side+s)}</div>`;
     return `<div class="wbil"><div class="wcol"><h4>Charges</h4>${sec('CH','E')}${sec('CH','F')}${sec('CH','I')}<div class="wtot"><b>Total charges</b>${iNum(V,'cr.tCH','t','Total')}</div></div><div class="wcol"><h4>Produits</h4>${sec('PR','E')}${sec('PR','F')}<div class="wtot"><b>Total produits</b>${iNum(V,'cr.tPR','t','Total')}</div></div></div><div class="wres"><b>Résultat de l’exercice</b>${iSel(V,'cr.rs',[['','—'],['B','bénéfice'],['P','perte']],'Bénéfice ou perte')}${iNum(V,'cr.rv','t','Montant')}</div>`}
   return '';
