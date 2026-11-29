@@ -159,16 +159,16 @@ function solutionHTML(d,sh){
 /* ---------- écrans ---------- */
 const wbState=id=>S.wb[id]||(S.wb[id]={v:{},r:{}});
 function wbPct(d){const sh=wbSheets(d),st=S.wb[d.id];if(!st)return 0;return Math.round(sh.reduce((s,[k])=>s+(st.r[k]||0),0)/sh.length)}
-function renderAteliers(){
-  const zone=$('zone');const co=C[cur.c];
-  if(!cur.wb){
-    const byCh={};DOSS.forEach(d=>(byCh[d.ch]=byCh[d.ch]||[]).push(d));
-    zone.innerHTML=`<p class="note">Chaque dossier se remplit feuille par feuille, comme dans un tableur : Entrée ou les flèches pour descendre, Tab pour avancer. Ton travail est sauvegardé automatiquement.</p>${Object.keys(byCh).map(ch=>`<div class="sec"><h3>${co.chapters[ch].title}</h3><div class="wgrid">${byCh[ch].map(d=>{const p=wbPct(d),sh=wbSheets(d);return `<button class="wcard" data-wbo="${d.id}"><b>${d.t}</b><span class="note">${d.src}</span><span class="wchips">${sh.map(([k,l])=>{const r=(S.wb[d.id]||{r:{}}).r[k];return `<i class="${r===100?'ok':r?'mid':''}" title="${l}${r!==undefined?' : '+r+' %':''}">${l}</i>`}).join('')}</span><span class="sbar" style="--cc:var(--c)"><i style="width:${p}%"></i></span></button>`}).join('')}</div></div>`).join('')}<p class="note">Lot 2 à venir : les dossiers avec TVA (Greniers de Manon, ProSystem, EVENTS).</p>`;
-    return;
-  }
+const chDoss=(c,ch)=>C[c].id==='compta'?DOSS.filter(d=>d.ch===ch):[];
+/* liste des grilles d'un chapitre */
+function renderAteliers(ds){
+  $('zone').innerHTML=`<p class="note">Chaque dossier se remplit feuille par feuille, comme dans un tableur : Entrée ou les flèches pour descendre, Tab pour avancer. Ton travail est sauvegardé automatiquement.</p><div class="wgrid">${ds.map(d=>{const p=wbPct(d),sh=wbSheets(d);return `<button class="wcard" data-wbo="${d.id}"><b>${d.t}</b><span class="note">${d.src}</span><span class="wchips">${sh.map(([k,l])=>{const r=(S.wb[d.id]||{r:{}}).r[k];return `<i class="${r===100?'ok':r?'mid':''}" title="${l}${r!==undefined?' : '+r+' %':''}">${l}</i>`}).join('')}</span><span class="sbar" style="--cc:var(--c)"><i style="width:${p}%"></i></span></button>`}).join('')}</div>`;
+}
+/* un dossier ouvert */
+function renderDossier(){
   const d=DOSS.find(x=>x.id===cur.wb.id);const sh=wbSheets(d);if(!sh.some(([k])=>k===cur.wb.sh))cur.wb.sh=sh[0][0];
   const st=wbState(d.id),V=st.v[cur.wb.sh]||{};
-  $('sheet').innerHTML=`<div class="head"><div><h2>${d.t}</h2><div class="src">Atelier · ${d.src}</div></div><button class="btn ghost" data-wbback="1">Tous les ateliers</button></div>
+  $('sheet').innerHTML=`<div class="head"><div><h2>${d.t}</h2><div class="src">${C[cur.c].chapters[d.ch].title} · ${d.src}</div></div><button class="btn ghost" data-wbback="1">← Retour au chapitre</button></div>
   <details class="wintro" open><summary>Énoncé</summary><div class="txt">${d.intro}</div></details>
   <div class="modes wmodes" role="tablist">${sh.map(([k,l])=>{const r=st.r[k];return `<button class="mode" role="tab" aria-selected="${k===cur.wb.sh}" data-ws="${k}">${l}${r!==undefined?` <small>${r} %</small>`:''}</button>`}).join('')}</div>
   <div id="zone"><div id="wbz" class="wbz">${sheetHTML(d,cur.wb.sh,V)}</div><div class="row wbtn"><button class="btn" id="wbgo">Corriger la feuille</button><button class="btn ghost" id="wbsol">Voir la solution</button><button class="btn ghost" id="wbclr">Effacer la feuille</button></div><div id="wbfb" aria-live="polite"></div></div>`;
@@ -189,9 +189,9 @@ function wbGrade(){
 }
 /* événements propres aux ateliers, appelés depuis le gestionnaire général */
 function wbClick(b){
-  if(b.dataset.wbo){cur.wb={id:b.dataset.wbo,sh:null};renderTool();window.scrollTo({top:0});return true}
+  if(b.dataset.wbo){cur.wb={id:b.dataset.wbo,sh:null};render();window.scrollTo({top:0});return true}
   if(b.dataset.wbback){cur.wb=null;render();return true}
-  if(b.dataset.ws){wbSave();cur.wb.sh=b.dataset.ws;renderTool();return true}
+  if(b.dataset.ws){wbSave();cur.wb.sh=b.dataset.ws;render();return true}
   if(b.dataset.addrow){const l=document.querySelector(`#wbz .wl[data-l="${b.dataset.addrow}"]`);l.insertAdjacentHTML('beforeend',rowHTML(l.dataset.k,l.dataset.l+'.'+l.children.length,{}));l.lastElementChild.querySelector('input,select').focus();wbSave();return true}
   if(b.dataset.delrow){const row=b.closest('.wr'),l=row.parentElement;
     if(l.children.length<=1)row.querySelectorAll('input,select').forEach(x=>{x.value='';x.classList.remove('g','b')});
@@ -199,7 +199,7 @@ function wbClick(b){
     wbSave();return true}
   if(b.id==='wbgo'){wbGrade();return true}
   if(b.id==='wbsol'){const d=DOSS.find(x=>x.id===cur.wb.id);$('wbfb').innerHTML=`<div class="fb"><b>Solution</b>${solutionHTML(d,cur.wb.sh)}</div>`;$('wbfb').scrollIntoView({block:'nearest'});return true}
-  if(b.id==='wbclr'){if(b.dataset.sure){const st=wbState(cur.wb.id);delete st.v[cur.wb.sh];save();renderTool()}else{b.dataset.sure=1;b.textContent='Confirmer : tout effacer ?'}return true}
+  if(b.id==='wbclr'){if(b.dataset.sure){const st=wbState(cur.wb.id);delete st.v[cur.wb.sh];save();render()}else{b.dataset.sure=1;b.textContent='Confirmer : tout effacer ?'}return true}
   return false;
 }
 document.addEventListener('input',ev=>{if(ev.target.closest&&ev.target.closest('#wbz')){clearTimeout(wbT);wbT=setTimeout(wbSave,400);ev.target.classList.remove('g','b')}});

@@ -286,6 +286,7 @@ button.lrow:hover{background:color-mix(in srgb,var(--cc) 10%,var(--tint))}
 .wintro{border:0;background:var(--tint);border-radius:16px;padding:12px 18px;margin-bottom:16px}
 .wintro .txt{max-width:none;font-size:15px}
 .wintro ol,.wintro ul{padding-left:22px;margin:6px 0}
+.wsub{margin:-8px 0 18px;width:max-content;max-width:100%}
 .wmodes{margin-bottom:16px;width:max-content;max-width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}
 .wmodes .mode{white-space:nowrap;flex:none}
 .wmodes small{font-size:11px;color:var(--ok)}
@@ -349,7 +350,7 @@ tr.wsep td{border-top:2px solid var(--line)}
 </style>
 </head>
 <body>
-<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC <small class="ver">v29/11 01h32</small></span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
+<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC <small class="ver">v29/11 01h49</small></span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
 <header class="hero">
   <div><h1 id="htitle">Compta &amp; TVA</h1><p id="sub">Tout vient de tes cours.</p></div>
   <div class="meter"><b id="mpct">0 %</b><span id="mlab">des exercices réussis</span><div class="mbar"><i id="mbar"></i></div></div>
@@ -1220,7 +1221,7 @@ function frame(){
   tabsHTML();document.querySelector('.wrap').classList.remove('solo');
   const p=coursePct(cur.c);$('mpct').textContent=p+' %';$('mbar').style.width=p+'%';$('mlab').textContent='des exercices de '+co.name.toLowerCase()+' réussis';
   $('sub').textContent=co.sub;$('htitle').textContent=co.name;
-  const tl=(co.id==='compta'?[['wb','Ateliers']]:[]).concat([['quiz','Quiz'],['rev','Révision']]).concat(co.flash?[['flash','Flashcards']]:[]).concat(co.calc?[['calc','Calculatrice']]:[]);
+  const tl=[['quiz','Quiz'],['rev','Révision']].concat(co.flash?[['flash','Flashcards']]:[]).concat(co.calc?[['calc','Calculatrice']]:[]);
   $('tools').innerHTML=tl.map(([k,l])=>`<button class="tool${cur.tool===k?' on':''}" data-t="${k}">${l}</button>`).join('');
   $('chs').innerHTML=co.chapters.map((h,i)=>{const pc=chPct(cur.c,i);return `<button class="ch${!cur.tool&&i===cur.ch?' on':''}" data-ch="${i}"><span>${h.title}</span><span class="pct">${pc===null?'':pc+' %'}</span><small>${h.short||''}</small></button>`}).join('');
 }
@@ -1230,11 +1231,18 @@ function render(){if(cur.view==='today'){renderToday();return}frame();cur.tool?r
 
 function renderChapter(){
   const h=C[cur.c].chapters[cur.ch];
-  const m=[['fiche','Fiche'],['ex','Exercices'],['quiz','Quiz']].filter(([k])=>k==='fiche'||(k==='ex'&&h.ex&&h.ex.length)||(k==='quiz'&&h.quiz&&h.quiz.length));
+  const ds=chDoss(cur.c,cur.ch),hasEx=h.ex&&h.ex.length;
+  const m=[['fiche','Fiche'],['ex','Exercices'],['quiz','Quiz']].filter(([k])=>k==='fiche'||(k==='ex'&&(hasEx||ds.length))||(k==='quiz'&&h.quiz&&h.quiz.length));
   if(!m.some(x=>x[0]===cur.mode))cur.mode='fiche';
   let body='';
   if(cur.mode==='fiche')body=`${legendHTML(cur.c)}${ficheHTML(cur.c,cur.ch)}<details class="more"><summary>Explications détaillées et exemples du cours</summary><div class="att" style="margin-top:12px"><h3>Points d'attention</h3><ul>${h.att.map(a=>`<li>${a}</li>`).join('')}</ul></div><div class="txt">${h.body}</div></details>`;
   $('sheet').innerHTML=`<div class="head"><div><h2>${h.title}</h2><div class="src">Source : ${h.src}</div></div><div class="modes" role="tablist">${m.map(([k,l])=>`<button class="mode" role="tab" aria-selected="${cur.mode===k}" data-m="${k}">${l}</button>`).join('')}</div></div><div id="zone">${body}</div>`;
+  if(cur.mode==='ex'&&ds.length){
+    if(!hasEx)cur.exv='grid';else if(!cur.exv)cur.exv='grid';
+    if(cur.exv==='grid'&&cur.wb){renderDossier();return}
+    if(hasEx)$('zone').insertAdjacentHTML('beforebegin',`<div class="modes wsub" role="tablist"><button class="mode" role="tab" aria-selected="${cur.exv==='grid'}" data-exv="grid">Grilles à remplir (${ds.length})</button><button class="mode" role="tab" aria-selected="${cur.exv!=='grid'}" data-exv="short">Questions courtes (${h.ex.length})</button></div>`);
+    if(cur.exv==='grid'){renderAteliers(ds);return}
+  }
   if(cur.mode==='ex')startEx(h.ex.map((e,i)=>({...e,id:exId(cur.c,cur.ch,i),chap:h.title})),'ex');
   if(cur.mode==='quiz')startQuiz(shuffle(h.quiz.map((q,i)=>({...q,chap:h.title,id:C[cur.c].id+'-'+cur.ch+'-q'+i}))).slice(0,5),'Quiz du chapitre');
 }
@@ -1363,10 +1371,9 @@ function pool(c){return C[c].chapters.flatMap((h,ch)=>(h.quiz||[]).map((q,i)=>({
 function autoEx(c){return C[c].chapters.flatMap((h,ch)=>(h.ex||[]).map((e,i)=>({...e,chap:h.title,id:exId(c,ch,i)})).filter(e=>e.t!=='open'))}
 function renderTool(){
   const co=C[cur.c],k=cur.tool;
-  const titles={wb:'Ateliers',quiz:'Quiz',rev:'Révision',flash:'Flashcards',calc:'Calculatrice'};
-  const subs={wb:'Des dossiers complets à remplir comme dans un tableur : bilan, tableau des opérations, journal, comptes en T, balance, compte de résultats.',quiz:'5 questions tirées dans tout le cours, une par une, note finale et points faibles.',rev:'Les fiches de synthèse de chaque chapitre, puis un mini-examen type EPHEC.',flash:'Retourne la carte, sois honnête sur ce que tu savais.',calc:'Pour vérifier tes résultats, pas pour remplacer la méthode écrite.'};
+  const titles={quiz:'Quiz',rev:'Révision',flash:'Flashcards',calc:'Calculatrice'};
+  const subs={quiz:'5 questions tirées dans tout le cours, une par une, note finale et points faibles.',rev:'Les fiches de synthèse de chaque chapitre, puis un mini-examen type EPHEC.',flash:'Retourne la carte, sois honnête sur ce que tu savais.',calc:'Pour vérifier tes résultats, pas pour remplacer la méthode écrite.'};
   $('sheet').innerHTML=`<div class="head"><div><h2>${titles[k]} · ${co.name}</h2><div class="src">${subs[k]}</div></div></div><div id="zone"></div>`;
-  if(k==='wb'){renderAteliers();return}
   if(k==='quiz')startQuiz(shuffle(pool(cur.c)).slice(0,5),'Quiz');
   if(k==='rev')drawRev();
   if(k==='flash')startFlash();
@@ -1641,16 +1648,16 @@ function solutionHTML(d,sh){
 /* ---------- écrans ---------- */
 const wbState=id=>S.wb[id]||(S.wb[id]={v:{},r:{}});
 function wbPct(d){const sh=wbSheets(d),st=S.wb[d.id];if(!st)return 0;return Math.round(sh.reduce((s,[k])=>s+(st.r[k]||0),0)/sh.length)}
-function renderAteliers(){
-  const zone=$('zone');const co=C[cur.c];
-  if(!cur.wb){
-    const byCh={};DOSS.forEach(d=>(byCh[d.ch]=byCh[d.ch]||[]).push(d));
-    zone.innerHTML=`<p class="note">Chaque dossier se remplit feuille par feuille, comme dans un tableur : Entrée ou les flèches pour descendre, Tab pour avancer. Ton travail est sauvegardé automatiquement.</p>${Object.keys(byCh).map(ch=>`<div class="sec"><h3>${co.chapters[ch].title}</h3><div class="wgrid">${byCh[ch].map(d=>{const p=wbPct(d),sh=wbSheets(d);return `<button class="wcard" data-wbo="${d.id}"><b>${d.t}</b><span class="note">${d.src}</span><span class="wchips">${sh.map(([k,l])=>{const r=(S.wb[d.id]||{r:{}}).r[k];return `<i class="${r===100?'ok':r?'mid':''}" title="${l}${r!==undefined?' : '+r+' %':''}">${l}</i>`}).join('')}</span><span class="sbar" style="--cc:var(--c)"><i style="width:${p}%"></i></span></button>`}).join('')}</div></div>`).join('')}<p class="note">Lot 2 à venir : les dossiers avec TVA (Greniers de Manon, ProSystem, EVENTS).</p>`;
-    return;
-  }
+const chDoss=(c,ch)=>C[c].id==='compta'?DOSS.filter(d=>d.ch===ch):[];
+/* liste des grilles d'un chapitre */
+function renderAteliers(ds){
+  $('zone').innerHTML=`<p class="note">Chaque dossier se remplit feuille par feuille, comme dans un tableur : Entrée ou les flèches pour descendre, Tab pour avancer. Ton travail est sauvegardé automatiquement.</p><div class="wgrid">${ds.map(d=>{const p=wbPct(d),sh=wbSheets(d);return `<button class="wcard" data-wbo="${d.id}"><b>${d.t}</b><span class="note">${d.src}</span><span class="wchips">${sh.map(([k,l])=>{const r=(S.wb[d.id]||{r:{}}).r[k];return `<i class="${r===100?'ok':r?'mid':''}" title="${l}${r!==undefined?' : '+r+' %':''}">${l}</i>`}).join('')}</span><span class="sbar" style="--cc:var(--c)"><i style="width:${p}%"></i></span></button>`}).join('')}</div>`;
+}
+/* un dossier ouvert */
+function renderDossier(){
   const d=DOSS.find(x=>x.id===cur.wb.id);const sh=wbSheets(d);if(!sh.some(([k])=>k===cur.wb.sh))cur.wb.sh=sh[0][0];
   const st=wbState(d.id),V=st.v[cur.wb.sh]||{};
-  $('sheet').innerHTML=`<div class="head"><div><h2>${d.t}</h2><div class="src">Atelier · ${d.src}</div></div><button class="btn ghost" data-wbback="1">Tous les ateliers</button></div>
+  $('sheet').innerHTML=`<div class="head"><div><h2>${d.t}</h2><div class="src">${C[cur.c].chapters[d.ch].title} · ${d.src}</div></div><button class="btn ghost" data-wbback="1">← Retour au chapitre</button></div>
   <details class="wintro" open><summary>Énoncé</summary><div class="txt">${d.intro}</div></details>
   <div class="modes wmodes" role="tablist">${sh.map(([k,l])=>{const r=st.r[k];return `<button class="mode" role="tab" aria-selected="${k===cur.wb.sh}" data-ws="${k}">${l}${r!==undefined?` <small>${r} %</small>`:''}</button>`}).join('')}</div>
   <div id="zone"><div id="wbz" class="wbz">${sheetHTML(d,cur.wb.sh,V)}</div><div class="row wbtn"><button class="btn" id="wbgo">Corriger la feuille</button><button class="btn ghost" id="wbsol">Voir la solution</button><button class="btn ghost" id="wbclr">Effacer la feuille</button></div><div id="wbfb" aria-live="polite"></div></div>`;
@@ -1671,9 +1678,9 @@ function wbGrade(){
 }
 /* événements propres aux ateliers, appelés depuis le gestionnaire général */
 function wbClick(b){
-  if(b.dataset.wbo){cur.wb={id:b.dataset.wbo,sh:null};renderTool();window.scrollTo({top:0});return true}
+  if(b.dataset.wbo){cur.wb={id:b.dataset.wbo,sh:null};render();window.scrollTo({top:0});return true}
   if(b.dataset.wbback){cur.wb=null;render();return true}
-  if(b.dataset.ws){wbSave();cur.wb.sh=b.dataset.ws;renderTool();return true}
+  if(b.dataset.ws){wbSave();cur.wb.sh=b.dataset.ws;render();return true}
   if(b.dataset.addrow){const l=document.querySelector(`#wbz .wl[data-l="${b.dataset.addrow}"]`);l.insertAdjacentHTML('beforeend',rowHTML(l.dataset.k,l.dataset.l+'.'+l.children.length,{}));l.lastElementChild.querySelector('input,select').focus();wbSave();return true}
   if(b.dataset.delrow){const row=b.closest('.wr'),l=row.parentElement;
     if(l.children.length<=1)row.querySelectorAll('input,select').forEach(x=>{x.value='';x.classList.remove('g','b')});
@@ -1681,7 +1688,7 @@ function wbClick(b){
     wbSave();return true}
   if(b.id==='wbgo'){wbGrade();return true}
   if(b.id==='wbsol'){const d=DOSS.find(x=>x.id===cur.wb.id);$('wbfb').innerHTML=`<div class="fb"><b>Solution</b>${solutionHTML(d,cur.wb.sh)}</div>`;$('wbfb').scrollIntoView({block:'nearest'});return true}
-  if(b.id==='wbclr'){if(b.dataset.sure){const st=wbState(cur.wb.id);delete st.v[cur.wb.sh];save();renderTool()}else{b.dataset.sure=1;b.textContent='Confirmer : tout effacer ?'}return true}
+  if(b.id==='wbclr'){if(b.dataset.sure){const st=wbState(cur.wb.id);delete st.v[cur.wb.sh];save();render()}else{b.dataset.sure=1;b.textContent='Confirmer : tout effacer ?'}return true}
   return false;
 }
 document.addEventListener('input',ev=>{if(ev.target.closest&&ev.target.closest('#wbz')){clearTimeout(wbT);wbT=setTimeout(wbSave,400);ev.target.classList.remove('g','b')}});
@@ -1720,9 +1727,10 @@ document.addEventListener('click',ev=>{
   if(b.dataset.qself!==undefined){const q=run.list[run.i],ok=b.dataset.qself==='1';document.querySelectorAll('[data-qself]').forEach(x=>x.disabled=true);
     answerQ(ok,q.kind==='flash'?`<big>${q.b}</big>${q.x?' · '+q.x:''}`:(q.t==='open'?'Correction ci-dessus.':''));if(q.kind==='flash')$('fc').classList.add('back');return}
   if(b.dataset.c!==undefined){cur={c:+b.dataset.c,ch:0,mode:'fiche',tool:null};location.hash=C[cur.c].id;render();return}
-  if(b.dataset.ch!==undefined){cur.ch=+b.dataset.ch;cur.tool=null;cur.mode='fiche';render();$('sheet').scrollIntoView({block:'nearest'});return}
-  if(b.dataset.t){cur.tool=b.dataset.t;if(cur.tool==='wb')cur.wb=null;render();return}
-  if(b.dataset.m){cur.mode=b.dataset.m;render();return}
+  if(b.dataset.ch!==undefined){cur.ch=+b.dataset.ch;cur.tool=null;cur.mode='fiche';cur.wb=null;render();$('sheet').scrollIntoView({block:'nearest'});return}
+  if(b.dataset.t){cur.tool=b.dataset.t;render();return}
+  if(b.dataset.m){cur.mode=b.dataset.m;cur.wb=null;render();return}
+  if(b.dataset.exv){cur.exv=b.dataset.exv;cur.wb=null;render();return}
   if(b.dataset.go!==undefined){run.i=+b.dataset.go;drawEx();return}
   if(b.id==='go'){correct();return}
   if(b.dataset.self!==undefined){const e=run.list[run.i];rec(e.id,b.dataset.self==='1');frame();run.i=(run.i+1)%run.list.length;drawEx();return}
