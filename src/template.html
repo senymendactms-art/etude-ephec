@@ -293,7 +293,8 @@ button.lrow:hover{background:color-mix(in srgb,var(--cc) 10%,var(--tint))}
 .wsh span,.wtot span{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .wl{display:grid;gap:5px}
 .wr.am{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:6px}
-.wr.as{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:6px}
+.wr.as{display:grid;grid-template-columns:minmax(0,1fr) 78px 92px;gap:6px}
+@media(max-width:420px){.wr.as{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wr.as .wa{grid-column:1/-1}}
 .wr.j,.wjh{display:grid;grid-template-columns:minmax(0,1fr) 120px 120px;gap:6px}
 .wjh span{font-size:12px;color:var(--soft);padding-left:4px}
 .wtot{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:8px;align-items:center;border-top:2px solid var(--line);padding-top:10px}
