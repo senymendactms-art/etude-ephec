@@ -190,7 +190,7 @@ function renderDossier(){
 }
 function wbCollect(){const V={};document.querySelectorAll('#wbz [data-f]').forEach(i=>{if(i.value!=='')V[i.dataset.f]=i.value});document.querySelectorAll('#wbz .wl').forEach(l=>V[l.dataset.l+'#n']=String(l.children.length));return V}
 let wbT=null;
-function wbSave(){if(!cur.wb)return;const st=wbState(cur.wb.id);st.v[cur.wb.sh]=wbCollect();save()}
+function wbSave(){if(!cur.wb)return;const st=wbState(cur.wb.id),v=wbCollect();if(JSON.stringify(v)===JSON.stringify(st.v[cur.wb.sh]||{}))return;st.v[cur.wb.sh]=v;(st.t=st.t||{})[cur.wb.sh]=Date.now();save()}
 function wbGrade(){
   const d=DOSS.find(x=>x.id===cur.wb.id);wbSave();const V=wbState(d.id).v[cur.wb.sh];
   const G=gradeSheet(d,cur.wb.sh,V);
@@ -212,7 +212,7 @@ function wbClick(b){
     wbSave();return true}
   if(b.id==='wbgo'){wbGrade();return true}
   if(b.id==='wbsol'){const d=DOSS.find(x=>x.id===cur.wb.id);$('wbfb').innerHTML=`<div class="fb"><b>Solution</b>${solutionHTML(d,cur.wb.sh)}</div>`;$('wbfb').scrollIntoView({block:'nearest'});return true}
-  if(b.id==='wbclr'){if(b.dataset.sure){const st=wbState(cur.wb.id);delete st.v[cur.wb.sh];save();render()}else{b.dataset.sure=1;b.textContent='Confirmer : tout effacer ?'}return true}
+  if(b.id==='wbclr'){if(b.dataset.sure){const st=wbState(cur.wb.id);st.v[cur.wb.sh]={};(st.t=st.t||{})[cur.wb.sh]=Date.now();save();render()}else{b.dataset.sure=1;b.textContent='Confirmer : tout effacer ?'}return true}
   return false;
 }
 document.addEventListener('input',ev=>{if(ev.target.closest&&ev.target.closest('#wbz')){clearTimeout(wbT);wbT=setTimeout(wbSave,400);ev.target.classList.remove('g','b')}});

@@ -200,7 +200,7 @@ button.lrow:hover{background:color-mix(in srgb,var(--cc) 10%,var(--tint))}
 .lrow .r{font-weight:600;white-space:nowrap}
 .lrow .r.bad{color:var(--ko)}
 .exam{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
-.exam input{font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px}
+.exam input,#sytok{font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:44px}
 .empty{color:var(--soft);font-size:15px;margin:0}
 .spark{display:flex;align-items:flex-end;gap:4px;height:64px;margin:6px 0 2px}
 .spark i{flex:1;max-width:22px;border-radius:4px 4px 0 0;background:var(--ok)}
@@ -345,7 +345,7 @@ h1,h2,.head h2,.cover h3,.fiche h3,.score,.meter b,.go big,.res big{font-family:
 </style>
 </head>
 <body>
-<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC <small class="ver">v30/11 18h56</small></span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
+<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC <small class="ver">v30/11 19h37</small></span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
 <header class="hero">
   <div><h1 id="htitle">Compta &amp; TVA</h1><p id="sub">Tout vient de tes cours.</p></div>
   <div class="meter"><b id="mpct">0 %</b><span id="mlab">des exercices réussis</span><div class="mbar"><i id="mbar"></i></div></div>
@@ -1251,7 +1251,7 @@ function migrate(s){if(s.srs&&typeof s.srs==='object')return s;s.srs={};const no
  for(const k of ['done','flash'])for(const id in (s[k]||{})){const v=s[k][id]===1?1:0;s.srs[id]={b:v,ok:v,ko:1-v,due:now,last:0,lk:v}}
  s.hist=s.hist||[];return s}
 migrate(S);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof syncSoon==='function')syncSoon()};
 let cur={c:0,ch:0,mode:'fiche',tool:null};
 let run=null;
 const $=id=>document.getElementById(id);
@@ -1532,7 +1532,7 @@ function renderToday(){
    <div class="sec"><h3>Points faibles</h3>${wl}</div>
    <div class="sec"><h3>Carnet d’erreurs (${err.length})</h3>${el}</div>
    <div class="sec"><h3>Historique des notes</h3>${hl}</div>
-   <div class="sec"><h3>Ta progression sur un autre appareil</h3><p class="note">Ta progression reste dans ce navigateur. Pour la passer sur ton téléphone ou ta tablette : exporte-la ici, puis importe le fichier là-bas. Les deux sont fusionnées, rien n’est perdu.</p><div class="row"><button class="btn ghost" id="exp">Exporter ma progression</button><button class="btn ghost" id="imp">Importer un fichier</button><input type="file" id="impf" accept=".json,application/json" hidden></div><p class="note" id="impmsg" role="status"></p></div>
+   <div class="sec"><h3>Synchronisation entre tes appareils</h3>${syncHTML()}<details class="wintro"><summary>Sauvegarde manuelle (fichier)</summary><div class="row"><button class="btn ghost" id="exp">Exporter ma progression</button><button class="btn ghost" id="imp">Importer un fichier</button><input type="file" id="impf" accept=".json,application/json" hidden></div></details><p class="note" id="impmsg" role="status"></p></div>
   </div></div>`;
 }
 function startReview(mode,id){
@@ -1559,7 +1559,11 @@ function mergeData(o){
   for(const k of ['done','flash'])for(const id in (I[k]||{}))if(!(id in S[k]))S[k][id]=I[k][id];
   const seen=new Set(S.hist.map(x=>x.t));(I.hist||[]).forEach(x=>{if(x&&x.t&&!seen.has(x.t))S.hist.push(x)});
   S.hist.sort((a,b)=>a.t-b.t);S.hist=S.hist.slice(-200);
-  if(I.exam&&!S.exam)S.exam=I.exam;save();return n;
+  if(I.exam&&(!S.exam||(I.examT||0)>(S.examT||0))){S.exam=I.exam;S.examT=I.examT||0}
+  S.wb=S.wb||{};for(const id in (I.wb||{})){const b=I.wb[id];if(!b||typeof b!=='object')continue;const a=S.wb[id]||(S.wb[id]={v:{},r:{}});a.t=a.t||{};
+    for(const sh in (b.v||{}))if(!(sh in a.v)||((b.t||{})[sh]||0)>(a.t[sh]||0)){a.v[sh]=b.v[sh];a.t[sh]=(b.t||{})[sh]||0;n++}
+    for(const sh in (b.r||{}))a.r[sh]=Math.max(a.r[sh]||0,b.r[sh]||0)}
+  save();return n;
 }
 function importData(inp){
   const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();
@@ -1760,7 +1764,7 @@ function renderDossier(){
 }
 function wbCollect(){const V={};document.querySelectorAll('#wbz [data-f]').forEach(i=>{if(i.value!=='')V[i.dataset.f]=i.value});document.querySelectorAll('#wbz .wl').forEach(l=>V[l.dataset.l+'#n']=String(l.children.length));return V}
 let wbT=null;
-function wbSave(){if(!cur.wb)return;const st=wbState(cur.wb.id);st.v[cur.wb.sh]=wbCollect();save()}
+function wbSave(){if(!cur.wb)return;const st=wbState(cur.wb.id),v=wbCollect();if(JSON.stringify(v)===JSON.stringify(st.v[cur.wb.sh]||{}))return;st.v[cur.wb.sh]=v;(st.t=st.t||{})[cur.wb.sh]=Date.now();save()}
 function wbGrade(){
   const d=DOSS.find(x=>x.id===cur.wb.id);wbSave();const V=wbState(d.id).v[cur.wb.sh];
   const G=gradeSheet(d,cur.wb.sh,V);
@@ -1782,7 +1786,7 @@ function wbClick(b){
     wbSave();return true}
   if(b.id==='wbgo'){wbGrade();return true}
   if(b.id==='wbsol'){const d=DOSS.find(x=>x.id===cur.wb.id);$('wbfb').innerHTML=`<div class="fb"><b>Solution</b>${solutionHTML(d,cur.wb.sh)}</div>`;$('wbfb').scrollIntoView({block:'nearest'});return true}
-  if(b.id==='wbclr'){if(b.dataset.sure){const st=wbState(cur.wb.id);delete st.v[cur.wb.sh];save();render()}else{b.dataset.sure=1;b.textContent='Confirmer : tout effacer ?'}return true}
+  if(b.id==='wbclr'){if(b.dataset.sure){const st=wbState(cur.wb.id);st.v[cur.wb.sh]={};(st.t=st.t||{})[cur.wb.sh]=Date.now();save();render()}else{b.dataset.sure=1;b.textContent='Confirmer : tout effacer ?'}return true}
   return false;
 }
 document.addEventListener('input',ev=>{if(ev.target.closest&&ev.target.closest('#wbz')){clearTimeout(wbT);wbT=setTimeout(wbSave,400);ev.target.classList.remove('g','b')}});
@@ -1804,6 +1808,47 @@ document.addEventListener('keydown',ev=>{
 });
 
 
+/* ---------- synchro automatique : un gist secret sur le compte GitHub de l'étudiant ---------- */
+const SKEY='etude-ephec-sync',GDESC='etude-ephec-progression',GFILE='progression.json';
+let SY={};try{SY=JSON.parse(localStorage.getItem(SKEY)||'{}')}catch(e){}
+const sySave=()=>{try{localStorage.setItem(SKEY,JSON.stringify(SY))}catch(e){}};
+let syState='',syTimer=null,syBusy=false,syAgain=false;
+function syMsg(s){syState=s;const el=$('symsg');if(el)el.textContent=s}
+async function gh(path,opt={}){
+  const r=await fetch('https://api.github.com'+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+SY.tok,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});
+  if(r.status===401)throw new Error('cle');if(!r.ok)throw new Error('http'+r.status);return r.json()}
+async function syFind(){
+  for(let pg=1;pg<=5;pg++){const L=await gh('/gists?per_page=100&page='+pg);const g=L.find(x=>x.description===GDESC&&x.files&&x.files[GFILE]);if(g)return g.id;if(L.length<100)break}
+  const g=await gh('/gists',{method:'POST',body:JSON.stringify({description:GDESC,public:false,files:{[GFILE]:{content:JSON.stringify({app:'etude-ephec',v:2,S})}}})});return g.id}
+async function syncNow(){
+  if(!SY.tok)return;if(!navigator.onLine){syMsg('Hors ligne : synchro dès que tu retrouves internet.');return}
+  if(syBusy){syAgain=true;return}syBusy=true;syMsg('Synchronisation…');
+  try{
+    if(!SY.gid){SY.gid=await syFind();sySave()}
+    const g=await gh('/gists/'+SY.gid);const f=g.files&&g.files[GFILE];let txt=f&&f.content;
+    if(f&&f.truncated)txt=await (await fetch(f.raw_url,{cache:'no-store'})).text();
+    let n=0;if(txt){try{n=mergeData(JSON.parse(txt))}catch(e){}}
+    const mine=JSON.stringify({app:'etude-ephec',v:2,S});
+    if(mine!==txt)await gh('/gists/'+SY.gid,{method:'PATCH',body:JSON.stringify({files:{[GFILE]:{content:mine}}})});
+    SY.at=Date.now();sySave();syMsg('À jour · '+new Date(SY.at).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'}));
+    if(n&&!run&&!cur.wb&&!(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)))render();
+  }catch(e){
+    if(e.message==='cle'){syMsg('Clé refusée par GitHub (expirée ou supprimée). Recolle une nouvelle clé.');SY={};sySave();if(cur.view==='today')renderToday()}
+    else if(e.message==='http404'){SY.gid='';sySave();syMsg('Copie en ligne introuvable, je la recrée…');syAgain=true}
+    else syMsg('Synchro impossible pour l’instant ('+e.message+'). Nouvel essai plus tard.');
+  }finally{syBusy=false;if(syAgain){syAgain=false;setTimeout(syncNow,1500)}}
+}
+var syncSoon=function(){if(!SY.tok)return;clearTimeout(syTimer);syTimer=setTimeout(syncNow,4000)};
+function syncHTML(){
+  if(SY.tok)return `<p class="note">Synchro automatique <b>activée</b> : ta progression est enregistrée sur ton compte GitHub (gist secret) et récupérée à chaque ouverture, sur tous tes appareils.</p><p class="note" id="symsg" role="status">${syState||'…'}</p><div class="row"><button class="btn ghost" id="synow">Synchroniser maintenant</button><button class="btn ghost" id="syoff">Désactiver sur cet appareil</button></div>`;
+  return `<p class="note">Une seule fois par appareil : crée une clé GitHub qui ne donne accès qu’aux gists (petits fichiers privés), puis colle-la ici. Ensuite tout se met à jour tout seul.</p><ol class="note"><li><a href="https://github.com/settings/tokens/new?scopes=gist&description=Etude%20EPHEC" target="_blank" rel="noopener">Ouvre cette page GitHub</a> (connecté à ton compte).</li><li>Expiration : choisis une date après tes examens. Seule la case <b>gist</b> doit être cochée (elle l’est déjà).</li><li>Clique sur <b>Generate token</b>, copie la clé (elle commence par <code>ghp_</code>) et colle-la ci-dessous. Garde-la dans tes notes pour tes autres appareils.</li></ol><div class="row"><input id="sytok" type="password" autocomplete="off" placeholder="ghp_…" style="flex:1;min-width:200px"><button class="btn" id="syon">Activer la synchro</button></div><p class="note" id="symsg" role="status">${syState}</p>`;
+}
+async function syOn(){const v=($('sytok').value||'').trim();if(!/^(ghp_|github_pat_)\w{20,}$/.test(v)){syMsg('Ce n’est pas une clé GitHub valide (elle commence par ghp_).');return}
+  SY={tok:v};sySave();await syncNow();if(SY.tok)renderToday()}
+window.addEventListener('online',syncNow);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();else if(SY.tok&&syTimer){clearTimeout(syTimer);syTimer=null;syncNow()}});
+setTimeout(syncNow,300);
+
 /* ---------- events ---------- */
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button,[data-know],#fc');if(!b)return;
@@ -1812,6 +1857,9 @@ document.addEventListener('click',ev=>{
   if(b.dataset.rv){startReview(b.dataset.rv);return}
   if(b.dataset.err){startReview('one',b.dataset.err);return}
   if(b.dataset.goch){const [c,ch]=b.dataset.goch.split(':').map(Number);cur={c,ch,mode:'ex',tool:null};location.hash=C[c].id;render();return}
+  if(b.id==='syon'){syOn();return}
+  if(b.id==='synow'){syncNow();return}
+  if(b.id==='syoff'){SY={};sySave();syState='';renderToday();return}
   if(b.id==='exp'){exportData();return}
   if(b.id==='imp'){$('impf').click();return}
   if(b.dataset.addl!==undefined){document.querySelector(`.jb[data-b="${b.dataset.addl}"] .jl`).insertAdjacentHTML('beforeend',jrow());return}
@@ -1837,7 +1885,7 @@ document.addEventListener('click',ev=>{
   if(b.id==='fflip'||b.id==='fc'){$('fc').classList.toggle('back');return}
   if(b.dataset.know!==undefined){const c=fl.deck[fl.i];rec(c.id,b.dataset.know==='1');fl.i++;if(fl.i>=fl.deck.length)startFlash();else drawFlash();return}
 });
-document.addEventListener('change',ev=>{if(ev.target.id==='exdate'){S.exam=ev.target.value;save();renderToday();return}if(ev.target.id==='impf'){importData(ev.target);return}if(ev.target.id==='fset'){fl.set=+ev.target.value;startFlash()}if(ev.target.id==='cf')calcFields()});
+document.addEventListener('change',ev=>{if(ev.target.id==='exdate'){S.exam=ev.target.value;S.examT=Date.now();save();renderToday();return}if(ev.target.id==='impf'){importData(ev.target);return}if(ev.target.id==='fset'){fl.set=+ev.target.value;startFlash()}if(ev.target.id==='cf')calcFields()});
 document.addEventListener('input',ev=>{if(ev.target.id&&ev.target.id.startsWith('v_'))calcRun()});
 document.addEventListener('keydown',ev=>{if(ev.target.id==='fc'&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();$('fc').classList.toggle('back')}});
 const fromHash=()=>{const h=location.hash.slice(1);if(h==='aujourdhui'||!h){if(h||Object.keys(S.srs).length)cur.view='today';return}const i=C.findIndex(x=>x.id===h);if(i>=0&&(i!==cur.c||cur.view)){cur={c:i,ch:0,mode:'fiche',tool:null}}};
