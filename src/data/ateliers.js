@@ -20,6 +20,22 @@ ccb:{p:'550',n:'CCB',cat:'AC',al:['banque','compte courant bancaire','compte ban
 caisse:{p:'570',n:'Caisse',cat:'AC',al:['57','espèces','liquidités en caisse']},
 dfct:{p:'43',n:'Dettes financières CT',cat:'DCT',al:['emprunt ct','emprunt à court terme','dettes financières à court terme','crédit ct','dette financière ct']},
 fourn:{p:'440',n:'Fournisseurs',cat:'DCT',al:['44','dettes fournisseurs','fournisseur','dettes commerciales','dettes commerciales ct','fournisseurs ct','dettes fournisseurs ct']},
+tvar:{p:'411',n:'TVA à récupérer',cat:'AC',al:['tva récupérable','tva a recuperer','tva déductible','4110']},
+tvad:{p:'451',n:'TVA due',cat:'DCT',al:['tva à payer','tva a payer','4510']},
+rrr:{p:'608',n:'RRR obtenus',cat:'CH',sec:'E',al:['remises obtenues','rabais remises ristournes obtenus','rrr obtenus sur achats']},
+sbd_ent:{p:'61',n:'Entretien et réparations',cat:'CH',sec:'E',al:['entretien','entretien adoucisseur','réparations','entretiens et réparations']},
+sbd_elec:{p:'61',n:'Électricité',cat:'CH',sec:'E',al:['electricite','énergie']},
+sbd_eau:{p:'61',n:'Eau',cat:'CH',sec:'E',al:['eau']},
+sbd_fourn:{p:'61',n:'Fournitures de bureau',cat:'CH',sec:'E',al:['fournitures','fourniture de bureau']},
+sbd_com:{p:'61',n:'Frais de communication',cat:'CH',sec:'E',al:['téléphone','telephone','internet','communication','frais de téléphone']},
+sbd_ass:{p:'61',n:'Assurances',cat:'CH',sec:'E',al:['assurance','assurance voiture','assurance véhicule']},
+sbd_abo:{p:'61',n:'Abonnements',cat:'CH',sec:'E',al:['abonnement','abonnements internet','documentation']},
+detemb:{p:'445',n:'Dettes emballages',cat:'DCT',al:['dettes emballages repris','dettes sur emballages','emballages repris','dettes / emb repris']},
+creemb:{p:'405',n:'Créance emballages',cat:'AC',al:['créances emballages','créance sur emballages']},
+escacc:{p:'653',n:'Escompte accordé',cat:'CH',sec:'F',al:['escomptes accordés','escompte accorde']},
+escobt:{p:'756',n:'Escompte obtenu',cat:'PR',sec:'F',al:['escomptes obtenus','escompte obtenu']},
+rrracc:{p:'708',n:'RRR accordés',cat:'PR',sec:'E',al:['ristournes accordées','remises accordées','rabais remises ristournes accordés']},
+sbd_hon:{p:'61',n:'Honoraires',cat:'CH',sec:'E',al:['honoraires comptable','honoraires fiduciaire','frais de fiduciaire']},
 achmp:{p:'600',n:'Achats de matières premières',cat:'CH',sec:'E',al:['achats mp','achat de matières premières','achats de mp','approvisionnements','achats d’approvisionnements']},
 ach:{p:'604',n:'Achats de marchandises',cat:'CH',sec:'E',al:['achat de marchandises','achats marchandises','achats']},
 sbd:{p:'61',n:'Services et biens divers',cat:'CH',sec:'E',al:['sbd','services et biens divers','loyer','loyers','loyers payés','entretien','entretiens et réparations','entretien et réparations','eau','électricité','téléphone','assurance','assurances','fournitures','fournitures de bureau','publicité','frais de publicité','frais de communication','communication','614','610','611','612','613','615','616','617','618','619']},
@@ -127,7 +143,77 @@ const DOSS=[
       {l:'Paiement de Burotic par caisse',e:[['fourn',150],['caisse',-150]]},
       {l:'Facture Proximus, téléphone : 380,00 €',e:[['sbd',380],['fourn',-380]]},
       {l:'Facture Confi, ingrédients : 850,00 €',e:[['achmp',850],['fourn',-850]]}],
- qs:[{q:'Montant du capital au 01/01/20N ?',ans:149006,unit:'€',sol:'Total actif 241.544 − dettes (74.368 + 18.170 = 92.538) = 149.006 €.'}]}
+ qs:[{q:'Montant du capital au 01/01/20N ?',ans:149006,unit:'€',sol:'Total actif 241.544 − dettes (74.368 + 18.170 = 92.538) = 149.006 €.'}]},
+{id:'tp3-greniers',t:'Les Greniers de Manon (octobre)',src:'TP farde 3, Les greniers de Manon',ch:2,
+ intro:`<p>SRL « Les Greniers de Manon » : vente de produits de peinture et de décoration, travaux de décoration et de peinture. Exercice du 01/10/20N au 30/09/20N+1. Une voiture Peugeot à usage mixte (forfaits TVA habituels).</p><p><b>Balance d’ouverture au 01/10/20N</b> : 110 Apport à déterminer ; 241 Matériel roulant 14.788,52 (D) ; 400 Clients 1.116,00 (D) ; 440 Fournisseurs 3.061,52 (C) ; 550 CCB 6.197,00 (D).</p><p><b>Pièces d’octobre</b> (sans extraits bancaires ni pièces de caisse). Deux documents sont des <b>intrus</b> à ne pas comptabiliser : un <b>rappel</b> INDICATOR pour une facture du 04/08/20N, et un <b>bon de commande</b> HEYTENS (tenture, acompte 44 €, à enlever le 07/11).</p><ol>
+<li>02/10 · MEGA, facture intermédiaire (acompte électricité d’octobre) : 29,34 à 0 % + 219,03 à 21 % = 248,37 HTVA ; TVA 46,00 ; total 294,37.</li>
+<li>04/10 · INDICATOR, abonnement au site astucesetconseils.be : 141,00 + TVA 21 % 29,61 = 170,61.</li>
+<li>06/10 · GARAGE P. SCHYNS (Peugeot), camionnette pour les livraisons (100 % professionnelle) : 21.085,62 HTVA + TVA 21 % 4.427,98 = 25.513,60.</li>
+<li>08/10 · ARTDECO, facture 716 : 50 statuettes décoratives 1.125,00 + frais de port 50,00 + emballages 20,00 = 1.195,00 ; TVA 21 % 250,95 ; total 1.445,95.</li>
+<li>10/10 · MEGA, note de crédit (régularisation électricité) : −9,84 à 0 % et −182,24 à 21 % = −192,08 HTVA ; TVA −38,27 ; total −230,35.</li>
+<li>10/10 · Notre facture de vente 20N/01 à Julien LAMBOTTE : travaux de peinture de façade (habitation de plus de 10 ans) 1.800,00 + TVA 6 % 108,00 = 1.908,00.</li>
+<li>13/10 · AQUA SERVICE : entretien de l’adoucisseur 50,00 + resinpro 50,00 = 100,00 ; TVA 21 % 21,00 ; total 121,00.</li>
+<li>15/10 · Notre facture de vente 20N/02 à Jean PHILIPPOT : 2 Stelacryl Decor 50,20 + TVA 21 % 10,54 = 60,74.</li>
+<li>17/10 · JP MEERTS : pulvérisateur de peinture airless 2.498,72 + TVA 21 % 524,73 = 3.023,45.</li>
+<li>19/10 · VIVAQUA, eau : base 249,24 + TVA 6 % 14,95 = 264,19.</li>
+<li>20/10 · ARTDECO, note de crédit 46 : remise de 5 % non déduite sur la facture 716, 56,25 + TVA 21 % 11,81 = 68,06.</li>
+<li>22/10 · Notre note de crédit 20N/01 à Julien LAMBOTTE : erreur de facturation 50,00 + TVA 6 % 3,00 = 53,00.</li>
+<li>22/10 · PEUGEOT ASSURANCE, assurance de la voiture (25/10 au 25/11) : 107,85, sans TVA.</li>
+<li>26/10 · COOLBLUE, PC portable 100 % professionnel : 412,40 + TVA 21 % 86,60 = 499,00.</li>
+<li>28/10 · FERNAND GEORGES, sangle de volet destinée à un client : 8,03 + TVA 21 % 1,69 = 9,72.</li>
+<li>30/10 · LA MAISON DU PAPIER, fournitures de bureau : 28,33 + TVA 21 % 5,95 = 34,28.</li>
+<li>30/10 · PROXIMUS, téléphone et internet : 178,29 + TVA 21 % 37,44 = 215,73.</li>
+<li>31/10 · Notre facture 20N/03, ventes au comptoir d’octobre : 9.876,33 + TVA 21 % 2.074,03 = 11.950,36.</li></ol>
+<p class="note">Les comptes particuliers (400/02 LAMBOTTE, 440/05 ARTDECO…) sont acceptés : ils sont regroupés dans 400 Clients et 440 Fournisseurs. Pour les 61, écris le nom du compte (Électricité, Eau…). Le PC va en 240 Mobilier et le pulvérisateur en 230 IMO, comme dans la liste des comptes de la farde.</p>`,
+ open:{mr:14788.52,cli:1116,ccb:6197,cap:19040,fourn:3061.52},
+ ops:[{l:'02/10 · MEGA, acompte électricité',e:[['sbd_elec',248.37],['tvar',46],['fourn',-294.37]],g:{'82':248.37,'59':46}},
+      {l:'04/10 · INDICATOR, abonnement',e:[['sbd_abo',141],['tvar',29.61],['fourn',-170.61]],g:{'82':141,'59':29.61}},
+      {l:'06/10 · GARAGE P. SCHYNS, camionnette',e:[['mr',21085.62],['tvar',4427.98],['fourn',-25513.6]],g:{'83':21085.62,'59':4427.98}},
+      {l:'08/10 · ARTDECO, facture 716',e:[['ach',1195],['tvar',250.95],['fourn',-1445.95]],g:{'81':1195,'59':250.95}},
+      {l:'10/10 · MEGA, note de crédit électricité',e:[['fourn',230.35],['sbd_elec',-192.08],['tvar',-38.27]],g:{'85':192.08,'63':38.27}},
+      {l:'10/10 · Vente 20N/01 à LAMBOTTE (6 %)',e:[['cli',1908],['ventes',-1800],['tvad',-108]],g:{'01':1800,'54':108}},
+      {l:'13/10 · AQUA SERVICE, entretien adoucisseur',e:[['sbd_ent',100],['tvar',21],['fourn',-121]],g:{'82':100,'59':21}},
+      {l:'15/10 · Vente 20N/02 à PHILIPPOT',e:[['cli',60.74],['ventes',-50.2],['tvad',-10.54]],g:{'03':50.2,'54':10.54}},
+      {l:'17/10 · JP MEERTS, pulvérisateur airless',e:[['imo',2498.72],['tvar',524.73],['fourn',-3023.45]],g:{'83':2498.72,'59':524.73}},
+      {l:'19/10 · VIVAQUA, eau',e:[['sbd_eau',249.24],['tvar',14.95],['fourn',-264.19]],g:{'82':249.24,'59':14.95}},
+      {l:'20/10 · ARTDECO, note de crédit 46',e:[['fourn',68.06],['rrr',-56.25],['tvar',-11.81]],g:{'85':56.25,'63':11.81}},
+      {l:'22/10 · Note de crédit 20N/01 à LAMBOTTE',e:[['ventes',50],['tvad',3],['cli',-53]],g:{'49':50,'64':3}},
+      {l:'22/10 · PEUGEOT ASSURANCE, voiture',e:[['sbd_ass',107.85],['fourn',-107.85]],g:{'82':107.85}},
+      {l:'26/10 · COOLBLUE, PC portable',e:[['mob',412.4],['tvar',86.6],['fourn',-499]],g:{'83':412.4,'59':86.6}},
+      {l:'28/10 · FERNAND GEORGES, sangle pour un client',e:[['ach',8.03],['tvar',1.69],['fourn',-9.72]],g:{'81':8.03,'59':1.69}},
+      {l:'30/10 · LA MAISON DU PAPIER, fournitures',e:[['sbd_fourn',28.33],['tvar',5.95],['fourn',-34.28]],g:{'82':28.33,'59':5.95}},
+      {l:'30/10 · PROXIMUS, téléphone et internet',e:[['sbd_com',178.29],['tvar',37.44],['fourn',-215.73]],g:{'82':178.29,'59':37.44}},
+      {l:'31/10 · Ventes au comptoir 20N/03',e:[['cli',11950.36],['ventes',-9876.33],['tvad',-2074.03]],g:{'03':9876.33,'54':2074.03}}],
+ qs:[{q:'Combien de documents « intrus » ne faut-il pas comptabiliser ?',ans:2,unit:'',sol:'Le rappel INDICATOR (facture d’août, déjà comptabilisée) et le bon de commande HEYTENS (ce n’est pas une facture).'},
+     {q:'Montant de l’apport (compte 110) au 01/10/20N ?',ans:19040,unit:'€',sol:'Total des débits 22.101,52 − fournisseurs 3.061,52 = 19.040,00 €.'},
+     {q:'Solde du compte 411 TVA à récupérer au 31/10/20N ?',ans:5396.82,unit:'€',sol:'Débit 5.446,90 − crédit 50,08 (notes de crédit ARTDECO 11,81 et MEGA 38,27) = 5.396,82 €, comme dans la balance de la farde.'}]},
+{id:'tp4-prosystem',t:'Pro System (novembre)',src:'TP farde 4, ProSystem',ch:5,only:['jnl','g'],
+ intro:`<p>Société PRO SYSTEM (Louvain-la-Neuve) : création, hébergement et mise à jour de sites internet, mises en réseau informatique ; elle vend aussi des ordinateurs qu’elle programme. Elle met une Renault Mégane et un smartphone à disposition de son gérant (usage mixte : forfaits TVA habituels). Comptabilise les pièces de novembre 20N au journal et donne les grilles TVA.</p><ol>
+<li>12/11 · PROTECTAS, avis d’échéance de l’assurance auto de la Renault Mégane (13/11/20N au 12/11/20N+1) : 1.396,49 €, sans TVA.</li>
+<li>12/11 · Notre facture 2078 à BUREAUNET : hébergement 3 mois 13,32 + mise en réseau 250,00 + livraison de 5 ordinateurs 6.750,00 + programmation d’un serveur 2.000,00 = base 9.013,32 ; TVA 21 % 1.892,80 ; emballages spéciaux repris (ER) 25,00 ; TVAC 10.931,12.</li>
+<li>17/11 · Notre facture 2079 à SAB & CO : 8 pages web à 250,00 − remise 7,50/u = 1.940,00 ; escompte 3 % si paiement dans les 8 jours 58,20 ; base 1.881,80 ; TVA 21 % 395,18 ; TVAC 2.335,18 (30 jours fin de mois ou 8 jours sous escompte).</li>
+<li>17/11 · CLUB, fournitures de librairie et papeterie : 35,04 + TVA 21 % 7,36 = 42,40, payé par Bancontact.</li>
+<li>22/11 · OFFICE SOLUTIONS : 2 sièges de bureau 250,00 + 2 sets de roulettes 18,00 = 268,00 + TVA 21 % 56,28 = 324,28, payé par Bancontact.</li>
+<li>24/11 · Facture 351748 (matériel informatique, reçue le 26/11) : ordinateurs, SSD et mémoires <b>destinés à la vente</b> 21.440,00 + TVA 21 % 4.502,40 = 25.942,40.</li>
+<li>25/11 · Notre facture 2080 à SONA-THERM : maintenance du site 30,00 + 3 nouvelles pages web 750,00 = 780,00 ; escompte 3 % (paiement au comptant) 23,40 ; base 756,60 ; TVA 21 % 158,89 ; TVAC 915,49.</li>
+<li>28/11 · FIDUCIAIRE CONSEIL, honoraires de novembre : 206,00 + TVA 21 % 43,26 = 249,26.</li>
+<li>30/11 · Notre note de crédit 36 à BUREAUNET : remise de 5 % sur les ordinateurs 337,50 + TVA 21 % 70,88 ; retour des emballages spéciaux 25,00 ; total 433,38.</li>
+<li>30/11 · Extrait CCB 54 (report 1.550,00, solde 3.172,30) : Bancontact RENAULT −288,00 (entretien du 14/11) ; Bancontact CLUB −42,40 ; Bancontact OFFICE SOLUTIONS −324,28 ; virement de SAB & CO +2.276,98 (facture 2079, payée le 22/11).</li></ol>
+<p class="note"><b>Trous laissés exprès</b> (pas de corrigé possible avec tes cours) : l’entretien RENAULT (288,00 TVAC) et l’abonnement GSM PROXIMUS (1.490,53) relèvent des forfaits TVA voiture et smartphone, qui ne sont pas chiffrés dans tes cours. Les pièces LAMPIRIS (gaz 206,87 et note de crédit 24,53) sont livrées à une autre adresse que celle de la société : à vérifier avec ton prof. Ces pièces ne sont pas dans l’exercice.</p>`,
+ open:{},
+ ops:[{l:'12/11 · PROTECTAS, assurance de la voiture',e:[['sbd_ass',1396.49],['fourn',-1396.49]],g:{'82':1396.49}},
+      {l:'12/11 · Facture 2078 à BUREAUNET (avec ER)',e:[['cli',10931.12],['ventes',-9013.32],['tvad',-1892.8],['detemb',-25]],g:{'03':9013.32,'54':1892.8}},
+      {l:'17/11 · Facture 2079 à SAB & CO (escompte conditionnel)',e:[['cli',2335.18],['ventes',-1940],['tvad',-395.18]],g:{'03':1881.8,'54':395.18}},
+      {l:'17/11 · CLUB, fournitures',e:[['sbd_fourn',35.04],['tvar',7.36],['fourn',-42.4]],g:{'82':35.04,'59':7.36}},
+      {l:'22/11 · OFFICE SOLUTIONS, sièges de bureau',e:[['mob',268],['tvar',56.28],['fourn',-324.28]],g:{'83':268,'59':56.28}},
+      {l:'24/11 · Ordinateurs destinés à la vente',e:[['ach',21440],['tvar',4502.4],['fourn',-25942.4]],g:{'81':21440,'59':4502.4}},
+      {l:'25/11 · Facture 2080 à SONA-THERM (escompte ferme)',e:[['cli',915.49],['escacc',23.4],['ventes',-780],['tvad',-158.89]],g:{'03':756.6,'54':158.89}},
+      {l:'28/11 · FIDUCIAIRE CONSEIL, honoraires',e:[['sbd_hon',206],['tvar',43.26],['fourn',-249.26]],g:{'82':206,'59':43.26}},
+      {l:'30/11 · Note de crédit 36 à BUREAUNET',e:[['rrracc',337.5],['detemb',25],['tvad',70.88],['cli',-433.38]],g:{'49':337.5,'64':70.88}},
+      {l:'14/11 · CCB : Bancontact RENAULT',e:[['fourn',288],['ccb',-288]]},
+      {l:'17/11 · CCB : Bancontact CLUB',e:[['fourn',42.4],['ccb',-42.4]]},
+      {l:'22/11 · CCB : Bancontact OFFICE SOLUTIONS',e:[['fourn',324.28],['ccb',-324.28]]},
+      {l:'22/11 · CCB : virement de SAB & CO (escompte pris)',e:[['ccb',2276.98],['escacc',58.2],['cli',-2335.18]]}]}
 ];
 /* Modèle calculé d'un dossier : comptes en T, balance, résultat, bilans. Toutes les corrections en découlent. */
 const r2=x=>Math.round(x*100)/100;

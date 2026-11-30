@@ -56,6 +56,8 @@ Les exercices utilisent quatre fabriques définies dans le template :
 - `Q(question, [options], indexDeLaBonne, explication)` : QCM.
 - `J(question, [{l:'titre', e:[[compte, débit, crédit], …], g:{grille: montant}}], correction, niveau)` : écriture au journal corrigée automatiquement (comptes, montants, grilles). Chaque bloc doit être équilibré : `valider.js` le vérifie.
 
+Grilles à remplir (comptes en T, journal, balance, bilans, grilles TVA) : `src/data/ateliers.js` (`ACC` = comptes, `DOSS` = dossiers `{id, t, src, ch, intro, open:{compte:montant}, ops:[{l, e:[[compte, ±montant]], g:{grille:montant}}], qs?, only?}` ; + = débit). Le moteur est `src/ateliers-moteur.js` ; les corrigés sont calculés. `only:['jnl','g']` limite aux feuilles journal et grilles quand le dossier est incomplet (pièces laissées en trou).
+
 Niveaux de 1 à 3, du plus facile au plus dur, dans l'ordre.
 
 Fiches (`fiches.js`), une liste de lignes par chapitre, dans l'ordre des chapitres :
