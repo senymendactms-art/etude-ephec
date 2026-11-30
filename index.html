@@ -345,7 +345,7 @@ h1,h2,.head h2,.cover h3,.fiche h3,.score,.meter b,.go big,.res big{font-family:
 </style>
 </head>
 <body>
-<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC <small class="ver">v29/11 22h07</small></span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
+<nav class="nav"><div class="navin"><span class="brand">Étude EPHEC <small class="ver">v30/11 18h47</small></span><div class="tabs" id="tabs" role="tablist" aria-label="Cours"></div></div></nav>
 <header class="hero">
   <div><h1 id="htitle">Compta &amp; TVA</h1><p id="sub">Tout vient de tes cours.</p></div>
   <div class="meter"><b id="mpct">0 %</b><span id="mlab">des exercices réussis</span><div class="mbar"><i id="mbar"></i></div></div>
@@ -1418,7 +1418,7 @@ function heroToday(){
   const dl=daysLeft();
   $('sub').textContent=dl===null?'Ta révision du jour, tous cours confondus. Ajoute la date de ton premier examen pour que l’app adapte le rythme.':dl>0?`Premier examen dans ${dl} jour${dl>1?'s':''}. Révise un peu chaque jour plutôt que tout la veille.`:dl===0?'Examen aujourd’hui. Relis tes erreurs, pas de nouvelle matière.':'Ta révision du jour, tous cours confondus.';
   $('mpct').textContent=due;$('mlab').textContent=`à réviser maintenant · ${done} déjà revue${done>1?'s':''} aujourd’hui`;
-  $('mbar').style.width=(done+due?Math.round(100*done/(done+due)):100)+'%';
+  $('mbar').style.width=(done+due?Math.round(100*done/(done+due)):0)+'%';
 }
 function renderToday(){
   heroToday();document.querySelector('.wrap').classList.add('solo');
