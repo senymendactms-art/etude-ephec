@@ -646,7 +646,7 @@ function heroToday(){
   const dl=daysLeft();
   $('sub').textContent=dl===null?'Ta révision du jour, tous cours confondus. Ajoute la date de ton premier examen pour que l’app adapte le rythme.':dl>0?`Premier examen dans ${dl} jour${dl>1?'s':''}. Révise un peu chaque jour plutôt que tout la veille.`:dl===0?'Examen aujourd’hui. Relis tes erreurs, pas de nouvelle matière.':'Ta révision du jour, tous cours confondus.';
   $('mpct').textContent=due;$('mlab').textContent=`à réviser maintenant · ${done} déjà revue${done>1?'s':''} aujourd’hui`;
-  $('mbar').style.width=(done+due?Math.round(100*done/(done+due)):100)+'%';
+  $('mbar').style.width=(done+due?Math.round(100*done/(done+due)):0)+'%';
 }
 function renderToday(){
   heroToday();document.querySelector('.wrap').classList.add('solo');
